@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- noindex, nofollow only prevents search-engine indexing; it is NOT access control or security blocking. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Velvet Knowledge Hub</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #111111;
+      --muted: #555555;
+      --line: #d9d9d9;
+      --warn-bg: #fff6e5;
+      --warn-fg: #7a4600;
+      --warn-line: #e0b25c;
+      --link: #0b57d0;
+    }
+
+
+    * {
+      box-sizing: border-box;
+    }
+
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+
+
+    .meta-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+
+    button, .btn-link {
+      display: inline-block;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      font-size: 12px;
+      line-height: 1.2;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+
+    button:hover, .btn-link:hover {
+      border-color: var(--fg);
+      text-decoration: none;
+    }
+
+
+    button[aria-pressed="true"] {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+
+
+    .notice {
+      border-top: 1px solid var(--warn-line);
+      border-bottom: 1px solid var(--warn-line);
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      padding: 8px 12px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+
+    .translate-panel {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+
+
+    .translate-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+
+    .translate-panel p {
+      margin: 2px 0;
+      color: var(--muted);
+    }
+
+
+    .hidden {
+      display: none;
+    }
+
+
+    .subnotes {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+
+    .subnotes strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+
+    nav.tabs button {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      background: transparent;
+    }
+
+
+    nav.tabs button:hover {
+      color: var(--fg);
+    }
+
+
+    nav.tabs button[aria-selected="true"] {
+      color: var(--fg);
+      font-weight: 600;
+      border-bottom-color: var(--fg);
+    }
+
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+
+    .toolbar input[type="search"] {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      font-size: 13px;
+      width: 260px;
+      max-width: 100%;
+    }
+
+
+    .badge-stale {
+      display: inline-block;
+      border: 1px solid var(--warn-line);
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      margin-left: 6px;
+    }
+
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: 1px solid var(--line);
+    }
+
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+
+    thead th {
+      text-align: left;
+      font-weight: 600;
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--fg);
+      white-space: nowrap;
+      vertical-align: bottom;
+    }
+
+
+    tbody td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      max-width: 340px;
+      word-break: break-word;
+    }
+
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+
+    .pager {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+
+    footer {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Velvet Knowledge Hub</h1>
+        <p class="meta-line" id="metaSummary">Loading snapshot metadata…</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="translateToggle" aria-expanded="false" aria-controls="translatePanel" aria-pressed="false">Translate</button>
+      </div>
+    </header>
+
+
+    <section id="translatePanel" class="translate-panel hidden" role="region" aria-label="Translation options">
+      <div class="translate-links">
+        <span>Open via Google Translate:</span>
+        <a id="trKo" class="btn-link" href="#" target="_blank" rel="noopener noreferrer">한국어 (ko)</a>
+        <a id="trZh" class="btn-link" href="#" target="_blank" rel="noopener noreferrer">中文(简体) (zh-CN)</a>
+        <a id="trVi" class="btn-link" href="#" target="_blank" rel="noopener noreferrer">Tiếng Việt (vi)</a>
+      </div>
+      <p>Built-in browser translation: right-click anywhere and choose "Translate" in Chrome, or tap the Page Menu (aA) → "Translate Website" in Safari.</p>
+      <p>English is the verified reference; machine translation is for convenience only.</p>
+    </section>
+
+
+    <div id="staleBanner" class="notice hidden" role="alert"></div>
+
+
+    <!-- Fixed 1-line subtitles (required scope caveats) -->
+    <section class="subnotes" aria-label="Scope caveats">
+      <span><strong>Products:</strong> Origin_Verified 0%</span>
+      <span><strong>Market counts:</strong> OEM 포함</span>
+      <span><strong>Trade statistics:</strong> All origins combined</span>
+    </section>
+
+
+    <nav class="tabs" role="tablist" aria-label="Datasets" id="tabBar"></nav>
+
+
+    <section class="toolbar">
+      <div id="datasetMeta">Select a dataset to inspect published records.</div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <input type="search" id="searchInput" placeholder="Filter visible rows…" aria-label="Filter rows">
+        <a id="csvDownload" href="#" download>Download CSV</a>
+      </div>
+    </section>
+
+
+    <div class="table-wrap">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody">
+          <tr><td>Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <div class="pager">
+      <span id="rowSummary">0 rows</span>
+      <div>
+        <button type="button" id="prevPage">Previous</button>
+        <span id="pageInfo" style="margin:0 8px;">Page 1 / 1</span>
+        <button type="button" id="nextPage">Next</button>
+      </div>
+    </div>
+
+
+    <footer>
+      <span>Public allowlist snapshot · Internal notes and Drive identifiers excluded.</span>
+      <span id="versionFooter">VKH v3.1.2</span>
+    </footer>
+  </div>
+
+
+  <script>
+    (function () {
+      const PAGE_SIZE = 50;
+
+
+      // M3: ds.key matches data/meta.json stale_thresholds_days keys 1:1
+      const DATASETS = [
+        { key: 'products', label: 'Products', json: 'data/products.json', csv: 'data/products.csv', staleDays: 35 },
+        { key: 'stats_qia_monthly', label: 'QIA Monthly', json: 'data/stats_qia_monthly.json', csv: 'data/stats_qia_monthly.csv', staleDays: 45 },
+        { key: 'stats_kcs_monthly', label: 'KCS Monthly', json: 'data/stats_kcs_monthly.json', csv: 'data/stats_kcs_monthly.csv', staleDays: 45 },
+        { key: 'stats_nz_monthly', label: 'NZ Stats Monthly', json: 'data/stats_nz_monthly.json', csv: 'data/stats_nz_monthly.csv', staleDays: 45 },
+        { key: 'stats_cn_monthly', label: 'CN Customs Monthly', json: 'data/stats_cn_monthly.json', csv: 'data/stats_cn_monthly.csv', staleDays: 45 },
+        { key: 'news_curation', label: 'News Curation', json: 'data/news_curation.json', csv: 'data/news_curation.csv', staleDays: 14 },
+        { key: 'yearbook_series', label: 'Yearbook Series', json: 'data/yearbook_series.json', csv: 'data/yearbook_series.csv', staleDays: 400 },
+        { key: 'yearbook_observations', label: 'Yearbook Observations', json: 'data/yearbook_observations.json', csv: 'data/yearbook_observations.csv', staleDays: 400 },
+        { key: 'regulations', label: 'Regulations', json: 'data/regulations.json', csv: 'data/regulations.csv', staleDays: 90 }
+      ];
+
+
+      const state = {
+        meta: null,
+        activeKey: 'products',
+        cache: {},
+        rows: [],
+        columns: [],
+        filtered: [],
+        page: 1
+      };
+
+
+      const el = {
+        metaSummary: document.getElementById('metaSummary'),
+        staleBanner: document.getElementById('staleBanner'),
+        tabBar: document.getElementById('tabBar'),
+        datasetMeta: document.getElementById('datasetMeta'),
+        searchInput: document.getElementById('searchInput'),
+        csvDownload: document.getElementById('csvDownload'),
+        tableHead: document.getElementById('tableHead'),
+        tableBody: document.getElementById('tableBody'),
+        rowSummary: document.getElementById('rowSummary'),
+        pageInfo: document.getElementById('pageInfo'),
+        prevPage: document.getElementById('prevPage'),
+        nextPage: document.getElementById('nextPage'),
+        versionFooter: document.getElementById('versionFooter'),
+        translateToggle: document.getElementById('translateToggle'),
+        translatePanel: document.getElementById('translatePanel'),
+        trKo: document.getElementById('trKo'),
+        trZh: document.getElementById('trZh'),
+        trVi: document.getElementById('trVi')
+      };
+
+
+      function updateTranslateLinks() {
+        const encoded = encodeURIComponent(window.location.href);
+        el.trKo.href = 'https://translate.google.com/translate?sl=en&tl=ko&u=' + encoded;
+        el.trZh.href = 'https://translate.google.com/translate?sl=en&tl=zh-CN&u=' + encoded;
+        el.trVi.href = 'https://translate.google.com/translate?sl=en&tl=vi&u=' + encoded;
+      }
+
+
+      function isValidYmd(year, month, day) {
+        if (year < 1900 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) {
+          return false;
+        }
+        const d = new Date(Date.UTC(year, month - 1, day));
+        return d.getUTCFullYear() === year && d.getUTCMonth() === month - 1 && d.getUTCDate() === day;
+      }
+
+
+      // M4: Safely parse YYYYMMDD, YYYY-MM-DD, ISO timestamps, YYYY-MM, YYYY, and embedded ISO dates
+      function parseDateSafe(raw) {
+        if (raw === null || raw === undefined || raw === '') return null;
+        const s = String(raw).trim();
+        if (!s) return null;
+
+
+        if (/^\d{8}$/.test(s)) {
+          const y = Number(s.slice(0, 4));
+          const mo = Number(s.slice(4, 6));
+          const d = Number(s.slice(6, 8));
+          return isValidYmd(y, mo, d) ? new Date(Date.UTC(y, mo - 1, d)) : null;
+        }
+
+
+        const isoMatches = s.match(/\b(\d{4})-(\d{2})-(\d{2})\b/g);
+        if (isoMatches && isoMatches.length > 0) {
+          let bestMs = null;
+          for (let i = 0; i < isoMatches.length; i++) {
+            const token = isoMatches[i];
+            const y = Number(token.slice(0, 4));
+            const mo = Number(token.slice(5, 7));
+            const d = Number(token.slice(8, 10));
+            if (!isValidYmd(y, mo, d)) continue;
+            const ms = Date.UTC(y, mo - 1, d);
+            if (bestMs === null || ms > bestMs) bestMs = ms;
+          }
+          if (bestMs !== null) return new Date(bestMs);
+        }
+
+
+        if (/^\d{4}-\d{2}$/.test(s)) {
+          const y = Number(s.slice(0, 4));
+          const mo = Number(s.slice(5, 7));
+          return isValidYmd(y, mo, 1) ? new Date(Date.UTC(y, mo - 1, 1)) : null;
+        }
+
+
+        if (/^\d{4}$/.test(s)) {
+          const y = Number(s);
+          return y >= 1900 && y <= 2100 ? new Date(Date.UTC(y, 0, 1)) : null;
+        }
+
+
+        const parsed = new Date(s);
+        return isNaN(parsed.getTime()) ? null : parsed;
+      }
+
+
+      function daysSince(dateObj) {
+        if (!dateObj) return null;
+        return Math.floor((Date.now() - dateObj.getTime()) / 86400000);
+      }
+
+
+      // M3: Uniform snapshot-date basis across ALL datasets (latest_date first, generated_at_kst fallback only if absent)
+      function isStale(ds, tableMeta) {
+        const latest = tableMeta && tableMeta.latest_date ? parseDateSafe(tableMeta.latest_date) : null;
+        const gen = state.meta && state.meta.generated_at_kst ? parseDateSafe(state.meta.generated_at_kst) : null;
+        const thresholds = (state.meta && state.meta.stale_thresholds_days) || {};
+        const threshold = Object.prototype.hasOwnProperty.call(thresholds, ds.key) ? thresholds[ds.key] : ds.staleDays;
+        const refDate = latest || gen;
+        const basis = latest ? 'latest_date' : (gen ? 'generated_at_kst' : 'none');
+        const age = daysSince(refDate);
+        return age !== null && age > threshold
+          ? { stale: true, age, threshold, basis }
+          : { stale: false, age, threshold, basis };
+      }
+
+
+      function escapeHtml(val) {
+        return String(val === null || val === undefined ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+
+      function renderCell(val) {
+        const s = val === null || val === undefined ? '' : String(val);
+        if (/^https?:\/\//.test(s)) {
+          return '<a href="' + escapeHtml(s) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(s) + '</a>';
+        }
+        return escapeHtml(s);
+      }
+
+
+      function collectColumns(rows) {
+        const seen = Object.create(null);
+        const cols = [];
+        for (let i = 0; i < rows.length; i++) {
+          const keys = Object.keys(rows[i] || {});
+          for (let j = 0; j < keys.length; j++) {
+            const k = keys[j];
+            if (!seen[k]) {
+              seen[k] = true;
+              cols.push(k);
+            }
+          }
+        }
+        return cols;
+      }
+
+
+      function buildTabs() {
+        el.tabBar.innerHTML = '';
+        DATASETS.forEach(function (ds) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', ds.key === state.activeKey ? 'true' : 'false');
+          btn.textContent = ds.label;
+          btn.addEventListener('click', function () {
+            selectDataset(ds.key);
+          });
+          el.tabBar.appendChild(btn);
+        });
+      }
+
+
+      function renderStaleBanner() {
+        if (!state.meta || !state.meta.tables) {
+          el.staleBanner.classList.add('hidden');
+          return;
+        }
+        const staleList = [];
+        DATASETS.forEach(function (ds) {
+          const check = isStale(ds, state.meta.tables[ds.key]);
+          if (check.stale) {
+            staleList.push(ds.label + ' (' + check.age + 'd > ' + check.threshold + 'd)');
+          }
+        });
+        if (staleList.length > 0) {
+          el.staleBanner.innerHTML = '<strong>Stale:</strong> Snapshot refresh threshold exceeded for ' + escapeHtml(staleList.join(', ')) + '.';
+          el.staleBanner.classList.remove('hidden');
+        } else {
+          el.staleBanner.classList.add('hidden');
+        }
+      }
+
+
+      async function loadMeta() {
+        try {
+          const res = await fetch('data/meta.json', { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          state.meta = await res.json();
+          const gen = state.meta.generated_at_kst || 'unknown';
+          const totalRows = typeof state.meta.total_rows === 'number' ? state.meta.total_rows.toLocaleString('en-NZ') : 'n/a';
+          el.metaSummary.textContent = 'Snapshot ' + (state.meta.version || 'v3.1.2') + ' · Updated ' + gen + ' · ' + totalRows + ' total records';
+          el.versionFooter.textContent = 'VKH ' + (state.meta.version || 'v3.1.2');
+          renderStaleBanner();
+        } catch (err) {
+          el.metaSummary.textContent = 'Snapshot metadata unavailable (data/meta.json not found).';
+        }
+      }
+
+
+      async function selectDataset(key) {
+        state.activeKey = key;
+        state.page = 1;
+        el.searchInput.value = '';
+        buildTabs();
+
+
+        const ds = DATASETS.find(function (d) { return d.key === key; });
+        el.csvDownload.href = ds.csv;
+        el.tableHead.innerHTML = '';
+        el.tableBody.innerHTML = '<tr><td>Loading ' + escapeHtml(ds.label) + '…</td></tr>';
+
+
+        try {
+          if (!state.cache[key]) {
+            const res = await fetch(ds.json, { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            state.cache[key] = await res.json();
+          }
+          state.rows = Array.isArray(state.cache[key]) ? state.cache[key] : [];
+          state.columns = collectColumns(state.rows);
+          state.filtered = state.rows;
+          renderDatasetMeta(ds);
+          renderTable();
+        } catch (err) {
+          el.datasetMeta.textContent = ds.label + ' unavailable.';
+          el.tableBody.innerHTML = '<tr><td>Failed to load ' + escapeHtml(ds.json) + ' (' + escapeHtml(err.message) + ').</td></tr>';
+          el.rowSummary.textContent = '0 rows';
+        }
+      }
+
+
+      function renderDatasetMeta(ds) {
+        const tm = state.meta && state.meta.tables ? state.meta.tables[ds.key] : null;
+        const latest = tm && tm.latest_date ? 'Latest date: ' + tm.latest_date : 'Latest date: n/a';
+        const check = isStale(ds, tm);
+        const badge = check.stale ? '<span class="badge-stale">Stale</span>' : '';
+        el.datasetMeta.innerHTML = '<strong>' + escapeHtml(ds.label) + '</strong> · ' +
+          state.rows.length.toLocaleString('en-NZ') + ' rows · ' + escapeHtml(latest) + badge;
+      }
+
+
+      function renderTable() {
+        const rows = state.filtered;
+        const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
+
+
+        const start = (state.page - 1) * PAGE_SIZE;
+        const slice = rows.slice(start, start + PAGE_SIZE);
+
+
+        if (rows.length === 0) {
+          el.tableHead.innerHTML = '';
+          el.tableBody.innerHTML = '<tr><td>No matching records.</td></tr>';
+          el.rowSummary.textContent = '0 rows';
+          el.pageInfo.textContent = 'Page 1 / 1';
+          el.prevPage.disabled = true;
+          el.nextPage.disabled = true;
+          return;
+        }
+
+
+        const cols = state.columns.length > 0 ? state.columns : collectColumns(state.rows);
+        el.tableHead.innerHTML = '<tr>' + cols.map(function (c) {
+          return '<th>' + escapeHtml(c) + '</th>';
+        }).join('') + '</tr>';
+
+
+        el.tableBody.innerHTML = slice.map(function (r) {
+          return '<tr>' + cols.map(function (c) {
+            const val = Object.prototype.hasOwnProperty.call(r, c) ? r[c] : '';
+            const isNum = typeof val === 'number';
+            return '<td' + (isNum ? ' class="num"' : '') + '>' + renderCell(val) + '</td>';
+          }).join('') + '</tr>';
+        }).join('');
+
+
+        el.rowSummary.textContent = 'Showing ' + (start + 1).toLocaleString('en-NZ') + '–' +
+          Math.min(start + slice.length, rows.length).toLocaleString('en-NZ') + ' of ' +
+          rows.length.toLocaleString('en-NZ') + ' rows';
+        el.pageInfo.textContent = 'Page ' + state.page + ' / ' + totalPages;
+        el.prevPage.disabled = state.page <= 1;
+        el.nextPage.disabled = state.page >= totalPages;
+      }
+
+
+      el.searchInput.addEventListener('input', function () {
+        const q = el.searchInput.value.trim().toLowerCase();
+        state.page = 1;
+        if (!q) {
+          state.filtered = state.rows;
+        } else {
+          state.filtered = state.rows.filter(function (r) {
+            return Object.values(r).some(function (v) {
+              return String(v === null || v === undefined ? '' : v).toLowerCase().indexOf(q) !== -1;
+            });
+          });
+        }
+        renderTable();
+      });
+
+
+      el.prevPage.addEventListener('click', function () {
+        if (state.page > 1) {
+          state.page--;
+          renderTable();
+        }
+      });
+
+
+      el.nextPage.addEventListener('click', function () {
+        const totalPages = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+        if (state.page < totalPages) {
+          state.page++;
+          renderTable();
+        }
+      });
+
+
+      // On-demand external Google Translate links + built-in browser translation tip (widget removed per 2026-10-01 deprecation).
+      el.translateToggle.addEventListener('click', function () {
+        const isOpen = el.translateToggle.getAttribute('aria-pressed') === 'true';
+        const nextOpen = !isOpen;
+        el.translateToggle.setAttribute('aria-pressed', nextOpen ? 'true' : 'false');
+        el.translateToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        if (nextOpen) {
+          updateTranslateLinks();
+        }
+        el.translatePanel.classList.toggle('hidden', !nextOpen);
+      });
+
+
+      buildTabs();
+      loadMeta().then(function () {
+        selectDataset(state.activeKey);
+      });
+    })();
+  </script>
+</body>
+</html>
