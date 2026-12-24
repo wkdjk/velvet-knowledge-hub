@@ -1,0 +1,33 @@
+Series_ID,Metric_No,Panel_Ref,Series_Name_EN,Series_Name_KO,Panel_Label,Unit_Native,Unit_Display,Basis,Source_ID,First_Year,Last_Year,Status,Series_Type,Can_Aggregate
+YB-M01-CN,1,M01,"China, quarantine cleared",중국,China,kg,kg,FE,SRC-QIA,2013,2025,current,observed,yes
+YB-M01-HK,1,M01,"Hong Kong, quarantine cleared",홍콩,Hong Kong,kg,kg,FE,SRC-QIA,2013,2025,current,observed,yes
+YB-M01-NZ,1,M01,"New Zealand, quarantine cleared",뉴질랜드,New Zealand,kg,kg,FE,SRC-QIA,2013,2025,current,observed,yes
+YB-M01-RU,1,M01,"Russia, quarantine cleared",러시아,Russia,kg,kg,FE,SRC-QIA,2013,2025,current,observed,yes
+YB-M01-TTL,1,M01,"All origins, total",전체,Total,kg,kg,FE,SRC-QIA,2013,2025,current,observed,no
+YB-M02-HSVC,2,M02,Health service revenue,보건의료 서비스,Health service,KRW,NZD,KRW_NOMINAL,SRC-KIOM-SURVEY,2013,2023,"current, odd years only",observed,yes
+YB-M02-MFG,2,M02,Manufacturing revenue,제조,Manufacturing,KRW,NZD,KRW_NOMINAL,SRC-KIOM-SURVEY,2013,2023,"current, odd years only",observed,yes
+YB-M02-RET,2,M02,Retail revenue,유통,Retail,KRW,NZD,KRW_NOMINAL,SRC-KIOM-SURVEY,2013,2023,"current, odd years only",observed,yes
+YB-M02-TTL,2,M02,"Industry revenue, total",합계,Total,KRW,NZD,KRW_NOMINAL,SRC-KIOM-SURVEY,2013,2023,"current, odd years only",observed,no
+YB-M03-HOSP,3,M03,Hospitals (count),한방병원,Hospitals,count,Count,COUNT,SRC-KMY,2013,2024,current,observed,yes
+YB-M04-CLINIC,4,M04,Clinics (count),한의원,Clinics,count,Count,COUNT,SRC-KMY,2013,2024,current,observed,yes
+YB-M05-DOC,5,M05,Doctors (count),한의사,Doctors,count,Count,COUNT,SRC-KMY,2013,2024,current,derived,yes
+YB-M06-EQ,6,M06,Equipment production value,기기류,Equipments,KRW 100M,NZD,KRW_NOMINAL,SRC-KMY,2013,2024,"current, composite part (D-12 closed 2026-11-19)",composite,no
+YB-M06-GINS,6,M06,Ginseng production value,인삼류,Ginseng,KRW 100M,NZD,KRW_NOMINAL,SRC-KMY,2013,2024,"current, composite part (D-12 closed 2026-11-19)",composite,no
+YB-M06-HERB,6,M06,Herbal ingredient production value,한약재,Herbal ingredients,KRW 100M,NZD,KRW_NOMINAL,SRC-KMY,2013,2024,"current, composite part (D-12 closed 2026-11-19)",composite,no
+YB-M06-PREP,6,M06,Herbal medicine preparation production value,한약제제,Herbal medicine preparations,KRW 100M,NZD,KRW_NOMINAL,SRC-KMY,2013,2024,"current, composite part (D-12 closed 2026-11-19)",composite,no
+YB-M06-STD,6,M06,Standard herbal medicine production value,한약재 규격품,Standard herbal medicines,KRW 100M,NZD,KRW_NOMINAL,SRC-KMY,2013,2024,"current, composite part (D-12 closed 2026-11-19)",composite,no
+YB-M06-TTL,6,M06,Five-category total,합계,Total,KRW 100M,NZD,KRW_NOMINAL,SRC-KMY,2013,2024,"current, composite part (D-12 closed 2026-11-19)",composite,no
+YB-M07-DV,7,M07,"Deer velvet, production volume",녹용,Deer velvet,kg,kg,PHYS_KG,SRC-MFDS-SYB,2013,2019,"current, closed at 2019 by the source (D-4)",observed,yes
+YB-M07-DVS,7,M07,"Sliced deer velvet, production volume",녹용절편,Sliced deer velvet,kg,kg,PHYS_KG,SRC-MFDS-SYB,2013,2019,"current, closed at 2019 by the source (D-4)",observed,yes
+YB-M07-GINS,7,M07,"Ginseng, production volume",인삼,Ginseng,kg,kg,PHYS_KG,SRC-MFDS-SYB,2014,2019,"current, closed at 2019 by the source (D-4)",observed,yes
+YB-M08-DV,8,M08,"Deer velvet, production value",녹용,Deer velvet,KRW,NZD,KRW_NOMINAL,SRC-MFDS-SYB,2013,2025,current,observed,no
+YB-M08-DVS,8,M08,"Sliced deer velvet, production value",녹용절편,Sliced deer velvet,KRW,NZD,KRW_NOMINAL,SRC-MFDS-SYB,2013,2025,current,observed,no
+YB-M08-GINS,8,M08,"Ginseng, production value",인삼,Ginseng,KRW,NZD,KRW_NOMINAL,SRC-MFDS-SYB,2014,2025,current,observed,yes
+YB-M09-HFF,9,M09,"Health functional food, total production value",건강기능식품 합계,Total,KRW 100M,NZD,KRW_NOMINAL,SRC-MFDS-SYB,2014,2025,current,observed,yes
+YB-M10-IND,10,M10,"Individual approvals, sales value",개별인정형,Individual Approvals,KRW 100M,NZD,KRW_NOMINAL,SRC-MFDS-SYB,2014,2025,current,observed,yes
+YB-M10-PRO,10,M10,"Probiotics, sales value",프로바이오틱스,Probiotics,KRW 100M,NZD,KRW_NOMINAL,SRC-MFDS-SYB,2014,2025,current,observed,yes
+YB-M10-RG,10,M10,"Red ginseng, sales value",홍삼,Red ginseng,KRW 100M,NZD,KRW_NOMINAL,SRC-MFDS-SYB,2014,2025,current,observed,yes
+YB-M10-VITMIN,10,M10,"Vitamin and mineral, sales value",비타민·무기질,Vitamin and mineral,KRW 100M,NZD,KRW_NOMINAL,SRC-MFDS-SYB,2014,2025,current,observed,yes
+YB-M11-ANIMAL,11,M11,"Animal-based processed food, total sales value",동물성가공식품류 합계,Total,"KRW 1,000 / KRW 100M",NZD,KRW_NOMINAL,SRC-MFDS-SYB,2018,2025,current,observed,no
+YB-M12-LEADER,12,M12,"Market leader, sales value",한국인삼공사 녹용 라인,Market leader,"KRW 1,000",NZD,KRW_NOMINAL,SRC-MFDS-SYB,2018,2025,current,observed,no
+YB-X01-DEERPOP,0,X01,Korea farm deer population,사슴 사육 두수,Deer population,count,Head,HEAD,SRC-MAFRA,2015,2024,context only,observed,yes
