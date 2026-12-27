@@ -3,26 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- noindex, nofollow only prevents search-engine indexing; it is NOT access control or security blocking. -->
+  <!-- noindex, nofollow prevents search-engine indexing; it is not access control. -->
   <meta name="robots" content="noindex, nofollow">
   <title>Velvet Knowledge Hub</title>
   <style>
     :root {
       --bg: #ffffff;
       --fg: #111111;
-      --muted: #555555;
-      --line: #d9d9d9;
+      --muted: #525252;
+      --line: #d4d4d4;
+      --subtle: #f7f7f7;
+      --link: #0b57d0;
       --warn-bg: #fff6e5;
       --warn-fg: #7a4600;
-      --warn-line: #e0b25c;
-      --link: #0b57d0;
+      --warn-line: #d9a74a;
+      --mark-bg: #fff0a6;
     }
 
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -34,29 +32,47 @@
       line-height: 1.5;
     }
 
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-    a {
-      color: var(--link);
-      text-decoration: none;
+    :focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
     }
 
-
-    a:hover {
-      text-decoration: underline;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--fg);
+      color: var(--bg);
+      padding: 8px 12px;
+      z-index: 20;
+    }
+    .skip-link:focus { left: 8px; top: 8px; }
 
     .container {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 18px 16px 40px;
     }
-
 
     header {
       border-bottom: 1px solid var(--line);
-      padding-bottom: 14px;
-      margin-bottom: 16px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -64,21 +80,30 @@
       gap: 12px;
     }
 
-
     h1 {
       font-size: 20px;
       font-weight: 600;
-      margin: 0 0 4px;
+      margin: 0 0 2px;
       letter-spacing: -0.01em;
     }
 
+    h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 18px 0 8px;
+    }
+
+    .purpose {
+      font-size: 13px;
+      color: var(--fg);
+      margin: 0 0 4px;
+    }
 
     .meta-line {
       font-size: 12px;
       color: var(--muted);
       margin: 0;
     }
-
 
     .header-actions {
       display: flex;
@@ -87,25 +112,32 @@
       flex-wrap: wrap;
     }
 
-
-    button, .btn-link {
-      display: inline-block;
+    button, .btn-link, select, input[type="search"], input[type="number"] {
       background: var(--bg);
       color: var(--fg);
       border: 1px solid var(--line);
-      padding: 6px 10px;
-      font-size: 12px;
+      font-family: inherit;
+      font-size: 13px;
       line-height: 1.2;
+    }
+
+    button, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
       cursor: pointer;
       text-decoration: none;
     }
 
-
-    button:hover, .btn-link:hover {
+    button:hover:not(:disabled), .btn-link:hover {
       border-color: var(--fg);
       text-decoration: none;
     }
 
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
     button[aria-pressed="true"] {
       background: var(--fg);
@@ -113,95 +145,121 @@
       border-color: var(--fg);
     }
 
-
-    .notice {
-      border-top: 1px solid var(--warn-line);
-      border-bottom: 1px solid var(--warn-line);
+    .notice-bar {
+      border: 1px solid var(--warn-line);
       background: var(--warn-bg);
       color: var(--warn-fg);
       padding: 8px 12px;
       font-size: 12px;
-      margin-bottom: 14px;
-    }
-
-
-    .translate-panel {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      font-size: 12px;
-    }
-
-
-    .translate-links {
+      margin-bottom: 12px;
       display: flex;
-      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
     }
 
-
-    .translate-panel p {
-      margin: 2px 0;
-      color: var(--muted);
-    }
-
-
-    .hidden {
-      display: none;
-    }
-
-
-    .subnotes {
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 10px;
+    .panel {
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      padding: 12px 14px;
       margin-bottom: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 13px;
     }
 
-
-    .subnotes strong {
-      color: var(--fg);
-      font-weight: 600;
-    }
-
+    .panel p { margin: 4px 0; }
+    .hidden { display: none !important; }
 
     nav.tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 2px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-
 
     nav.tabs button {
       border: 0;
       border-bottom: 2px solid transparent;
-      padding: 8px 12px;
+      padding: 8px 11px;
       font-size: 13px;
       color: var(--muted);
       background: transparent;
+      white-space: nowrap;
     }
 
-
-    nav.tabs button:hover {
-      color: var(--fg);
-    }
-
-
+    nav.tabs button:hover { color: var(--fg); }
     nav.tabs button[aria-selected="true"] {
       color: var(--fg);
       font-weight: 600;
       border-bottom-color: var(--fg);
     }
 
+    .dataset-head {
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .dataset-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+
+    .badge-warn {
+      border-color: var(--warn-line);
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+    }
+
+    .caveat-bar {
+      border-left: 3px solid var(--line);
+      background: var(--subtle);
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--fg);
+      margin-bottom: 12px;
+    }
+
+    .caveat-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--link);
+    }
+
+    .caveat-meta {
+      margin-top: 4px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
+    }
+
+    .text-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--link);
+      font-size: 12px;
+      text-decoration: underline;
+    }
 
     .toolbar {
       display: flex;
@@ -214,34 +272,53 @@
       color: var(--muted);
     }
 
+    .search-group, .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
 
     .toolbar input[type="search"] {
-      border: 1px solid var(--line);
       padding: 6px 8px;
-      font-size: 13px;
-      width: 260px;
+      width: 280px;
       max-width: 100%;
     }
 
-
-    .badge-stale {
-      display: inline-block;
-      border: 1px solid var(--warn-line);
-      background: var(--warn-bg);
-      color: var(--warn-fg);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 1px 6px;
-      margin-left: 6px;
+    .toolbar select {
+      padding: 5px 6px;
     }
 
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pager-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pager input[type="number"] {
+      width: 58px;
+      padding: 5px 6px;
+      text-align: center;
+    }
 
     .table-wrap {
       width: 100%;
       overflow-x: auto;
       border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
-
 
     table {
       width: 100%;
@@ -249,16 +326,31 @@
       font-size: 13px;
     }
 
-
     thead th {
       text-align: left;
       font-weight: 600;
-      padding: 8px 8px;
+      padding: 8px;
       border-bottom: 1px solid var(--fg);
+      background: var(--bg);
       white-space: nowrap;
       vertical-align: bottom;
+      position: sticky;
+      top: 0;
+      z-index: 3;
     }
 
+    thead th button.sort-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--fg);
+      text-align: left;
+      gap: 4px;
+    }
+
+    thead th button.sort-btn:hover { text-decoration: underline; }
 
     tbody td {
       padding: 7px 8px;
@@ -268,28 +360,54 @@
       word-break: break-word;
     }
 
-
-    .num {
+    td.nowrap { white-space: nowrap; }
+    td.num, th.num {
       text-align: right;
       font-variant-numeric: tabular-nums;
+    }
+    th.num button.sort-btn { justify-content: flex-end; width: 100%; }
+
+    .match-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      padding: 0 5px;
       white-space: nowrap;
     }
 
-
-    .pager {
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-      gap: 8px;
-      flex-wrap: wrap;
+    mark {
+      background: var(--mark-bg);
+      color: var(--fg);
+      padding: 0 1px;
     }
 
+    .conventions {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .view-section {
+      max-width: 820px;
+    }
+
+    .view-section ul, .view-section ol {
+      padding-left: 20px;
+      margin: 6px 0 12px;
+    }
+
+    .view-section li { margin: 4px 0; }
+
+    .copy-feedback {
+      font-size: 12px;
+      color: var(--fg);
+    }
 
     footer {
-      margin-top: 28px;
+      margin-top: 24px;
       padding-top: 12px;
       border-top: 1px solid var(--line);
       font-size: 12px;
@@ -299,446 +417,1551 @@
       justify-content: space-between;
       gap: 8px;
     }
+
+    @media (max-width: 767px) {
+      nav.tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .toolbar, .search-group, .action-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .toolbar input[type="search"], .toolbar select, input[type="number"] {
+        font-size: 16px;
+        width: 100%;
+      }
+      .caveat-toggle { display: inline-flex; margin-bottom: 4px; }
+      .caveat-body.collapsed { display: none; }
+    }
+
+    @media print {
+      header .header-actions, nav.tabs, .toolbar, .pager, .translate-panel { display: none !important; }
+      .table-wrap { overflow: visible; }
+      thead th { position: static; }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#dataTable">Skip to table</a>
   <div class="container">
     <header>
       <div>
         <h1>Velvet Knowledge Hub</h1>
+        <p class="purpose">Read-only reference snapshot for Korea, China, and New Zealand velvet records.</p>
         <p class="meta-line" id="metaSummary">Loading snapshot metadata…</p>
       </div>
       <div class="header-actions">
+        <a class="btn-link" href="#glossary" id="glossaryLink">Glossary</a>
+        <a class="btn-link" href="#about" id="aboutLink">About</a>
         <button type="button" id="translateToggle" aria-expanded="false" aria-controls="translatePanel" aria-pressed="false">Translate</button>
       </div>
     </header>
 
-
-    <section id="translatePanel" class="translate-panel hidden" role="region" aria-label="Translation options">
-      <div class="translate-links">
-        <span>Open via Google Translate:</span>
-        <a id="trKo" class="btn-link" href="#" target="_blank" rel="noopener noreferrer">한국어 (ko)</a>
-        <a id="trZh" class="btn-link" href="#" target="_blank" rel="noopener noreferrer">中文(简体) (zh-CN)</a>
-        <a id="trVi" class="btn-link" href="#" target="_blank" rel="noopener noreferrer">Tiếng Việt (vi)</a>
-      </div>
-      <p>Built-in browser translation: right-click anywhere and choose "Translate" in Chrome, or tap the Page Menu (aA) → "Translate Website" in Safari.</p>
+    <section id="translatePanel" class="panel translate-panel hidden" role="region" aria-label="Translation options">
+      <p><strong>Built-in browser translation:</strong> in Chrome, right-click the page and choose Translate; in Safari, open the Page Menu (aA) and choose Translate Website; in Edge, click the Translate icon in the address bar.</p>
+      <p>External Google Translate links are not shown because they may be blocked in some regions.</p>
       <p>English is the verified reference; machine translation is for convenience only.</p>
     </section>
 
-
-    <div id="staleBanner" class="notice hidden" role="alert"></div>
-
-
-    <!-- Fixed 1-line subtitles (required scope caveats) -->
-    <section class="subnotes" aria-label="Scope caveats">
-      <span><strong>Products:</strong> Origin_Verified 0%</span>
-      <span><strong>Market counts:</strong> OEM 포함</span>
-      <span><strong>Trade statistics:</strong> All origins combined</span>
-    </section>
-
+    <div id="hashNotice" class="notice-bar hidden" role="status" aria-live="polite">
+      <span id="hashNoticeText"></span>
+      <button type="button" id="hashNoticeDismiss">Dismiss</button>
+    </div>
 
     <nav class="tabs" role="tablist" aria-label="Datasets" id="tabBar"></nav>
 
-
-    <section class="toolbar">
-      <div id="datasetMeta">Select a dataset to inspect published records.</div>
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <input type="search" id="searchInput" placeholder="Filter visible rows…" aria-label="Filter rows">
-        <a id="csvDownload" href="#" download>Download CSV</a>
+    <main id="datasetView" role="tabpanel">
+      <div class="dataset-head">
+        <div class="dataset-meta" id="datasetMeta">Loading…</div>
+        <div class="dataset-meta hidden" id="datasetExtraMeta"></div>
       </div>
-    </section>
 
+      <section class="caveat-bar" aria-label="Scope note">
+        <button type="button" class="caveat-toggle" id="caveatToggle" aria-expanded="false" aria-controls="caveatBody">Scope note</button>
+        <div class="caveat-body collapsed" id="caveatBody">
+          <div id="caveatText"></div>
+          <div class="caveat-meta">
+            <button type="button" class="text-btn" id="whatThisMeansBtn" aria-expanded="false" aria-controls="whatThisMeansBody">what this means</button>
+            <a href="#glossary" id="caveatGlossaryLink">Open Glossary</a>
+          </div>
+          <p id="whatThisMeansBody" class="hidden" style="margin:6px 0 0;color:var(--muted);"></p>
+        </div>
+      </section>
 
-    <div class="table-wrap">
-      <table>
-        <thead id="tableHead"></thead>
-        <tbody id="tableBody">
-          <tr><td>Loading…</td></tr>
-        </tbody>
-      </table>
-    </div>
+      <section class="toolbar">
+        <div class="search-group">
+          <label for="searchInput" class="sr-only" id="searchLabel">Search all rows (all fields)</label>
+          <input type="search" id="searchInput" placeholder="Search all rows (all fields)" aria-label="Search all rows (all fields)">
+          <button type="button" id="clearSearchBtn" class="hidden">Clear</button>
+          <span id="searchStatus" aria-live="polite"></span>
+        </div>
+        <div class="action-group">
+          <label for="rowsPerPage">Rows:
+            <select id="rowsPerPage" aria-label="Rows per page">
+              <option value="25">25</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+          <button type="button" id="copyLinkBtn">Copy link</button>
+          <span id="copyFeedback" class="copy-feedback" aria-live="polite"></span>
+          <a id="csvDownload" class="btn-link" href="data/products.csv" download>Download full CSV</a>
+        </div>
+      </section>
+      <p class="meta-line" style="margin:-4px 0 8px;">Search text is included in the copied link.</p>
 
-
-    <div class="pager">
-      <span id="rowSummary">0 rows</span>
-      <div>
-        <button type="button" id="prevPage">Previous</button>
-        <span id="pageInfo" style="margin:0 8px;">Page 1 / 1</span>
-        <button type="button" id="nextPage">Next</button>
+      <div class="pager" id="pagerTop">
+        <span id="rowSummaryTop" aria-live="polite">Loading…</span>
+        <div class="pager-controls">
+          <button type="button" data-page-action="first">First</button>
+          <button type="button" data-page-action="prev">Previous</button>
+          <label>Page <input type="number" id="pageInputTop" min="1" value="1" aria-label="Page number"></label>
+          <span id="pageTotalTop">/ 1</span>
+          <button type="button" data-page-action="next">Next</button>
+          <button type="button" data-page-action="last">Last</button>
+        </div>
       </div>
-    </div>
 
+      <div class="table-wrap" id="tableWrap">
+        <table id="dataTable" aria-busy="false">
+          <caption class="sr-only" id="tableCaption">Dataset table</caption>
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody">
+            <tr><td>Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pager" id="pagerBottom">
+        <span id="rowSummaryBottom">Loading…</span>
+        <div class="pager-controls">
+          <button type="button" data-page-action="first">First</button>
+          <button type="button" data-page-action="prev">Previous</button>
+          <label>Page <input type="number" id="pageInputBottom" min="1" value="1" aria-label="Page number"></label>
+          <span id="pageTotalBottom">/ 1</span>
+          <button type="button" data-page-action="next">Next</button>
+          <button type="button" data-page-action="last">Last</button>
+        </div>
+      </div>
+
+      <p class="conventions">— = no value recorded in the source. Download CSV provides the whole dataset at this snapshot.</p>
+    </main>
+
+    <section id="aboutView" class="view-section hidden" aria-label="About Velvet Knowledge Hub"></section>
+    <section id="glossaryView" class="view-section hidden" aria-label="Glossary"></section>
 
     <footer>
-      <span>Public allowlist snapshot · Internal notes and Drive identifiers excluded.</span>
-      <span id="versionFooter">VKH v3.1.2</span>
+      <span>Read-only snapshot. Internal notes are excluded.</span>
+      <span>Not indexed by search engines — share by direct link.</span>
+      <span id="versionFooter">VKH</span>
     </footer>
   </div>
 
-
   <script>
     (function () {
-      const PAGE_SIZE = 50;
+      'use strict';
 
+      const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const VALID_PAGE_SIZES = [25, 50, 100];
+      const DEFAULT_VIEW = 'products';
 
-      // M3: ds.key matches data/meta.json stale_thresholds_days keys 1:1
+      const FALLBACK_DATA_THROUGH = 'Data through: not available in v3.1.3 metadata (v3.2.0 adds it)';
+      const FALLBACK_SOURCE = 'Source: not available in v3.1.3 metadata';
+      const FALLBACK_AUTO_INGEST = 'Auto-ingest status: not available in v3.1.3 metadata (v3.2.0 adds it)';
+
       const DATASETS = [
-        { key: 'products', label: 'Products', json: 'data/products.json', csv: 'data/products.csv', staleDays: 35 },
-        { key: 'stats_qia_monthly', label: 'QIA Monthly', json: 'data/stats_qia_monthly.json', csv: 'data/stats_qia_monthly.csv', staleDays: 45 },
-        { key: 'stats_kcs_monthly', label: 'KCS Monthly', json: 'data/stats_kcs_monthly.json', csv: 'data/stats_kcs_monthly.csv', staleDays: 45 },
-        { key: 'stats_nz_monthly', label: 'NZ Stats Monthly', json: 'data/stats_nz_monthly.json', csv: 'data/stats_nz_monthly.csv', staleDays: 45 },
-        { key: 'stats_cn_monthly', label: 'CN Customs Monthly', json: 'data/stats_cn_monthly.json', csv: 'data/stats_cn_monthly.csv', staleDays: 45 },
-        { key: 'news_curation', label: 'News Curation', json: 'data/news_curation.json', csv: 'data/news_curation.csv', staleDays: 14 },
-        { key: 'yearbook_series', label: 'Yearbook Series', json: 'data/yearbook_series.json', csv: 'data/yearbook_series.csv', staleDays: 400 },
-        { key: 'yearbook_observations', label: 'Yearbook Observations', json: 'data/yearbook_observations.json', csv: 'data/yearbook_observations.csv', staleDays: 400 },
-        { key: 'regulations', label: 'Regulations', json: 'data/regulations.json', csv: 'data/regulations.csv', staleDays: 90 }
+        {
+          key: 'products',
+          view: 'products',
+          label: 'Products',
+          json: 'data/products.json',
+          csv: 'data/products.csv',
+          question: 'What velvet products are registered in Korea?',
+          agency: 'Ministry of Food and Drug Safety (MFDS) — product register',
+          unit: 'registrations (count)',
+          caveat: 'MFDS product registrations; includes OEM (private-label) products; origin is not verified in this register (Origin_Verified 0%).',
+          meaning: 'Counts registered products rather than verified New Zealand origin. Private-label (OEM) products are included.',
+          defaultSortField: 'CHNG_DT',
+          tieBreak: [{ field: 'Registry_ID', type: 'id' }],
+          columns: [
+            { field: 'Registry_ID', key: 'registry_id', label: 'Registry ID', type: 'id' },
+            { field: 'Category', key: 'category', label: 'Category', type: 'code' },
+            { field: 'PRDLST_REPORT_NO', key: 'report_no', label: 'Report number', type: 'id' },
+            { field: 'Product_Name_EN', key: 'product_name', label: 'Product name (English)', type: 'text' },
+            { field: 'PRDLST_NM', key: 'product_name_ko', label: 'Product name (Korean)', type: 'text' },
+            { field: 'Company_Name_EN', key: 'company_name', label: 'Company name (English)', type: 'text' },
+            { field: 'BSSH_NM', key: 'company_name_ko', label: 'Company name (Korean)', type: 'text' },
+            { field: 'Product_Class', key: 'product_class', label: 'Product class', type: 'code' },
+            { field: 'PRMS_DT', key: 'registered', label: 'Registration date', type: 'date' },
+            { field: 'PRMS_YEAR', key: 'registered_year', label: 'Registration year', type: 'date' },
+            { field: 'CHNG_DT', key: 'changed', label: 'Last changed', type: 'date' },
+            { field: 'Production_Ended', key: 'production_ended', label: 'Production ended', type: 'code' },
+            { field: 'Domestic_Dual_Use', key: 'dual_use', label: 'Domestic dual use', type: 'code' },
+            { field: 'Velvet_Form', key: 'velvet_form', label: 'Velvet form', type: 'code' },
+            { field: 'Velvet_Content_Pct', key: 'velvet_content_pct', label: 'Velvet content (%)', type: 'number' },
+            { field: 'Content_Basis', key: 'content_basis', label: 'Content basis', type: 'text' },
+            { field: 'RawMaterial_Count', key: 'raw_material_count', label: 'Raw materials (count)', type: 'number' },
+            { field: 'Brand_Group', key: 'brand_group', label: 'Brand group', type: 'text', exportOnly: true },
+            { field: 'Brand_Word', key: 'brand_word', label: 'Brand word', type: 'text' },
+            { field: 'Brand_Owner', key: 'brand_owner', label: 'Brand owner', type: 'text' },
+            { field: 'Status', key: 'status', label: 'Status', type: 'code' }
+          ]
+        },
+        {
+          key: 'stats_qia_monthly',
+          view: 'qia',
+          label: 'Korea QIA (quarantine)',
+          json: 'data/stats_qia_monthly.json',
+          csv: 'data/stats_qia_monthly.csv',
+          question: 'What did Korea import last month (quarantine inspections)?',
+          agency: 'Korea Animal and Plant Quarantine Agency (QIA)',
+          unit: 'import events (count); weight (kg)',
+          caveat: 'QIA import inspection statistics: counts of import events and weight (kg); all origins combined.',
+          meaning: 'Reflects quarantine inspections at entry, not customs clearance. Totals combine all exporting countries.',
+          defaultSortField: 'year_month',
+          tieBreak: [
+            { field: 'country_as_exporting', type: 'text' },
+            { field: 'product_en', type: 'text' },
+            { field: 'ym_index', type: 'id' }
+          ],
+          columns: [
+            { field: 'year', key: 'year', label: 'Year', type: 'date' },
+            { field: 'year_month', key: 'month', label: 'Month', type: 'date' },
+            { field: 'country_as_exporting', key: 'country_exporting', label: 'Exporting country', type: 'code' },
+            { field: 'country_ko', key: 'country_ko', label: 'Country (Korean)', type: 'text' },
+            { field: 'product_ko', key: 'product_ko', label: 'Product (Korean)', type: 'text' },
+            { field: 'product_en', key: 'product_en', label: 'Product (English)', type: 'text' },
+            { field: 'events', key: 'events', label: 'Import events (count)', type: 'number' },
+            { field: 'kg', key: 'kg', label: 'Imports (kg)', type: 'number' },
+            { field: 'pulled_on', key: 'pulled', label: 'Pulled on', type: 'date' },
+            { field: 'ym_index', key: 'month_index', label: 'Year-month index', type: 'id' }
+          ]
+        },
+        {
+          key: 'stats_kcs_monthly',
+          view: 'kcs',
+          label: 'Korea KCS (customs)',
+          json: 'data/stats_kcs_monthly.json',
+          csv: 'data/stats_kcs_monthly.csv',
+          question: 'What cleared Korean customs last month?',
+          agency: 'Korea Customs Service (KCS)',
+          unit: 'weight (kg); value (US$ thousand)',
+          caveat: 'KCS customs statistics: import weight (kg) and value (US$ thousand); all origins combined.',
+          meaning: 'Reflects customs clearance by country of origin. Values are reported in thousand US dollars.',
+          defaultSortField: 'year_month',
+          tieBreak: [
+            { field: 'country_origin', type: 'text' },
+            { field: 'hs10', type: 'code' }
+          ],
+          columns: [
+            { field: 'year', key: 'year', label: 'Year', type: 'date' },
+            { field: 'year_month', key: 'month', label: 'Month', type: 'date' },
+            { field: 'country_origin', key: 'origin_country', label: 'Country of origin', type: 'code' },
+            { field: 'country_ko', key: 'country_ko', label: 'Country (Korean)', type: 'text' },
+            { field: 'hs10', key: 'hs10', label: 'HS10 code', type: 'code' },
+            { field: 'hs_label_official', key: 'hs_label', label: 'HS10 label (official)', type: 'text' },
+            { field: 'import_kg', key: 'import_kg', label: 'Imports (kg)', type: 'number' },
+            { field: 'import_usd_thousand', key: 'import_usd_thousand', label: 'Imports (US$ thousand)', type: 'number' },
+            { field: 'pulled_on', key: 'pulled', label: 'Pulled on', type: 'date' },
+            { field: 'ym_index', key: 'month_index', label: 'Year-month index', type: 'id' }
+          ]
+        },
+        {
+          key: 'stats_nz_monthly',
+          view: 'nzstats',
+          label: 'NZ Stats (exports)',
+          json: 'data/stats_nz_monthly.json',
+          csv: 'data/stats_nz_monthly.csv',
+          question: 'What did New Zealand export last month?',
+          agency: 'Stats NZ',
+          unit: 'quantity (kg); FOB value (NZ$)',
+          caveat: 'Stats NZ export statistics: quantity (kg) and FOB value (NZ$); all destinations.',
+          meaning: 'Covers New Zealand merchandise exports reported on a Free On Board (NZ$) basis across destinations.',
+          defaultSortField: 'year_month',
+          tieBreak: [
+            { field: 'destination', type: 'text' },
+            { field: 'product_line', type: 'code' }
+          ],
+          columns: [
+            { field: 'year', key: 'year', label: 'Year', type: 'date' },
+            { field: 'year_month', key: 'month', label: 'Month', type: 'date' },
+            { field: 'destination', key: 'destination', label: 'Destination', type: 'code' },
+            { field: 'product_line', key: 'product_line', label: 'Product line', type: 'code' },
+            { field: 'qty_kg', key: 'qty_kg', label: 'Exports (kg)', type: 'number' },
+            { field: 'fob_nzd', key: 'fob_nzd', label: 'FOB (NZ$)', type: 'number' },
+            { field: 'pulled_on', key: 'pulled', label: 'Pulled on', type: 'date' },
+            { field: 'ym_index', key: 'month_index', label: 'Year-month index', type: 'id' }
+          ]
+        },
+        {
+          key: 'stats_cn_monthly',
+          view: 'cncustoms',
+          label: 'China Customs',
+          json: 'data/stats_cn_monthly.json',
+          csv: 'data/stats_cn_monthly.csv',
+          question: 'What does China report for velvet trade last month?',
+          agency: 'China Customs',
+          unit: 'weight (kg); value (US$)',
+          caveat: "Monthly customs statistics as reported by China; direction is China's trade direction; all origins combined.",
+          meaning: "Import means goods entering China; Export means goods leaving China. HS8 05079090 is broader than velvet.",
+          defaultSortField: 'year_month',
+          tieBreak: [
+            { field: 'direction', type: 'code' },
+            { field: 'partner_en', type: 'text' },
+            { field: 'hs8', type: 'code' }
+          ],
+          columns: [
+            { field: 'year', key: 'year', label: 'Year', type: 'date' },
+            { field: 'year_month', key: 'month', label: 'Month', type: 'date' },
+            { field: 'direction', key: 'direction', label: 'Direction', type: 'code' },
+            { field: 'partner_cn', key: 'partner_cn', label: 'Partner (Chinese)', type: 'text' },
+            { field: 'partner_en', key: 'partner_en', label: 'Partner (English)', type: 'text' },
+            { field: 'hs8', key: 'hs8', label: 'HS8 code', type: 'code' },
+            { field: 'goods_label_cn', key: 'goods_label_cn', label: 'Goods label (Chinese)', type: 'text' },
+            { field: 'qty_kg', key: 'qty_kg', label: 'Quantity (kg)', type: 'number' },
+            { field: 'qty_unit', key: 'qty_unit', label: 'Quantity unit', type: 'text' },
+            { field: 'usd', key: 'usd', label: 'Value (US$)', type: 'number' },
+            { field: 'pulled_on', key: 'pulled', label: 'Pulled on', type: 'date' },
+            { field: 'ym_index', key: 'month_index', label: 'Year-month index', type: 'id' }
+          ]
+        },
+        {
+          key: 'news_curation',
+          view: 'news',
+          label: 'News',
+          json: 'data/news_curation.json',
+          csv: 'data/news_curation.csv',
+          question: 'What changed in the news?',
+          agency: 'SeoulDesk curated news (Velvet-News-Master)',
+          unit: 'news items (curated clusters)',
+          caveat: 'Curated news list — manual curation, not a census; titles are mostly Korean; summary and pillar are filled for some items only; excluded rows are not yet hidden in this snapshot (the exclusion filter arrives with snapshot v3.2.0) — the CSV has all source rows.',
+          meaning: 'Items are clustered manually from Korean media. English summaries are present for a small subset only.',
+          defaultSortField: 'Pub_Date',
+          tieBreak: [{ field: 'cluster_id', type: 'number' }],
+          columns: [
+            { field: 'cluster_id', key: 'cluster_id', label: 'Cluster ID', type: 'id' },
+            { field: 'rep_title', key: 'title', label: 'Title', type: 'text' },
+            { field: 'rep_url', key: 'url', label: 'Link', type: 'url' },
+            { field: 'article_count', key: 'article_count', label: 'Articles in cluster', type: 'number' },
+            { field: 'Pillar_Axis', key: 'pillar', label: 'Pillar / axis', type: 'code' },
+            { field: 'Summary_EN', key: 'summary', label: 'Summary (English)', type: 'text' },
+            { field: 'Outlet', key: 'outlet', label: 'Outlet', type: 'text' },
+            { field: 'Pub_Date', key: 'published', label: 'Published date', type: 'date' },
+            { field: 'Source_Tier', key: 'source_tier', label: 'Source tier', type: 'code' }
+          ]
+        },
+        {
+          key: 'yearbook_series',
+          view: 'yearbook-series',
+          label: 'Yearbook Series',
+          json: 'data/yearbook_series.json',
+          csv: 'data/yearbook_series.csv',
+          question: 'Which annual velvet series exist, and how far do they run?',
+          agency: 'Source publications (SRC-*): MFDS Food and Drug Statistical Yearbook; Korean Medicine Yearbook; QIA inspection statistics; KIOM survey; MAFRA livestock statistics',
+          unit: 'per series (Unit_Display)',
+          caveat: 'Annual series index; each series cites its own source (SRC-*) and unit; coverage and last year differ by series.',
+          meaning: 'This tab catalogues annual series definitions. Actual annual values are in Yearbook Observations.',
+          defaultSortField: 'Last_Year',
+          tieBreak: [{ field: 'Series_ID', type: 'id' }],
+          columns: [
+            { field: 'Series_ID', key: 'series_id', label: 'Series ID', type: 'id' },
+            { field: 'Metric_No', key: 'metric_no', label: 'Metric no.', type: 'id' },
+            { field: 'Panel_Ref', key: 'panel_ref', label: 'Panel reference', type: 'code' },
+            { field: 'Series_Name_EN', key: 'series_name', label: 'Series name', type: 'text' },
+            { field: 'Series_Name_KO', key: 'series_name_ko', label: 'Series name (Korean)', type: 'text' },
+            { field: 'Panel_Label', key: 'panel', label: 'Panel', type: 'text' },
+            { field: 'Unit_Native', key: 'unit_native', label: 'Unit (native)', type: 'text' },
+            { field: 'Unit_Display', key: 'unit', label: 'Unit', type: 'text' },
+            { field: 'Basis', key: 'basis', label: 'Basis', type: 'code' },
+            { field: 'Source_ID', key: 'source_id', label: 'Source ID', type: 'code' },
+            { field: 'First_Year', key: 'first_year', label: 'First year', type: 'date' },
+            { field: 'Last_Year', key: 'last_year', label: 'Last year', type: 'date' },
+            { field: 'Status', key: 'status', label: 'Status', type: 'code' },
+            { field: 'Series_Type', key: 'series_type', label: 'Series type', type: 'code' },
+            { field: 'Can_Aggregate', key: 'can_aggregate', label: 'Can aggregate', type: 'code' }
+          ]
+        },
+        {
+          key: 'yearbook_observations',
+          view: 'yearbook-observations',
+          label: 'Yearbook Observations',
+          json: 'data/yearbook_observations.json',
+          csv: 'data/yearbook_observations.csv',
+          question: 'What are the annual values for each series?',
+          agency: 'Source publications (SRC-*): MFDS Food and Drug Statistical Yearbook; Korean Medicine Yearbook; QIA inspection statistics; KIOM survey; MAFRA livestock statistics',
+          unit: 'Unit_Native; KRW; NZ$ (fixed FX 800)',
+          caveat: 'Annual observations from the cited source publications; rows without a KRW or NZ$ conversion show —.',
+          meaning: 'Each row holds one annual observation. Converted rows use a fixed reference rate of KRW 800 = NZ$1 with no reference date recorded.',
+          defaultSortField: 'Year',
+          tieBreak: [{ field: 'Series_ID', type: 'id' }],
+          columns: [
+            { field: 'Obs_ID', key: 'obs_id', label: 'Observation ID', type: 'id' },
+            { field: 'Series_ID', key: 'series_id', label: 'Series ID', type: 'id' },
+            { field: 'Metric_No', key: 'metric_no', label: 'Metric no.', type: 'id' },
+            { field: 'Year', key: 'year', label: 'Year', type: 'date' },
+            { field: 'Value_Native', key: 'value_native', label: 'Value (native unit)', type: 'number' },
+            { field: 'Unit_Native', key: 'unit_native', label: 'Unit', type: 'text' },
+            { field: 'Value_KRW', key: 'value_krw', label: 'Value (KRW)', type: 'number' },
+            { field: 'Value_NZD', key: 'value_nzd', label: 'Value (NZ$)', type: 'number' },
+            { field: 'FX_Rate', key: 'fx_rate', label: 'FX rate (KRW = NZ$1)', type: 'number' },
+            { field: 'Basis', key: 'basis', label: 'Basis', type: 'text' },
+            { field: 'Source_ID', key: 'source_id', label: 'Source ID', type: 'code' },
+            { field: 'Source_Publication', key: 'source_publication', label: 'Source publication', type: 'text' }
+          ]
+        },
+        {
+          key: 'regulations',
+          view: 'regulations',
+          label: 'Regulations',
+          json: 'data/regulations.json',
+          csv: 'data/regulations.csv',
+          question: 'Which rules apply to velvet?',
+          agency: 'Korean regulators as listed in Issuer (mostly MFDS)',
+          unit: 'documents (count)',
+          caveat: 'Regulatory documents as indexed; Issued date and effective date are different fields; a future effective date is a provision note, not a publication date.',
+          meaning: 'A future effective date marks an upcoming provision and is sorted below issued dates so it does not appear as the latest publication.',
+          defaultSortField: 'Issued',
+          tieBreak: [{ field: 'ID', type: 'id' }],
+          columns: [
+            { field: 'ID', key: 'id', label: 'ID', type: 'id' },
+            { field: 'Document (English title)', key: 'document', label: 'Document', type: 'text' },
+            { field: 'Official Korean title', key: 'korean_title', label: 'Korean title', type: 'text' },
+            { field: 'Issuer', key: 'issuer', label: 'Issuer', type: 'text' },
+            { field: 'Document number', key: 'document_number', label: 'Document number', type: 'id' },
+            { field: 'Issued', key: 'issued', label: 'Issued', type: 'date' },
+            { field: 'Effective / last amended', key: 'effective', label: 'Effective / last amended', type: 'date' },
+            { field: 'Official source URL', key: 'source_url', label: 'Official source', type: 'url' },
+            { field: 'Velvet-related provision', key: 'velvet_provision', label: 'Velvet-related provision', type: 'text' },
+            { field: 'English summary (what the document regulates)', key: 'summary', label: 'English summary', type: 'text' }
+          ]
+        }
       ];
 
-
-      const state = {
-        meta: null,
-        activeKey: 'products',
-        cache: {},
-        rows: [],
-        columns: [],
-        filtered: [],
-        page: 1
-      };
-
-
-      const el = {
-        metaSummary: document.getElementById('metaSummary'),
-        staleBanner: document.getElementById('staleBanner'),
-        tabBar: document.getElementById('tabBar'),
-        datasetMeta: document.getElementById('datasetMeta'),
-        searchInput: document.getElementById('searchInput'),
-        csvDownload: document.getElementById('csvDownload'),
-        tableHead: document.getElementById('tableHead'),
-        tableBody: document.getElementById('tableBody'),
-        rowSummary: document.getElementById('rowSummary'),
-        pageInfo: document.getElementById('pageInfo'),
-        prevPage: document.getElementById('prevPage'),
-        nextPage: document.getElementById('nextPage'),
-        versionFooter: document.getElementById('versionFooter'),
-        translateToggle: document.getElementById('translateToggle'),
-        translatePanel: document.getElementById('translatePanel'),
-        trKo: document.getElementById('trKo'),
-        trZh: document.getElementById('trZh'),
-        trVi: document.getElementById('trVi')
-      };
-
-
-      function updateTranslateLinks() {
-        const encoded = encodeURIComponent(window.location.href);
-        el.trKo.href = 'https://translate.google.com/translate?sl=en&tl=ko&u=' + encoded;
-        el.trZh.href = 'https://translate.google.com/translate?sl=en&tl=zh-CN&u=' + encoded;
-        el.trVi.href = 'https://translate.google.com/translate?sl=en&tl=vi&u=' + encoded;
-      }
-
-
-      function isValidYmd(year, month, day) {
-        if (year < 1900 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) {
-          return false;
-        }
-        const d = new Date(Date.UTC(year, month - 1, day));
-        return d.getUTCFullYear() === year && d.getUTCMonth() === month - 1 && d.getUTCDate() === day;
-      }
-
-
-      // M4: Safely parse YYYYMMDD, YYYY-MM-DD, ISO timestamps, YYYY-MM, YYYY, and embedded ISO dates
-      function parseDateSafe(raw) {
-        if (raw === null || raw === undefined || raw === '') return null;
-        const s = String(raw).trim();
-        if (!s) return null;
-
-
-        if (/^\d{8}$/.test(s)) {
-          const y = Number(s.slice(0, 4));
-          const mo = Number(s.slice(4, 6));
-          const d = Number(s.slice(6, 8));
-          return isValidYmd(y, mo, d) ? new Date(Date.UTC(y, mo - 1, d)) : null;
-        }
-
-
-        const isoMatches = s.match(/\b(\d{4})-(\d{2})-(\d{2})\b/g);
-        if (isoMatches && isoMatches.length > 0) {
-          let bestMs = null;
-          for (let i = 0; i < isoMatches.length; i++) {
-            const token = isoMatches[i];
-            const y = Number(token.slice(0, 4));
-            const mo = Number(token.slice(5, 7));
-            const d = Number(token.slice(8, 10));
-            if (!isValidYmd(y, mo, d)) continue;
-            const ms = Date.UTC(y, mo - 1, d);
-            if (bestMs === null || ms > bestMs) bestMs = ms;
-          }
-          if (bestMs !== null) return new Date(bestMs);
-        }
-
-
-        if (/^\d{4}-\d{2}$/.test(s)) {
-          const y = Number(s.slice(0, 4));
-          const mo = Number(s.slice(5, 7));
-          return isValidYmd(y, mo, 1) ? new Date(Date.UTC(y, mo - 1, 1)) : null;
-        }
-
-
-        if (/^\d{4}$/.test(s)) {
-          const y = Number(s);
-          return y >= 1900 && y <= 2100 ? new Date(Date.UTC(y, 0, 1)) : null;
-        }
-
-
-        const parsed = new Date(s);
-        return isNaN(parsed.getTime()) ? null : parsed;
-      }
-
-
-      function daysSince(dateObj) {
-        if (!dateObj) return null;
-        return Math.floor((Date.now() - dateObj.getTime()) / 86400000);
-      }
-
-
-      // M3: Uniform snapshot-date basis across ALL datasets (latest_date first, generated_at_kst fallback only if absent)
-      function isStale(ds, tableMeta) {
-        const latest = tableMeta && tableMeta.latest_date ? parseDateSafe(tableMeta.latest_date) : null;
-        const gen = state.meta && state.meta.generated_at_kst ? parseDateSafe(state.meta.generated_at_kst) : null;
-        const thresholds = (state.meta && state.meta.stale_thresholds_days) || {};
-        const threshold = Object.prototype.hasOwnProperty.call(thresholds, ds.key) ? thresholds[ds.key] : ds.staleDays;
-        const refDate = latest || gen;
-        const basis = latest ? 'latest_date' : (gen ? 'generated_at_kst' : 'none');
-        const age = daysSince(refDate);
-        return age !== null && age > threshold
-          ? { stale: true, age, threshold, basis }
-          : { stale: false, age, threshold, basis };
-      }
-
+      const GLOSSARY_TERMS = [
+        { key: 'QIA', term: 'QIA', def: 'Korea Animal and Plant Quarantine Agency.' },
+        { key: 'KCS', term: 'KCS', def: 'Korea Customs Service.' },
+        { key: 'CHINA CUSTOMS', term: 'China Customs', def: 'China Customs monthly trade statistics.' },
+        { key: 'NZ STATS', term: 'NZ Stats', def: 'Stats NZ monthly merchandise export statistics.' },
+        { key: 'MFDS', term: 'MFDS', def: 'Ministry of Food and Drug Safety (Republic of Korea).' },
+        { key: 'OEM', term: 'OEM', def: 'Private-label (original equipment manufacturer).' },
+        { key: 'PULLED_ON', term: 'pulled_on', def: 'Date the row was extracted from its source.' },
+        { key: 'YM_INDEX', term: 'ym_index', def: 'Year-month numeric index (YYYYMM).' },
+        { key: 'FX_RATE', term: 'FX_Rate', def: 'Fixed KRW 800 = NZ$1; no reference date recorded.' },
+        { key: 'HFF', term: 'HFF / "N/A (HFF)"', def: 'definition pending (data owner confirmation).' },
+        { key: 'ORIGIN_VERIFIED', term: 'Origin_Verified', def: 'definition pending (data owner confirmation).' },
+        { key: 'EVENTS', term: 'events', def: 'definition pending (what counts as an import event).' },
+        { key: 'SOURCE_TIER', term: 'Source_Tier', def: 'definition pending (data owner confirmation; tiers 1–4).' },
+        { key: 'BASIS', term: 'Basis codes', def: 'definition pending (FE, KRW_NOMINAL, PHYS_KG, COUNT, HEAD, DE / 0.33).' },
+        { key: 'CAN_AGGREGATE', term: 'Can_Aggregate', def: 'definition pending (data owner confirmation).' },
+        { key: 'DUAL_USE', term: 'Domestic_Dual_Use (O / N)', def: 'definition pending (data owner confirmation).' },
+        { key: 'STATUS', term: 'Status values', def: 'definition pending (NO_SALE, NA_B2B, SALE_FOUND_NO_CONTENT, PENDING, CONTENT_CAPTURED).' },
+        { key: 'SERIES_TYPE', term: 'Series_Type', def: 'definition pending (observed / derived / composite).' },
+        { key: 'PANEL_REF', term: 'Panel_Ref', def: 'definition pending (M01–M12, X01).' },
+        { key: 'SOURCE_ID', term: 'Source_ID (SRC-*)', def: 'definition pending (data owner confirmation).' }
+      ];
 
       function escapeHtml(val) {
         return String(val === null || val === undefined ? '' : val)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-
-      function renderCell(val) {
-        const s = val === null || val === undefined ? '' : String(val);
-        if (/^https?:\/\//.test(s)) {
-          return '<a href="' + escapeHtml(s) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(s) + '</a>';
+      function safeUrl(raw) {
+        if (raw === null || raw === undefined) return null;
+        const s = String(raw).trim();
+        if (!s) return null;
+        try {
+          const u = new URL(s);
+          if (u.protocol === 'http:' || u.protocol === 'https:') {
+            return u.href;
+          }
+          return null;
+        } catch (err) {
+          return null;
         }
-        return escapeHtml(s);
       }
 
+      function isValidYmd(year, month, day) {
+        if (year < 1900 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) {
+          return false;
+        }
+        const daysInMonth = [
+          31,
+          (year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)) ? 29 : 28,
+          31, 30, 31, 30, 31, 31, 30, 31, 30, 31
+        ];
+        return day <= daysInMonth[month - 1];
+      }
 
-      function collectColumns(rows) {
-        const seen = Object.create(null);
-        const cols = [];
-        for (let i = 0; i < rows.length; i++) {
-          const keys = Object.keys(rows[i] || {});
-          for (let j = 0; j < keys.length; j++) {
-            const k = keys[j];
-            if (!seen[k]) {
-              seen[k] = true;
-              cols.push(k);
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function extractBaselineDate(generatedAtKst) {
+        if (!generatedAtKst) return '';
+        const m = String(generatedAtKst).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!m) return '';
+        const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+        return isValidYmd(y, mo, d) ? m[1] + '-' + m[2] + '-' + m[3] : '';
+      }
+
+      function compareFuture(precision, sortKey, baselineYmd) {
+        if (!baselineYmd || precision === 'invalid') return false;
+        const b = baselineYmd.split('-');
+        const bKeyDay = b[0] + b[1] + b[2];
+        const bKeyMonth = b[0] + b[1];
+        const bKeyYear = b[0];
+        if (precision === 'day') return sortKey > bKeyDay;
+        if (precision === 'month') return sortKey.slice(0, 6) > bKeyMonth;
+        if (precision === 'year') return sortKey.slice(0, 4) > bKeyYear;
+        return false;
+      }
+
+      // Shared Appendix C parser contract: strict forms only, no native Date(s) fallback.
+      function parseDate(raw, baselineYmd) {
+        const rawStr = raw === null || raw === undefined ? '' : String(raw);
+        const s = rawStr.trim();
+        if (!s) {
+          return { raw: rawStr, sortKey: '', precision: 'invalid', display: '—', isFuture: false };
+        }
+
+        let m;
+        // 1. Strict YYYYMMDD
+        m = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+        if (m) {
+          const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+          if (isValidYmd(y, mo, d)) {
+            const sortKey = m[1] + m[2] + m[3];
+            return {
+              raw: rawStr,
+              sortKey: sortKey,
+              precision: 'day',
+              display: d + ' ' + MONTHS[mo - 1] + ' ' + y,
+              isFuture: compareFuture('day', sortKey, baselineYmd)
+            };
+          }
+          return { raw: rawStr, sortKey: '', precision: 'invalid', display: '"' + s + '"', isFuture: false };
+        }
+
+        // 2. Strict leading YYYY-MM-DD (ignores trailing text / subsequent dates)
+        m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?=$|[\s(,;T])/);
+        if (m) {
+          const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+          if (isValidYmd(y, mo, d)) {
+            const sortKey = m[1] + m[2] + m[3];
+            return {
+              raw: rawStr,
+              sortKey: sortKey,
+              precision: 'day',
+              display: d + ' ' + MONTHS[mo - 1] + ' ' + y,
+              isFuture: compareFuture('day', sortKey, baselineYmd)
+            };
+          }
+          return { raw: rawStr, sortKey: '', precision: 'invalid', display: '"' + s + '"', isFuture: false };
+        }
+
+        // 3. Strict leading YYYY-MM (rejects YYYY-MM.DD, YYYY-MM/DD, YYYY-MM-invalid)
+        m = s.match(/^(\d{4})-(\d{2})(?=$|[\s(,;])/);
+        if (m) {
+          const y = Number(m[1]), mo = Number(m[2]);
+          if (y >= 1900 && y <= 2100 && mo >= 1 && mo <= 12) {
+            const sortKey = m[1] + m[2] + '00';
+            return {
+              raw: rawStr,
+              sortKey: sortKey,
+              precision: 'month',
+              display: MONTHS[mo - 1] + ' ' + y,
+              isFuture: compareFuture('month', sortKey, baselineYmd)
+            };
+          }
+          return { raw: rawStr, sortKey: '', precision: 'invalid', display: '"' + s + '"', isFuture: false };
+        }
+
+        // 4. Strict leading YYYY
+        m = s.match(/^(\d{4})(?=$|[\s(,;])/);
+        if (m) {
+          const y = Number(m[1]);
+          if (y >= 1900 && y <= 2100) {
+            const sortKey = m[1] + '0000';
+            return {
+              raw: rawStr,
+              sortKey: sortKey,
+              precision: 'year',
+              display: String(y),
+              isFuture: compareFuture('year', sortKey, baselineYmd)
+            };
+          }
+          return { raw: rawStr, sortKey: '', precision: 'invalid', display: '"' + s + '"', isFuture: false };
+        }
+
+        return { raw: rawStr, sortKey: '', precision: 'invalid', display: '"' + s + '"', isFuture: false };
+      }
+
+      function parseDateSearchToken(q) {
+        const s = String(q || '').trim();
+        if (!s) return null;
+        if (/^\d{8}$/.test(s) || /^\d{4}-\d{2}-\d{2}$/.test(s) || /^\d{4}-\d{2}$/.test(s) || /^\d{4}$/.test(s)) {
+          const p = parseDate(s, '');
+          if (p.precision !== 'invalid') return p;
+        }
+        return null;
+      }
+
+      function formatKstTimestamp(raw) {
+        if (!raw) return 'Not available';
+        const s = String(raw).trim();
+        const m = s.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+        if (m) {
+          const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+          if (isValidYmd(y, mo, d)) {
+            return d + ' ' + MONTHS[mo - 1] + ' ' + y + ', ' + m[4] + ':' + m[5] + ' KST';
+          }
+        }
+        return s.replace(/\+09:00$/, ' KST');
+      }
+
+      function getDatasetByView(view) {
+        return DATASETS.find(function (d) { return d.view === view; }) || null;
+      }
+
+      function getVisibleColumns(ds) {
+        return ds.columns.filter(function (c) { return !c.exportOnly; });
+      }
+
+      function getColByKey(ds, key) {
+        return ds.columns.find(function (c) { return c.key === key && !c.exportOnly; }) || null;
+      }
+
+      function getColByField(ds, field) {
+        return ds.columns.find(function (c) { return c.field === field && !c.exportOnly; }) || null;
+      }
+
+      function parseHash(rawHash) {
+        const clean = String(rawHash || '').replace(/^#/, '');
+        if (!clean) {
+          return { view: DEFAULT_VIEW, params: {}, hasQueryParam: false, invalid: false };
+        }
+        const qIdx = clean.indexOf('?');
+        const viewPart = (qIdx === -1 ? clean : clean.slice(0, qIdx)).toLowerCase();
+        const paramStr = qIdx === -1 ? '' : clean.slice(qIdx + 1);
+        const isKnownView = viewPart === 'about' || viewPart === 'glossary' || Boolean(getDatasetByView(viewPart));
+        if (!isKnownView) {
+          return { view: DEFAULT_VIEW, params: {}, hasQueryParam: false, invalid: true };
+        }
+
+        const params = {};
+        let hasQueryParam = false;
+        if (paramStr) {
+          const parts = paramStr.split('&');
+          for (let i = 0; i < parts.length; i++) {
+            const pair = parts[i];
+            if (!pair) continue;
+            const eq = pair.indexOf('=');
+            const rawKey = eq === -1 ? pair : pair.slice(0, eq);
+            const rawVal = eq === -1 ? '' : pair.slice(eq + 1);
+            const key = safeDecode(rawKey);
+            const val = safeDecode(rawVal.replace(/\+/g, ' '));
+            if (key === 'q') {
+              params.q = val;
+              hasQueryParam = true;
+            } else if (key === 'f' || key === 's' || key === 'p' || key === 'r' || key === 'term') {
+              params[key] = val;
             }
           }
         }
-        return cols;
+        return { view: viewPart, params: params, hasQueryParam: hasQueryParam, invalid: false };
       }
 
+      function safeDecode(s) {
+        try {
+          return decodeURIComponent(s);
+        } catch (err) {
+          return s;
+        }
+      }
+
+      function buildHash(view, opts) {
+        if (view === 'about') return '#about';
+        if (view === 'glossary') {
+          return opts && opts.term ? '#glossary?term=' + encodeURIComponent(String(opts.term).toUpperCase()) : '#glossary';
+        }
+        const order = [];
+        if (opts.q) order.push('q=' + encodeURIComponent(opts.q));
+        if (opts.f) order.push('f=' + encodeURIComponent(opts.f));
+        if (opts.s) order.push('s=' + encodeURIComponent(opts.s));
+        if (opts.p && opts.p > 1) order.push('p=' + encodeURIComponent(String(opts.p)));
+        if (opts.r && VALID_PAGE_SIZES.indexOf(opts.r) !== -1 && opts.r !== 50) {
+          order.push('r=' + encodeURIComponent(String(opts.r)));
+        }
+        return '#' + view + (order.length ? '?' + order.join('&') : '');
+      }
+
+      function readSessionQuery(dsKey) {
+        try {
+          return window.sessionStorage.getItem('vkh_q_' + dsKey) || '';
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function writeSessionQuery(dsKey, val) {
+        try {
+          if (val) {
+            window.sessionStorage.setItem('vkh_q_' + dsKey, val);
+          } else {
+            window.sessionStorage.removeItem('vkh_q_' + dsKey);
+          }
+        } catch (err) {
+          // ignore storage errors
+        }
+      }
+
+      function highlightText(text, query) {
+        const raw = String(text === null || text === undefined ? '' : text);
+        const escaped = escapeHtml(raw);
+        const q = String(query || '').trim();
+        if (!q) return escaped;
+        const lowerRaw = raw.toLowerCase();
+        const lowerQ = q.toLowerCase();
+        let out = '';
+        let pos = 0;
+        let idx = lowerRaw.indexOf(lowerQ, pos);
+        while (idx !== -1) {
+          out += escapeHtml(raw.slice(pos, idx)) + '<mark>' + escapeHtml(raw.slice(idx, idx + q.length)) + '</mark>';
+          pos = idx + q.length;
+          idx = lowerRaw.indexOf(lowerQ, pos);
+        }
+        out += escapeHtml(raw.slice(pos));
+        return out;
+      }
+
+      function buildSearchIndex(ds, rows, baselineYmd) {
+        const cols = getVisibleColumns(ds);
+        return rows.map(function (row, idx) {
+          const texts = {};
+          const dateKeys = {};
+          for (let i = 0; i < cols.length; i++) {
+            const c = cols[i];
+            const val = Object.prototype.hasOwnProperty.call(row, c.field) && row[c.field] !== null && row[c.field] !== undefined
+              ? String(row[c.field])
+              : '';
+            texts[c.field] = val.toLowerCase();
+            if (c.type === 'date' && val) {
+              const parsed = parseDate(val, baselineYmd);
+              dateKeys[c.field] = parsed.sortKey;
+            }
+          }
+          return { row: row, idx: idx, texts: texts, dateKeys: dateKeys };
+        });
+      }
+
+      function filterIndexedRows(ds, index, query) {
+        const q = String(query || '').trim();
+        if (!q) return index.map(function (item) { return { row: item.row, idx: item.idx, matchedLabel: '' }; });
+        const cols = getVisibleColumns(ds);
+        const dateToken = parseDateSearchToken(q);
+        const lowerQ = q.toLowerCase();
+        const out = [];
+
+        for (let i = 0; i < index.length; i++) {
+          const item = index[i];
+          let matchedLabel = '';
+          if (dateToken) {
+            for (let j = 0; j < cols.length; j++) {
+              const c = cols[j];
+              if (c.type !== 'date') continue;
+              const sk = item.dateKeys[c.field] || '';
+              const rawText = item.texts[c.field] || '';
+              let hit = false;
+              if (dateToken.precision === 'day' && sk === dateToken.sortKey) hit = true;
+              else if (dateToken.precision === 'month' && sk && sk.slice(0, 6) === dateToken.sortKey.slice(0, 6)) hit = true;
+              else if (dateToken.precision === 'year' && sk && sk.slice(0, 4) === dateToken.sortKey.slice(0, 4)) hit = true;
+              if (!hit && rawText.indexOf(lowerQ) !== -1) hit = true;
+              if (hit) {
+                matchedLabel = c.label;
+                break;
+              }
+            }
+          } else {
+            for (let j = 0; j < cols.length; j++) {
+              const c = cols[j];
+              if ((item.texts[c.field] || '').indexOf(lowerQ) !== -1) {
+                matchedLabel = c.label;
+                break;
+              }
+            }
+          }
+          if (matchedLabel) {
+            out.push({ row: item.row, idx: item.idx, matchedLabel: matchedLabel });
+          }
+        }
+        return out;
+      }
+
+      function sortMatches(ds, items, sortField, sortDir, baselineYmd) {
+        const col = getColByField(ds, sortField) || getColByField(ds, ds.defaultSortField);
+        const dir = sortDir === 'asc' ? 1 : -1;
+        const copy = items.slice();
+
+        function compareOne(aVal, bVal, type, currentDir) {
+          if (type === 'date') {
+            const pa = parseDate(aVal, baselineYmd);
+            const pb = parseDate(bVal, baselineYmd);
+            const aInv = pa.precision === 'invalid';
+            const bInv = pb.precision === 'invalid';
+            if (aInv !== bInv) return aInv ? 1 : -1;
+            if (aInv && bInv) return 0;
+            // In descending default sort, future-dated rows sit below all non-future rows.
+            if (currentDir === -1 && pa.isFuture !== pb.isFuture) return pa.isFuture ? 1 : -1;
+            if (pa.sortKey === pb.sortKey) return 0;
+            return (pa.sortKey < pb.sortKey ? -1 : 1) * currentDir;
+          }
+          const aEmpty = aVal === null || aVal === undefined || String(aVal).trim() === '';
+          const bEmpty = bVal === null || bVal === undefined || String(bVal).trim() === '';
+          if (aEmpty !== bEmpty) return aEmpty ? 1 : -1;
+          if (aEmpty && bEmpty) return 0;
+          if (type === 'number') {
+            const na = Number(String(aVal).replace(/,/g, ''));
+            const nb = Number(String(bVal).replace(/,/g, ''));
+            if (!isNaN(na) && !isNaN(nb)) {
+              if (na === nb) return 0;
+              return (na < nb ? -1 : 1) * currentDir;
+            }
+          }
+          const sa = String(aVal).toLowerCase();
+          const sb = String(bVal).toLowerCase();
+          if (sa === sb) return 0;
+          return sa.localeCompare(sb, 'en-NZ', { numeric: true }) * currentDir;
+        }
+
+        copy.sort(function (a, b) {
+          const primary = compareOne(a.row[col.field], b.row[col.field], col.type, dir);
+          if (primary !== 0) return primary;
+          for (let i = 0; i < ds.tieBreak.length; i++) {
+            const tb = ds.tieBreak[i];
+            const res = compareOne(a.row[tb.field], b.row[tb.field], tb.type, 1);
+            if (res !== 0) return res;
+          }
+          return a.idx - b.idx;
+        });
+        return copy;
+      }
+
+      // Expose core helpers for automated verification in non-DOM test harnesses if needed.
+      if (typeof window !== 'undefined') {
+        window.__VKH_CORE__ = {
+          escapeHtml: escapeHtml,
+          safeUrl: safeUrl,
+          parseDate: parseDate,
+          parseDateSearchToken: parseDateSearchToken,
+          parseHash: parseHash,
+          buildHash: buildHash,
+          buildSearchIndex: buildSearchIndex,
+          filterIndexedRows: filterIndexedRows,
+          sortMatches: sortMatches,
+          formatKstTimestamp: formatKstTimestamp,
+          DATASETS: DATASETS,
+          FALLBACK_DATA_THROUGH: FALLBACK_DATA_THROUGH,
+          FALLBACK_SOURCE: FALLBACK_SOURCE,
+          FALLBACK_AUTO_INGEST: FALLBACK_AUTO_INGEST
+        };
+      }
+
+      const state = {
+        meta: null,
+        baselineYmd: '',
+        view: DEFAULT_VIEW,
+        lastDatasetView: DEFAULT_VIEW,
+        cache: {},
+        indexCache: {},
+        rows: [],
+        matches: [],
+        query: '',
+        sortField: '',
+        sortDir: 'desc',
+        page: 1,
+        pageSize: 50,
+        loadToken: 0,
+        loading: false,
+        debounceTimer: null,
+        glossaryTrigger: null,
+        glossaryTerm: ''
+      };
+
+      const el = {
+        metaSummary: document.getElementById('metaSummary'),
+        versionFooter: document.getElementById('versionFooter'),
+        tabBar: document.getElementById('tabBar'),
+        translateToggle: document.getElementById('translateToggle'),
+        translatePanel: document.getElementById('translatePanel'),
+        hashNotice: document.getElementById('hashNotice'),
+        hashNoticeText: document.getElementById('hashNoticeText'),
+        hashNoticeDismiss: document.getElementById('hashNoticeDismiss'),
+        datasetView: document.getElementById('datasetView'),
+        aboutView: document.getElementById('aboutView'),
+        glossaryView: document.getElementById('glossaryView'),
+        glossaryLink: document.getElementById('glossaryLink'),
+        aboutLink: document.getElementById('aboutLink'),
+        datasetMeta: document.getElementById('datasetMeta'),
+        datasetExtraMeta: document.getElementById('datasetExtraMeta'),
+        caveatToggle: document.getElementById('caveatToggle'),
+        caveatBody: document.getElementById('caveatBody'),
+        caveatText: document.getElementById('caveatText'),
+        whatThisMeansBtn: document.getElementById('whatThisMeansBtn'),
+        whatThisMeansBody: document.getElementById('whatThisMeansBody'),
+        searchLabel: document.getElementById('searchLabel'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        searchStatus: document.getElementById('searchStatus'),
+        rowsPerPage: document.getElementById('rowsPerPage'),
+        copyLinkBtn: document.getElementById('copyLinkBtn'),
+        copyFeedback: document.getElementById('copyFeedback'),
+        csvDownload: document.getElementById('csvDownload'),
+        dataTable: document.getElementById('dataTable'),
+        tableCaption: document.getElementById('tableCaption'),
+        tableHead: document.getElementById('tableHead'),
+        tableBody: document.getElementById('tableBody'),
+        rowSummaryTop: document.getElementById('rowSummaryTop'),
+        rowSummaryBottom: document.getElementById('rowSummaryBottom'),
+        pageInputTop: document.getElementById('pageInputTop'),
+        pageInputBottom: document.getElementById('pageInputBottom'),
+        pageTotalTop: document.getElementById('pageTotalTop'),
+        pageTotalBottom: document.getElementById('pageTotalBottom'),
+        pagerTop: document.getElementById('pagerTop'),
+        pagerBottom: document.getElementById('pagerBottom')
+      };
+
+      function showNotice(msg) {
+        if (!msg) {
+          el.hashNotice.classList.add('hidden');
+          el.hashNoticeText.textContent = '';
+          return;
+        }
+        el.hashNoticeText.textContent = msg;
+        el.hashNotice.classList.remove('hidden');
+      }
+
+      function closeTranslatePanel() {
+        el.translateToggle.setAttribute('aria-pressed', 'false');
+        el.translateToggle.setAttribute('aria-expanded', 'false');
+        el.translatePanel.classList.add('hidden');
+      }
+
+      function setPagerDisabled(disabled) {
+        const btns = document.querySelectorAll('[data-page-action]');
+        for (let i = 0; i < btns.length; i++) {
+          btns[i].disabled = disabled;
+        }
+        el.pageInputTop.disabled = disabled;
+        el.pageInputBottom.disabled = disabled;
+      }
 
       function buildTabs() {
         el.tabBar.innerHTML = '';
-        DATASETS.forEach(function (ds) {
+        DATASETS.forEach(function (ds, idx) {
           const btn = document.createElement('button');
           btn.type = 'button';
+          btn.id = 'tab-' + ds.view;
           btn.setAttribute('role', 'tab');
-          btn.setAttribute('aria-selected', ds.key === state.activeKey ? 'true' : 'false');
+          btn.setAttribute('aria-controls', 'datasetView');
+          const selected = state.view === ds.view;
+          btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+          btn.setAttribute('tabindex', selected ? '0' : '-1');
           btn.textContent = ds.label;
           btn.addEventListener('click', function () {
-            selectDataset(ds.key);
+            if (state.view === ds.view) return;
+            closeTranslatePanel();
+            const hash = buildHash(ds.view, { q: readSessionQuery(ds.key) });
+            window.history.pushState(null, '', hash);
+            applyHashRoute(hash);
+          });
+          btn.addEventListener('keydown', function (e) {
+            let nextIdx = -1;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % DATASETS.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + DATASETS.length) % DATASETS.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = DATASETS.length - 1;
+            if (nextIdx !== -1) {
+              e.preventDefault();
+              const target = el.tabBar.children[nextIdx];
+              if (target) target.focus();
+            }
           });
           el.tabBar.appendChild(btn);
         });
       }
 
-
-      function renderStaleBanner() {
-        if (!state.meta || !state.meta.tables) {
-          el.staleBanner.classList.add('hidden');
-          return;
-        }
-        const staleList = [];
-        DATASETS.forEach(function (ds) {
-          const check = isStale(ds, state.meta.tables[ds.key]);
-          if (check.stale) {
-            staleList.push(ds.label + ' (' + check.age + 'd > ' + check.threshold + 'd)');
-          }
-        });
-        if (staleList.length > 0) {
-          el.staleBanner.innerHTML = '<strong>Stale:</strong> Snapshot refresh threshold exceeded for ' + escapeHtml(staleList.join(', ')) + '.';
-          el.staleBanner.classList.remove('hidden');
-        } else {
-          el.staleBanner.classList.add('hidden');
+      function renderAboutView() {
+        const version = state.meta && state.meta.version ? state.meta.version : 'Not available';
+        const updated = state.meta && state.meta.generated_at_kst ? formatKstTimestamp(state.meta.generated_at_kst) : 'Not available';
+        const dsItems = DATASETS.map(function (ds) {
+          return '<li><strong>' + escapeHtml(ds.label) + '</strong> — ' + escapeHtml(ds.question) +
+            ' Source: ' + escapeHtml(ds.agency) + '. Unit: ' + escapeHtml(ds.unit) + '.</li>';
+        }).join('');
+        el.aboutView.innerHTML =
+          '<h2>About Velvet Knowledge Hub</h2>' +
+          '<p>Velvet Knowledge Hub is a read-only reference snapshot for Deer Industry New Zealand (DINZ) and SeoulDesk covering Korea, China, and New Zealand velvet records.</p>' +
+          '<h2>Datasets included</h2><ul>' + dsItems + '</ul>' +
+          '<h2>How to read dates</h2>' +
+          '<p>Data through (observation period) and pulled date (when the row was extracted) are separate concepts. Header times are shown in KST. Future effective dates in Regulations are marked upcoming and sorted below issued dates. No reader-facing stale threshold is shown.</p>' +
+          '<h2>What is excluded</h2>' +
+          '<p>Internal notes and Drive identifiers are excluded from this snapshot.</p>' +
+          '<h2>Privacy and access</h2>' +
+          '<p>This site sets no cookies and runs no analytics. Search text stays in your browser and is included only in links you copy. The robots noindex tag is a search-engine hint, not access control; the site is public to anyone with the link.</p>' +
+          '<h2>Translation</h2>' +
+          '<p>English is the verified reference; machine translation is for convenience only.</p>' +
+          '<h2>Feedback</h2>' +
+          '<p>Send corrections or questions through SeoulDesk. There is no feedback form on this site.</p>' +
+          '<h2>Snapshot information</h2>' +
+          '<p>Version: ' + escapeHtml(version) + ' · Updated: ' + escapeHtml(updated) + '.</p>' +
+          '<p><button type="button" id="aboutBackBtn">Back to datasets</button></p>';
+        const backBtn = document.getElementById('aboutBackBtn');
+        if (backBtn) {
+          backBtn.addEventListener('click', function () {
+            window.history.pushState(null, '', '#' + state.lastDatasetView);
+            applyHashRoute('#' + state.lastDatasetView);
+          });
         }
       }
 
+      function renderGlossaryView(focusTerm) {
+        const items = GLOSSARY_TERMS.map(function (t) {
+          return '<li id="term-' + escapeHtml(t.key) + '" tabindex="-1"><strong>' + escapeHtml(t.term) + ':</strong> ' + escapeHtml(t.def) + '</li>';
+        }).join('');
+        el.glossaryView.innerHTML =
+          '<h2>Glossary</h2>' +
+          '<p>Confirmed expansions are listed first. Terms marked definition pending await data-owner confirmation.</p>' +
+          '<ul>' + items + '</ul>' +
+          '<p><button type="button" id="glossaryCloseBtn">Close Glossary</button></p>';
+        const closeBtn = document.getElementById('glossaryCloseBtn');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', closeGlossary);
+        }
+        if (focusTerm) {
+          const target = document.getElementById('term-' + String(focusTerm).toUpperCase());
+          if (target) {
+            target.focus();
+            target.scrollIntoView({ block: 'center' });
+          }
+        }
+      }
+
+      function closeGlossary() {
+        const backHash = '#' + (state.lastDatasetView || DEFAULT_VIEW);
+        window.history.replaceState(null, '', backHash);
+        applyHashRoute(backHash);
+        if (state.glossaryTrigger && typeof state.glossaryTrigger.focus === 'function') {
+          state.glossaryTrigger.focus();
+        }
+      }
+
+      function renderNewsCaveat(ds, tm) {
+        if (tm && tm.exclusion_counts && typeof tm.exclusion_counts.excluded_rows === 'number' && typeof tm.exclusion_counts.source_rows === 'number' && tm.caveat) {
+          return String(tm.caveat)
+            .replace(/\{excluded_rows\}/g, tm.exclusion_counts.excluded_rows.toLocaleString('en-NZ'))
+            .replace(/\{source_rows\}/g, tm.exclusion_counts.source_rows.toLocaleString('en-NZ'));
+        }
+        return ds.caveat;
+      }
+
+      function renderDatasetMeta(ds) {
+        const tm = state.meta && state.meta.tables ? state.meta.tables[ds.key] : null;
+        const rowLabel = state.rows.length.toLocaleString('en-NZ') + ' rows';
+
+        let throughText = FALLBACK_DATA_THROUGH;
+        if (tm && tm.data_through) {
+          const p = parseDate(tm.data_through, state.baselineYmd);
+          if (ds.key === 'products') {
+            throughText = 'Latest registration or update: ' + (p.precision !== 'invalid' ? p.display : tm.data_through);
+          } else if (ds.key === 'news_curation') {
+            throughText = 'Manual curation latest: ' + (p.precision !== 'invalid' ? p.display : tm.data_through);
+          } else if (ds.key === 'yearbook_series') {
+            throughText = 'Data year: ' + (p.precision !== 'invalid' ? p.display : tm.data_through) + ' (observations)';
+          } else if (ds.key === 'yearbook_observations') {
+            throughText = 'Data year: ' + (p.precision !== 'invalid' ? p.display : tm.data_through);
+          } else {
+            throughText = 'Data through: ' + (p.precision !== 'invalid' ? p.display : tm.data_through);
+          }
+          if (tm.pulled_on) {
+            const pp = parseDate(tm.pulled_on, state.baselineYmd);
+            throughText += ' · pulled ' + (pp.precision !== 'invalid' ? pp.display : tm.pulled_on);
+          }
+        }
+
+        const isAnnual = ds.key === 'yearbook_series' || ds.key === 'yearbook_observations';
+        const annualBadge = isAnnual ? '<span class="badge">Annual series</span>' : '';
+        const metaMissingBadge = !state.meta ? '<span class="badge badge-warn">Metadata unavailable</span>' : '';
+
+        el.datasetMeta.innerHTML =
+          '<strong>' + escapeHtml(ds.label) + '</strong>' +
+          '<span>' + escapeHtml(rowLabel) + '</span>' +
+          '<span>' + escapeHtml(throughText) + '</span>' +
+          annualBadge + metaMissingBadge;
+
+        const extras = [];
+        if (tm && Array.isArray(tm.data_sources) && tm.data_sources.length > 0) {
+          const s0 = tm.data_sources[0];
+          const url = safeUrl(s0.url);
+          if (url) {
+            extras.push('<span>Source: <a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(s0.label || s0.agency || url) + '</a></span>');
+          } else {
+            extras.push('<span>Source: ' + escapeHtml(s0.agency || FALLBACK_SOURCE) + '</span>');
+          }
+        } else {
+          extras.push('<span>' + escapeHtml(FALLBACK_SOURCE) + '</span>');
+        }
+        if (ds.key === 'news_curation') {
+          extras.push('<span>' + escapeHtml(tm && tm.auto_ingest_last_run ? 'Auto-ingest last run: ' + tm.auto_ingest_last_run : FALLBACK_AUTO_INGEST) + '</span>');
+        }
+        el.datasetExtraMeta.innerHTML = extras.join('');
+        el.datasetExtraMeta.classList.remove('hidden');
+
+        el.caveatText.textContent = ds.key === 'news_curation' ? renderNewsCaveat(ds, tm) : (tm && tm.caveat ? tm.caveat : ds.caveat);
+        el.whatThisMeansBody.textContent = ds.meaning;
+      }
+
+      function updateSearchLabels(ds, count) {
+        const label = 'Search all ' + count.toLocaleString('en-NZ') + ' rows (all fields)';
+        el.searchInput.placeholder = label;
+        el.searchInput.setAttribute('aria-label', label);
+        el.searchLabel.textContent = label;
+        el.clearSearchBtn.classList.toggle('hidden', !state.query);
+        if (state.query) {
+          el.searchStatus.textContent = 'Searching all rows · ' + state.matches.length.toLocaleString('en-NZ') + ' matches';
+        } else {
+          el.searchStatus.textContent = '';
+        }
+      }
+
+      function renderTable(ds) {
+        const cols = getVisibleColumns(ds);
+        const total = state.matches.length;
+        const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+        if (state.page > totalPages) state.page = totalPages;
+        if (state.page < 1) state.page = 1;
+
+        const versionLabel = state.meta && state.meta.version ? 'snapshot ' + state.meta.version : 'snapshot';
+        el.tableCaption.textContent = ds.label + ' — ' + versionLabel + ', ' + state.rows.length.toLocaleString('en-NZ') + ' rows';
+
+        el.tableHead.innerHTML = '<tr>' + cols.map(function (c) {
+          const isSorted = state.sortField === c.field;
+          const ariaSort = isSorted ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
+          const arrow = isSorted ? (state.sortDir === 'asc' ? ' ↑' : ' ↓') : '';
+          const thClass = c.type === 'number' ? ' class="num"' : '';
+          return '<th scope="col" aria-sort="' + ariaSort + '"' + thClass + '>' +
+            '<button type="button" class="sort-btn" data-sort-field="' + escapeHtml(c.field) + '">' +
+            escapeHtml(c.label) + arrow + '</button></th>';
+        }).join('') + '</tr>';
+
+        const sortBtns = el.tableHead.querySelectorAll('.sort-btn');
+        for (let i = 0; i < sortBtns.length; i++) {
+          sortBtns[i].addEventListener('click', function () {
+            const field = this.getAttribute('data-sort-field');
+            if (state.sortField === field) {
+              state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+              state.sortField = field;
+              state.sortDir = 'asc';
+            }
+            state.page = 1;
+            applyFilterSortAndRender(ds, true);
+          });
+        }
+
+        if (total === 0) {
+          if (state.query) {
+            el.tableBody.innerHTML = '<tr><td colspan="' + cols.length + '">No matches in all ' +
+              state.rows.length.toLocaleString('en-NZ') + ' rows for “' + escapeHtml(state.query) + '” · ' +
+              '<button type="button" class="text-btn" id="emptyClearBtn">Clear search</button></td></tr>';
+            const btn = document.getElementById('emptyClearBtn');
+            if (btn) btn.addEventListener('click', clearSearch);
+          } else {
+            el.tableBody.innerHTML = '<tr><td colspan="' + cols.length + '">No records available.</td></tr>';
+          }
+          el.rowSummaryTop.textContent = '0 rows';
+          el.rowSummaryBottom.textContent = '0 rows';
+          el.pageTotalTop.textContent = '/ 1';
+          el.pageTotalBottom.textContent = '/ 1';
+          el.pageInputTop.value = '1';
+          el.pageInputBottom.value = '1';
+          setPagerDisabled(true);
+          return;
+        }
+
+        const start = (state.page - 1) * state.pageSize;
+        const slice = state.matches.slice(start, start + state.pageSize);
+        const query = state.query;
+
+        el.tableBody.innerHTML = slice.map(function (item) {
+          const r = item.row;
+          return '<tr>' + cols.map(function (c, colIdx) {
+            const rawVal = Object.prototype.hasOwnProperty.call(r, c.field) && r[c.field] !== null && r[c.field] !== undefined
+              ? r[c.field]
+              : '';
+            const rawStr = String(rawVal);
+            let cellHtml = '—';
+            let tdClass = '';
+
+            if (rawStr.trim() !== '') {
+              if (c.type === 'date') {
+                const p = parseDate(rawStr, state.baselineYmd);
+                tdClass = ' class="nowrap"';
+                if (p.precision !== 'invalid') {
+                  cellHtml = escapeHtml(p.display);
+                  if (p.isFuture) {
+                    cellHtml += ' <span class="badge badge-warn">upcoming</span>';
+                  }
+                } else {
+                  cellHtml = highlightText(rawStr, query);
+                }
+              } else if (c.type === 'url') {
+                const href = safeUrl(rawStr);
+                cellHtml = href
+                  ? '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">Source</a>'
+                  : escapeHtml(rawStr);
+              } else if (c.type === 'number') {
+                tdClass = ' class="num nowrap"';
+                const num = Number(rawStr.replace(/,/g, ''));
+                cellHtml = !isNaN(num) ? escapeHtml(num.toLocaleString('en-NZ')) : highlightText(rawStr, query);
+              } else if (c.type === 'id' || c.type === 'code') {
+                tdClass = ' class="nowrap"';
+                cellHtml = highlightText(rawStr, query);
+              } else {
+                cellHtml = highlightText(rawStr, query);
+              }
+            }
+
+            if (colIdx === 0 && query && item.matchedLabel) {
+              cellHtml += '<div class="match-tag">Matched in: ' + escapeHtml(item.matchedLabel) + '</div>';
+            }
+            return '<td' + tdClass + '>' + cellHtml + '</td>';
+          }).join('') + '</tr>';
+        }).join('');
+
+        const summary = 'Showing ' + (start + 1).toLocaleString('en-NZ') + '–' +
+          Math.min(start + slice.length, total).toLocaleString('en-NZ') + ' of ' +
+          total.toLocaleString('en-NZ') + ' rows';
+        el.rowSummaryTop.textContent = summary;
+        el.rowSummaryBottom.textContent = summary;
+        el.pageTotalTop.textContent = '/ ' + totalPages;
+        el.pageTotalBottom.textContent = '/ ' + totalPages;
+        el.pageInputTop.value = String(state.page);
+        el.pageInputBottom.value = String(state.page);
+        el.pageInputTop.max = String(totalPages);
+        el.pageInputBottom.max = String(totalPages);
+        setPagerDisabled(false);
+
+        const prevBtns = document.querySelectorAll('[data-page-action="prev"], [data-page-action="first"]');
+        const nextBtns = document.querySelectorAll('[data-page-action="next"], [data-page-action="last"]');
+        for (let i = 0; i < prevBtns.length; i++) prevBtns[i].disabled = state.page <= 1;
+        for (let i = 0; i < nextBtns.length; i++) nextBtns[i].disabled = state.page >= totalPages;
+      }
+
+      function syncUrlReplace(ds) {
+        const col = getColByField(ds, state.sortField);
+        const sortParam = col && !(col.field === ds.defaultSortField && state.sortDir === 'desc')
+          ? col.key + ':' + state.sortDir
+          : '';
+        const hash = buildHash(ds.view, {
+          q: state.query,
+          s: sortParam,
+          p: state.page,
+          r: state.pageSize
+        });
+        window.history.replaceState(null, '', hash);
+      }
+
+      function applyFilterSortAndRender(ds, updateUrl) {
+        const idx = state.indexCache[ds.key] || [];
+        const filtered = filterIndexedRows(ds, idx, state.query);
+        state.matches = sortMatches(ds, filtered, state.sortField, state.sortDir, state.baselineYmd);
+        updateSearchLabels(ds, state.rows.length);
+        renderTable(ds);
+        if (updateUrl) syncUrlReplace(ds);
+      }
+
+      function clearSearch() {
+        const ds = getDatasetByView(state.view);
+        if (!ds) return;
+        state.query = '';
+        state.page = 1;
+        el.searchInput.value = '';
+        writeSessionQuery(ds.key, '');
+        applyFilterSortAndRender(ds, true);
+      }
+
+      async function loadDataset(ds, parsedParams) {
+        const token = ++state.loadToken;
+        state.loading = true;
+        state.lastDatasetView = ds.view;
+
+        el.datasetView.classList.remove('hidden');
+        el.aboutView.classList.add('hidden');
+        el.glossaryView.classList.add('hidden');
+        el.datasetMeta.textContent = 'Loading ' + ds.label + '…';
+        el.datasetExtraMeta.classList.add('hidden');
+        el.caveatText.textContent = '';
+        el.whatThisMeansBody.textContent = '';
+        el.whatThisMeansBody.classList.add('hidden');
+        el.whatThisMeansBtn.setAttribute('aria-expanded', 'false');
+        el.searchLabel.textContent = 'Search all rows (all fields)';
+        el.searchInput.placeholder = 'Search all rows (all fields)';
+        el.searchInput.setAttribute('aria-label', 'Search all rows (all fields)');
+        el.searchStatus.textContent = '';
+        el.clearSearchBtn.classList.add('hidden');
+        el.tableCaption.textContent = ds.label + ' — Loading…';
+        el.tableHead.innerHTML = '';
+        el.tableBody.innerHTML = '<tr><td>Loading ' + escapeHtml(ds.label) + '…</td></tr>';
+        el.rowSummaryTop.textContent = 'Loading…';
+        el.rowSummaryBottom.textContent = 'Loading…';
+        el.dataTable.setAttribute('aria-busy', 'true');
+        setPagerDisabled(true);
+        el.csvDownload.href = ds.csv;
+        el.csvDownload.textContent = 'Download full CSV';
+        el.copyFeedback.textContent = '';
+
+        const effectiveQuery = parsedParams.hasQueryParam ? (parsedParams.params.q || '') : readSessionQuery(ds.key);
+        state.query = effectiveQuery;
+        el.searchInput.value = effectiveQuery;
+
+        let sortField = ds.defaultSortField;
+        let sortDir = 'desc';
+        if (parsedParams.params.s) {
+          const sp = String(parsedParams.params.s).split(':');
+          const foundCol = getColByKey(ds, sp[0]);
+          if (foundCol && (sp[1] === 'asc' || sp[1] === 'desc')) {
+            sortField = foundCol.field;
+            sortDir = sp[1];
+          }
+        }
+        state.sortField = sortField;
+        state.sortDir = sortDir;
+
+        const reqR = Number(parsedParams.params.r);
+        state.pageSize = VALID_PAGE_SIZES.indexOf(reqR) !== -1 ? reqR : 50;
+        el.rowsPerPage.value = String(state.pageSize);
+
+        const reqP = parseInt(parsedParams.params.p, 10);
+        state.page = !isNaN(reqP) && reqP >= 1 ? reqP : 1;
+
+        try {
+          if (!state.cache[ds.key]) {
+            const url = state.meta && state.meta.version
+              ? ds.json + '?v=' + encodeURIComponent(state.meta.version)
+              : ds.json;
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            if (!Array.isArray(data)) throw new Error('Unexpected data format');
+            state.cache[ds.key] = data;
+          }
+          if (token !== state.loadToken) return;
+
+          const rows = state.cache[ds.key];
+          const tm = state.meta && state.meta.tables ? state.meta.tables[ds.key] : null;
+          if (tm && typeof tm.rows === 'number' && rows.length !== tm.rows) {
+            state.rows = [];
+            state.matches = [];
+            el.datasetMeta.textContent = ds.label + ' — Snapshot is being updated — reload in a moment.';
+            el.tableBody.innerHTML = '<tr><td>Snapshot is being updated — reload in a moment.</td></tr>';
+            el.rowSummaryTop.textContent = 'Not available';
+            el.rowSummaryBottom.textContent = 'Not available';
+            el.dataTable.setAttribute('aria-busy', 'false');
+            state.loading = false;
+            return;
+          }
+
+          state.rows = rows;
+          if (!state.indexCache[ds.key]) {
+            state.indexCache[ds.key] = buildSearchIndex(ds, rows, state.baselineYmd);
+          }
+          el.csvDownload.textContent = 'Download full CSV (' + rows.length.toLocaleString('en-NZ') + ' rows)';
+          renderDatasetMeta(ds);
+          applyFilterSortAndRender(ds, false);
+          el.dataTable.setAttribute('aria-busy', 'false');
+          state.loading = false;
+        } catch (err) {
+          if (token !== state.loadToken) return;
+          console.error('VKH dataset load failed:', ds.key, err);
+          state.rows = [];
+          state.matches = [];
+          el.datasetMeta.textContent = ds.label + ' — Not available';
+          el.tableBody.innerHTML = '<tr><td>Dataset temporarily unavailable. Try again. <button type="button" id="retryBtn">Retry</button></td></tr>';
+          const retryBtn = document.getElementById('retryBtn');
+          if (retryBtn) {
+            retryBtn.addEventListener('click', function () {
+              delete state.cache[ds.key];
+              delete state.indexCache[ds.key];
+              loadDataset(ds, parsedParams);
+            });
+          }
+          el.rowSummaryTop.textContent = 'Not available';
+          el.rowSummaryBottom.textContent = 'Not available';
+          el.dataTable.setAttribute('aria-busy', 'false');
+          state.loading = false;
+        }
+      }
+
+      function applyHashRoute(rawHash) {
+        const parsed = parseHash(rawHash);
+        state.view = parsed.view;
+        buildTabs();
+        if (parsed.invalid) {
+          showNotice('That link was not recognised — showing the default view.');
+        } else {
+          showNotice('');
+        }
+
+        if (parsed.view === 'about') {
+          el.datasetView.classList.add('hidden');
+          el.glossaryView.classList.add('hidden');
+          el.aboutView.classList.remove('hidden');
+          renderAboutView();
+          return;
+        }
+        if (parsed.view === 'glossary') {
+          el.datasetView.classList.add('hidden');
+          el.aboutView.classList.add('hidden');
+          el.glossaryView.classList.remove('hidden');
+          state.glossaryTerm = parsed.params.term || '';
+          renderGlossaryView(state.glossaryTerm);
+          return;
+        }
+
+        const ds = getDatasetByView(parsed.view) || DATASETS[0];
+        loadDataset(ds, parsed);
+      }
 
       async function loadMeta() {
         try {
           const res = await fetch('data/meta.json', { cache: 'no-store' });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           state.meta = await res.json();
-          const gen = state.meta.generated_at_kst || 'unknown';
-          const totalRows = typeof state.meta.total_rows === 'number' ? state.meta.total_rows.toLocaleString('en-NZ') : 'n/a';
-          el.metaSummary.textContent = 'Snapshot ' + (state.meta.version || 'v3.1.2') + ' · Updated ' + gen + ' · ' + totalRows + ' total records';
-          el.versionFooter.textContent = 'VKH ' + (state.meta.version || 'v3.1.2');
-          renderStaleBanner();
+          state.baselineYmd = extractBaselineDate(state.meta.generated_at_kst);
+          const ver = state.meta.version ? String(state.meta.version) : 'Not available';
+          const gen = state.meta.generated_at_kst ? formatKstTimestamp(state.meta.generated_at_kst) : 'Not available';
+          const total = typeof state.meta.total_rows === 'number'
+            ? state.meta.total_rows.toLocaleString('en-NZ') + ' records'
+            : 'Not available';
+          el.metaSummary.textContent = 'Snapshot ' + ver + ' · Updated ' + gen + ' · ' + total;
+          el.versionFooter.textContent = state.meta.version ? 'VKH ' + state.meta.version : 'VKH';
         } catch (err) {
-          el.metaSummary.textContent = 'Snapshot metadata unavailable (data/meta.json not found).';
+          console.error('VKH metadata load failed:', err);
+          state.meta = null;
+          el.metaSummary.textContent = 'VKH · snapshot metadata unavailable';
+          el.versionFooter.textContent = 'VKH';
         }
       }
 
-
-      async function selectDataset(key) {
-        state.activeKey = key;
-        state.page = 1;
-        el.searchInput.value = '';
-        buildTabs();
-
-
-        const ds = DATASETS.find(function (d) { return d.key === key; });
-        el.csvDownload.href = ds.csv;
-        el.tableHead.innerHTML = '';
-        el.tableBody.innerHTML = '<tr><td>Loading ' + escapeHtml(ds.label) + '…</td></tr>';
-
-
-        try {
-          if (!state.cache[key]) {
-            const res = await fetch(ds.json, { cache: 'no-store' });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            state.cache[key] = await res.json();
-          }
-          state.rows = Array.isArray(state.cache[key]) ? state.cache[key] : [];
-          state.columns = collectColumns(state.rows);
-          state.filtered = state.rows;
-          renderDatasetMeta(ds);
-          renderTable();
-        } catch (err) {
-          el.datasetMeta.textContent = ds.label + ' unavailable.';
-          el.tableBody.innerHTML = '<tr><td>Failed to load ' + escapeHtml(ds.json) + ' (' + escapeHtml(err.message) + ').</td></tr>';
-          el.rowSummary.textContent = '0 rows';
-        }
-      }
-
-
-      function renderDatasetMeta(ds) {
-        const tm = state.meta && state.meta.tables ? state.meta.tables[ds.key] : null;
-        const latest = tm && tm.latest_date ? 'Latest date: ' + tm.latest_date : 'Latest date: n/a';
-        const check = isStale(ds, tm);
-        const badge = check.stale ? '<span class="badge-stale">Stale</span>' : '';
-        el.datasetMeta.innerHTML = '<strong>' + escapeHtml(ds.label) + '</strong> · ' +
-          state.rows.length.toLocaleString('en-NZ') + ' rows · ' + escapeHtml(latest) + badge;
-      }
-
-
-      function renderTable() {
-        const rows = state.filtered;
-        const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
-        if (state.page > totalPages) state.page = totalPages;
-
-
-        const start = (state.page - 1) * PAGE_SIZE;
-        const slice = rows.slice(start, start + PAGE_SIZE);
-
-
-        if (rows.length === 0) {
-          el.tableHead.innerHTML = '';
-          el.tableBody.innerHTML = '<tr><td>No matching records.</td></tr>';
-          el.rowSummary.textContent = '0 rows';
-          el.pageInfo.textContent = 'Page 1 / 1';
-          el.prevPage.disabled = true;
-          el.nextPage.disabled = true;
-          return;
-        }
-
-
-        const cols = state.columns.length > 0 ? state.columns : collectColumns(state.rows);
-        el.tableHead.innerHTML = '<tr>' + cols.map(function (c) {
-          return '<th>' + escapeHtml(c) + '</th>';
-        }).join('') + '</tr>';
-
-
-        el.tableBody.innerHTML = slice.map(function (r) {
-          return '<tr>' + cols.map(function (c) {
-            const val = Object.prototype.hasOwnProperty.call(r, c) ? r[c] : '';
-            const isNum = typeof val === 'number';
-            return '<td' + (isNum ? ' class="num"' : '') + '>' + renderCell(val) + '</td>';
-          }).join('') + '</tr>';
-        }).join('');
-
-
-        el.rowSummary.textContent = 'Showing ' + (start + 1).toLocaleString('en-NZ') + '–' +
-          Math.min(start + slice.length, rows.length).toLocaleString('en-NZ') + ' of ' +
-          rows.length.toLocaleString('en-NZ') + ' rows';
-        el.pageInfo.textContent = 'Page ' + state.page + ' / ' + totalPages;
-        el.prevPage.disabled = state.page <= 1;
-        el.nextPage.disabled = state.page >= totalPages;
-      }
-
-
+      // Wire controls
       el.searchInput.addEventListener('input', function () {
-        const q = el.searchInput.value.trim().toLowerCase();
+        const ds = getDatasetByView(state.view);
+        if (!ds) return;
+        const val = el.searchInput.value;
+        if (state.debounceTimer) clearTimeout(state.debounceTimer);
+        state.debounceTimer = setTimeout(function () {
+          state.query = val;
+          state.page = 1;
+          writeSessionQuery(ds.key, val);
+          applyFilterSortAndRender(ds, true);
+        }, 180);
+      });
+
+      el.clearSearchBtn.addEventListener('click', clearSearch);
+
+      el.rowsPerPage.addEventListener('change', function () {
+        const ds = getDatasetByView(state.view);
+        if (!ds) return;
+        const nextSize = Number(el.rowsPerPage.value);
+        state.pageSize = VALID_PAGE_SIZES.indexOf(nextSize) !== -1 ? nextSize : 50;
         state.page = 1;
-        if (!q) {
-          state.filtered = state.rows;
-        } else {
-          state.filtered = state.rows.filter(function (r) {
-            return Object.values(r).some(function (v) {
-              return String(v === null || v === undefined ? '' : v).toLowerCase().indexOf(q) !== -1;
-            });
+        applyFilterSortAndRender(ds, true);
+      });
+
+      document.querySelectorAll('[data-page-action]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const ds = getDatasetByView(state.view);
+          if (!ds || state.loading) return;
+          const totalPages = Math.max(1, Math.ceil(state.matches.length / state.pageSize));
+          const act = btn.getAttribute('data-page-action');
+          if (act === 'first') state.page = 1;
+          else if (act === 'prev' && state.page > 1) state.page--;
+          else if (act === 'next' && state.page < totalPages) state.page++;
+          else if (act === 'last') state.page = totalPages;
+          renderTable(ds);
+          syncUrlReplace(ds);
+        });
+      });
+
+      [el.pageInputTop, el.pageInputBottom].forEach(function (input) {
+        input.addEventListener('change', function () {
+          const ds = getDatasetByView(state.view);
+          if (!ds || state.loading) return;
+          const totalPages = Math.max(1, Math.ceil(state.matches.length / state.pageSize));
+          const num = parseInt(input.value, 10);
+          state.page = isNaN(num) ? 1 : Math.min(totalPages, Math.max(1, num));
+          renderTable(ds);
+          syncUrlReplace(ds);
+        });
+      });
+
+      el.copyLinkBtn.addEventListener('click', function () {
+        const ds = getDatasetByView(state.view);
+        if (ds) syncUrlReplace(ds);
+        const fullUrl = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullUrl).then(function () {
+            el.copyFeedback.textContent = 'Link copied';
+          }).catch(function () {
+            el.copyFeedback.textContent = 'Press Ctrl/⌘+C to copy: ' + fullUrl;
           });
-        }
-        renderTable();
-      });
-
-
-      el.prevPage.addEventListener('click', function () {
-        if (state.page > 1) {
-          state.page--;
-          renderTable();
+        } else {
+          el.copyFeedback.textContent = 'Press Ctrl/⌘+C to copy: ' + fullUrl;
         }
       });
 
-
-      el.nextPage.addEventListener('click', function () {
-        const totalPages = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
-        if (state.page < totalPages) {
-          state.page++;
-          renderTable();
-        }
-      });
-
-
-      // On-demand external Google Translate links + built-in browser translation tip (widget removed per 2026-10-01 deprecation).
       el.translateToggle.addEventListener('click', function () {
-        const isOpen = el.translateToggle.getAttribute('aria-pressed') === 'true';
-        const nextOpen = !isOpen;
+        const nextOpen = el.translateToggle.getAttribute('aria-pressed') !== 'true';
         el.translateToggle.setAttribute('aria-pressed', nextOpen ? 'true' : 'false');
         el.translateToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-        if (nextOpen) {
-          updateTranslateLinks();
-        }
         el.translatePanel.classList.toggle('hidden', !nextOpen);
       });
 
+      el.caveatToggle.addEventListener('click', function () {
+        const expanded = el.caveatToggle.getAttribute('aria-expanded') === 'true';
+        el.caveatToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        el.caveatBody.classList.toggle('collapsed', expanded);
+      });
+
+      el.whatThisMeansBtn.addEventListener('click', function () {
+        const expanded = el.whatThisMeansBtn.getAttribute('aria-expanded') === 'true';
+        el.whatThisMeansBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        el.whatThisMeansBody.classList.toggle('hidden', expanded);
+      });
+
+      el.hashNoticeDismiss.addEventListener('click', function () { showNotice(''); });
+
+      el.glossaryLink.addEventListener('click', function () { state.glossaryTrigger = el.glossaryLink; });
+      el.aboutLink.addEventListener('click', function () { state.glossaryTrigger = el.aboutLink; });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && state.view === 'glossary') {
+          closeGlossary();
+        }
+      });
+
+      window.addEventListener('popstate', function () {
+        applyHashRoute(window.location.hash);
+      });
 
       buildTabs();
       loadMeta().then(function () {
-        selectDataset(state.activeKey);
+        applyHashRoute(window.location.hash);
       });
     })();
   </script>
