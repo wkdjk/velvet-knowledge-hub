@@ -332,7 +332,8 @@
       padding: 8px;
       border-bottom: 1px solid var(--fg);
       background: var(--bg);
-      white-space: nowrap;
+      white-space: normal;
+      line-height: 1.2;
       vertical-align: bottom;
       position: sticky;
       top: 0;
@@ -340,14 +341,42 @@
     }
 
     thead th button.sort-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
       border: 0;
       background: transparent;
       padding: 0;
       font-weight: 600;
       font-size: 13px;
+      line-height: 1.2;
       color: var(--fg);
       text-align: left;
-      gap: 4px;
+      gap: 1px;
+      max-width: 100%;
+    }
+
+    thead th .th-main {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    thead th.th-has-unit .th-main {
+      -webkit-line-clamp: 1;
+    }
+
+    thead th .th-unit {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      white-space: nowrap;
+      line-height: 1.15;
     }
 
     thead th button.sort-btn:hover { text-decoration: underline; }
@@ -357,11 +386,41 @@
       border-bottom: 1px solid var(--line);
       vertical-align: top;
       max-width: 340px;
-      word-break: break-word;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    tbody td.col-text {
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      min-width: 140px;
+      max-width: 280px;
+    }
+
+    thead th.col-num, tbody td.col-num {
+      white-space: nowrap;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    thead th.col-date, tbody td.col-date,
+    thead th.col-code, tbody td.col-code {
+      white-space: nowrap;
+    }
+
+    thead th.col-year, tbody td.col-year {
+      min-width: 56px;
+      white-space: nowrap;
+    }
+
+    thead th.col-id, tbody td.col-id {
+      min-width: 68px;
     }
 
     td.nowrap { white-space: nowrap; }
     td.wrap-id { white-space: normal; overflow-wrap: anywhere; word-break: break-word; min-width: 150px; max-width: 240px; }
+    .badge { white-space: nowrap; flex-shrink: 0; }
     .cell-na { color: var(--muted); font-style: italic; font-size: 12px; }
     thead th:first-child { position: sticky; left: 0; z-index: 4; background: var(--bg); border-right: 1px solid var(--line); box-shadow: 4px 0 6px -4px rgba(0, 0, 0, 0.14); max-width: 180px; }
     tbody td:first-child { position: sticky; left: 0; z-index: 2; background: var(--bg); border-right: 1px solid var(--line); box-shadow: 4px 0 6px -4px rgba(0, 0, 0, 0.14); max-width: 180px; }
@@ -372,7 +431,7 @@
       text-align: right;
       font-variant-numeric: tabular-nums;
     }
-    th.num button.sort-btn { justify-content: flex-end; width: 100%; }
+    th.num button.sort-btn { align-items: flex-end; text-align: right; justify-content: flex-end; width: 100%; }
 
     .match-tag {
       display: inline-block;
@@ -470,10 +529,14 @@
       }
       .caveat-toggle { display: inline-flex; margin-bottom: 4px; }
       .caveat-body.collapsed { display: none; }
+      tbody td.col-text { min-width: 130px; max-width: 200px; }
+      tbody td.col-url { max-width: 180px; }
+      thead th { max-width: 200px; }
+      thead th.col-num, thead th.col-date, thead th.col-year, thead th.col-id { max-width: none; }
     }
 
     @media print {
-      header .header-actions, nav.tabs, .toolbar, .pager, .translate-panel { display: none !important; }
+      header .header-actions, nav.tabs, .toolbar, .pager { display: none !important; }
       .table-wrap { overflow: visible; }
       thead th { position: static; }
     }
@@ -491,15 +554,8 @@
       <div class="header-actions">
         <a class="btn-link" href="#glossary" id="glossaryLink">Glossary</a>
         <a class="btn-link" href="#about" id="aboutLink">About</a>
-        <button type="button" id="translateToggle" aria-expanded="false" aria-controls="translatePanel" aria-pressed="false">Translate</button>
       </div>
     </header>
-
-    <section id="translatePanel" class="panel translate-panel hidden" role="region" aria-label="Translation options">
-      <p><strong>Built-in browser translation:</strong> in Chrome, right-click the page and choose Translate; in Safari, open the Page Menu (aA) and choose Translate Website; in Edge, click the Translate icon in the address bar.</p>
-      <p>External Google Translate links are not shown because they may be blocked in some regions.</p>
-      <p>English is the verified reference; machine translation is for convenience only.</p>
-    </section>
 
     <div id="hashNotice" class="notice-bar hidden" role="status" aria-live="polite">
       <span id="hashNoticeText"></span>
@@ -591,8 +647,7 @@
     <section id="glossaryView" class="view-section hidden" aria-label="Glossary"></section>
 
     <footer>
-      <span>Read-only snapshot. Internal notes are excluded.</span>
-      <span>Not indexed by search engines — share by direct link.</span>
+      <span>Read-only reference summary compiled using AI agents from official public sources. Figures and rules should be verified against the linked primary documents; summaries are provided for convenience and copyright remains with each original publisher. To report an error or request a correction, use the feedback form (link pending setup).</span>
       <span id="versionFooter">VKH</span>
     </footer>
   </div>
@@ -609,7 +664,7 @@
       const FALLBACK_SOURCE = 'Source: see agency listing in About';
       const FALLBACK_AUTO_INGEST = 'Auto-ingest status: not tracked in this snapshot';
       const FX_800_NOTE = 'Fixed FX 800 KRW/NZD applied to 212/343 monetary rows; reference date pending owner confirmation';
-      const YBM06_STD_WARN_TEXT = 'Source lineage reconciliation pending (MFDS vs KIOM workbook; 2022 OBS-0183: 2,495 vs MFDS 2,454.95); do not cite as final until owner confirms';
+      const YBM06_STD_WARN_TEXT = 'Source lineage reconciliation pending (Ministry of Food and Drug Safety (MFDS) vs Korea Institute of Oriental Medicine (KIOM) workbook; 2022 value 2,495 vs MFDS 2,454.95); do not cite as final until owner confirms';
       const YBM06_STD_OBS_IDS = { 'OBS-0181': true, 'OBS-0182': true, 'OBS-0183': true, 'OBS-0184': true, 'OBS-0185': true };
 
       const DATASETS = [
@@ -622,7 +677,7 @@
           question: 'What velvet products are registered in Korea?',
           agency: 'Ministry of Food and Drug Safety (MFDS) — product register',
           unit: 'registrations (count)',
-          caveat: 'MFDS product registrations; includes OEM (private-label) products; origin is not verified in this register (Origin_Verified 0%). Cells marked n/a indicate fields not included in this snapshot; — indicates a blank value.',
+          caveat: 'Ministry of Food and Drug Safety (MFDS) product registrations; includes original equipment manufacturer (OEM / private-label) products; product origin is not verified in this register (0% verified). Cells marked n/a indicate fields not included in this snapshot; — indicates a blank value.',
           meaning: 'Counts registered products rather than verified New Zealand origin. Private-label (OEM) products are included.',
           defaultSortField: 'CHNG_DT',
           tieBreak: [{ field: 'Registry_ID', type: 'id' }],
@@ -659,7 +714,7 @@
           question: 'What did Korea import last month (quarantine inspections)?',
           agency: 'Korea Animal and Plant Quarantine Agency (QIA)',
           unit: 'import events (count); weight (kg)',
-          caveat: 'QIA import inspection statistics: counts of import events and weight (kg); all origins combined.',
+          caveat: 'Animal and Plant Quarantine Agency (QIA) import inspection statistics: counts of import events and weight (kg); all origins combined.',
           meaning: 'Reflects quarantine inspections at entry, not customs clearance. Totals combine all exporting countries.',
           defaultSortField: 'year_month',
           tieBreak: [
@@ -689,7 +744,7 @@
           question: 'What cleared Korean customs last month?',
           agency: 'Korea Customs Service (KCS)',
           unit: 'weight (kg); value (US$ thousand)',
-          caveat: 'KCS customs statistics: import weight (kg) and value (US$ thousand); all origins combined.',
+          caveat: 'Korea Customs Service (KCS) customs statistics: import weight (kg) and value (US$ thousand); all origins combined.',
           meaning: 'Reflects customs clearance by country of origin. Values are reported in thousand US dollars.',
           defaultSortField: 'year_month',
           tieBreak: [
@@ -776,10 +831,10 @@
           json: 'data/news_curation.json',
           csv: 'data/news_curation.csv',
           question: 'What changed in the news?',
-          agency: 'SeoulDesk curated news (Velvet-News-Master)',
+          agency: 'Curated public news index (Korean and international sources)',
           unit: 'news items (curated clusters)',
-          caveat: 'Curated news list — manual curation, not a census; titles are mostly Korean; summary and pillar are filled for some items only. Known RSS noise bundles and duplicate URLs are hidden in this view; the full CSV retains all source rows.',
-          meaning: 'Items are clustered manually from Korean media. English summaries are present for a small subset only.',
+          caveat: 'Curated news list — manual curation, not a census; titles are mostly Korean. Concise English summaries (1–2 lines with source link) are provided for the 10 most recent items only; older items retain their original title and source link. Known RSS noise bundles and duplicate URLs are hidden in this view; the full CSV retains all source rows.',
+          meaning: 'Items are clustered manually from public media. Concise British English summaries appear for the 10 most recent items only.',
           defaultSortField: 'Pub_Date',
           tieBreak: [{ field: 'cluster_id', type: 'number' }],
           columns: [
@@ -801,9 +856,9 @@
           json: 'data/yearbook_series.json',
           csv: 'data/yearbook_series.csv',
           question: 'Which annual velvet series exist, and how far do they run?',
-          agency: 'Source publications (SRC-*): MFDS Food and Drug Statistical Yearbook; Korean Medicine Yearbook; QIA inspection statistics; KIOM survey; MAFRA livestock statistics',
-          unit: 'per series (Unit_Display)',
-          caveat: 'Annual series index; each series cites its own source (SRC-*) and unit; coverage and last year differ by series. Note (data-owner verification pending): some series (e.g., YB-M06-GINS, YB-M06-STD) show Last year 2024 under SRC-KMY while Yearbook Observations already includes 2025 rows under SRC-MAFRA-INSAM / SRC-MFDS-SYB (e.g., OBS-0342, OBS-0343). Values are shown as recorded pending source reconciliation. Warning — YB-M06-STD 2020–2024 (OBS-0181–0185): ' + YBM06_STD_WARN_TEXT + '.',
+          agency: 'Source publications: Ministry of Food and Drug Safety (MFDS) Food and Drug Statistical Yearbook; Korean Medicine Yearbook; Animal and Plant Quarantine Agency (QIA) inspection statistics; Korea Institute of Oriental Medicine (KIOM) survey; Ministry of Agriculture, Food and Rural Affairs (MAFRA) livestock statistics',
+          unit: 'per series (display unit)',
+          caveat: 'Annual series index; each series cites its issuing publication and unit; coverage and last year differ by series. Note (verification pending): two medicinal reference series list 2024 as their last year in the series index while Yearbook Observations already includes 2025 rows from newer annual releases. Values are shown as recorded pending source reconciliation. ' + YBM06_STD_WARN_TEXT + '.',
           meaning: 'This tab catalogues annual series definitions. Actual annual values are in Yearbook Observations.',
           defaultSortField: 'Last_Year',
           tieBreak: [{ field: 'Series_ID', type: 'id' }],
@@ -832,10 +887,10 @@
           json: 'data/yearbook_observations.json',
           csv: 'data/yearbook_observations.csv',
           question: 'What are the annual values for each series?',
-          agency: 'Source publications (SRC-*): MFDS Food and Drug Statistical Yearbook; Korean Medicine Yearbook; QIA inspection statistics; KIOM survey; MAFRA livestock statistics',
-          unit: 'Unit_Native; KRW; NZ$ (fixed FX 800)',
-          caveat: 'Annual observations from the cited source publications. ' + FX_800_NOTE + '. Rows without a KRW or NZ$ conversion show —. Warning — YB-M06-STD 2020–2024 (OBS-0181–0185): ' + YBM06_STD_WARN_TEXT + '.',
-          meaning: 'Each row holds one annual observation. ' + FX_800_NOTE + '. Warning — YB-M06-STD 2020–2024 (OBS-0181–0185): ' + YBM06_STD_WARN_TEXT + '.',
+          agency: 'Source publications: Ministry of Food and Drug Safety (MFDS) Food and Drug Statistical Yearbook; Korean Medicine Yearbook; Animal and Plant Quarantine Agency (QIA) inspection statistics; Korea Institute of Oriental Medicine (KIOM) survey; Ministry of Agriculture, Food and Rural Affairs (MAFRA) livestock statistics',
+          unit: 'native unit; KRW; NZ$ (fixed FX 800)',
+          caveat: 'Annual observations from the cited source publications. ' + FX_800_NOTE + '. Rows without a KRW or NZ$ conversion show —. ' + YBM06_STD_WARN_TEXT + '.',
+          meaning: 'Each row holds one annual observation. ' + FX_800_NOTE + '. ' + YBM06_STD_WARN_TEXT + '.',
           defaultSortField: 'Year',
           tieBreak: [{ field: 'Series_ID', type: 'id' }],
           columns: [
@@ -860,7 +915,7 @@
           json: 'data/regulations.json',
           csv: 'data/regulations.csv',
           question: 'Which rules apply to velvet?',
-          agency: 'Korean regulators as listed in Issuer (mostly MFDS)',
+          agency: 'Korean regulators as listed in Issuer (mostly Ministry of Food and Drug Safety (MFDS))',
           unit: 'documents (count)',
           caveat: 'Regulatory documents as indexed; Issued date and effective date are different fields; a future effective date is a provision note, not a publication date.',
           meaning: 'A future effective date marks an upcoming provision and is sorted below issued dates so it does not appear as the latest publication.',
@@ -882,27 +937,43 @@
       ];
 
       const GLOSSARY_TERMS = [
-        { key: 'QIA', term: 'QIA', def: 'Korea Animal and Plant Quarantine Agency.' },
+        { key: 'QIA', term: 'QIA', def: 'Animal and Plant Quarantine Agency (Republic of Korea).' },
         { key: 'KCS', term: 'KCS', def: 'Korea Customs Service.' },
-        { key: 'CHINA CUSTOMS', term: 'China Customs', def: 'China Customs monthly trade statistics.' },
+        { key: 'CHINA CUSTOMS', term: 'China Customs', def: 'General Administration of Customs of China monthly trade statistics.' },
         { key: 'NZ STATS', term: 'NZ Stats', def: 'Stats NZ monthly merchandise export statistics.' },
         { key: 'MFDS', term: 'MFDS', def: 'Ministry of Food and Drug Safety (Republic of Korea).' },
-        { key: 'OEM', term: 'OEM', def: 'Private-label (original equipment manufacturer).' },
+        { key: 'OEM', term: 'OEM', def: 'Original equipment manufacturer (private-label product).' },
         { key: 'PULLED_ON', term: 'pulled_on', def: 'Date the row was extracted from its source.' },
         { key: 'YM_INDEX', term: 'ym_index', def: 'Year-month numeric index (YYYYMM).' },
         { key: 'FX_RATE', term: 'FX_Rate', def: FX_800_NOTE + '.' },
-        { key: 'HFF', term: 'HFF / "N/A (HFF)"', def: 'definition pending (data owner confirmation).' },
-        { key: 'ORIGIN_VERIFIED', term: 'Origin_Verified', def: 'definition pending (data owner confirmation).' },
-        { key: 'EVENTS', term: 'events', def: 'definition pending (what counts as an import event).' },
-        { key: 'SOURCE_TIER', term: 'Source_Tier', def: 'definition pending (data owner confirmation; tiers 1–4).' },
-        { key: 'BASIS', term: 'Basis codes', def: 'definition pending (FE, KRW_NOMINAL, PHYS_KG, COUNT, HEAD, DE / 0.33).' },
-        { key: 'CAN_AGGREGATE', term: 'Can_Aggregate', def: 'definition pending (data owner confirmation).' },
-        { key: 'DUAL_USE', term: 'Domestic_Dual_Use (O / N)', def: 'definition pending (data owner confirmation).' },
-        { key: 'STATUS', term: 'Status values', def: 'definition pending (NO_SALE, NA_B2B, SALE_FOUND_NO_CONTENT, PENDING, CONTENT_CAPTURED).' },
-        { key: 'SERIES_TYPE', term: 'Series_Type', def: 'definition pending (observed / derived / composite).' },
-        { key: 'PANEL_REF', term: 'Panel_Ref', def: 'definition pending (M01–M12, X01).' },
-        { key: 'SOURCE_ID', term: 'Source_ID (SRC-*)', def: 'definition pending (data owner confirmation).' }
+        { key: 'HFF', term: 'Health Functional Food (HFF) / "N/A (HFF)"', def: 'Food manufactured with functional ingredients regulated by the Ministry of Food and Drug Safety (MFDS). "N/A (HFF)" marks rows where the dual-use flag does not apply (716 product rows in this snapshot).' },
+        { key: 'EVENTS', term: 'events (import inspection count)', def: 'Monthly count of import-inspection entries by exporting country and product line from the Animal and Plant Quarantine Agency (QIA). Whether each count represents a declaration, inspection, or shipment follows QIA reporting rules.' },
+        { key: 'BASIS', term: 'Basis codes', def: 'Labels indicating how an annual figure is measured: nominal South Korean won (KRW_NOMINAL), physical weight in kilograms (PHYS_KG), item count (COUNT), animal headcount (HEAD), frozen-equivalent (FE), and dried-equivalent using a 0.33 factor (DE / 0.33).' },
+        { key: 'DUAL_USE', term: 'Domestic_Dual_Use (O / N)', def: 'Indicates whether a registered product may also be used in domestic channels (O = yes, 2,985 rows; N = no, 1,027 rows; N/A (HFF) = 716 rows; blank = 177 rows in this snapshot).' },
+        { key: 'SERIES_TYPE', term: 'Series_Type', def: 'Describes how an annual series is formed: directly reported from a publication (observed, 25 series), combined across series (composite, 6 series), or calculated (derived, 1 series).' }
       ];
+
+      const GLOSSARY_TECHNICAL_REFS = [
+        { key: 'ORIGIN_VERIFIED', term: 'Origin_Verified', def: 'Internal product origin verification flag (0% populated in this snapshot; formal verification procedure not yet defined).' },
+        { key: 'SOURCE_TIER', term: 'Source_Tier', def: 'Internal news outlet grouping (tiers 1–4; distribution across 728 rows: Tier 1: 23, Tier 2: 108, Tier 3: 549, Tier 4: 48). Not an external rating.' },
+        { key: 'CAN_AGGREGATE', term: 'Can_Aggregate', def: 'Internal flag marking whether a series may be summed with others (yes: 20, no: 12) to prevent double-counting or mixed units.' },
+        { key: 'STATUS', term: 'Status values', def: 'Legacy workflow codes (NO_SALE, NA_B2B, SALE_FOUND_NO_CONTENT, PENDING, CONTENT_CAPTURED) absent from the current published JSON tables.' },
+        { key: 'PANEL_REF', term: 'Panel_Ref', def: 'Internal panel grouping codes (M01–M12, X01) linking annual series to display labels.' },
+        { key: 'SOURCE_ID', term: 'Source_ID (SRC-*)', def: 'Internal publication identifiers retained in CSV exports and source tables to trace rows back to the issuing agency publication.' }
+      ];
+
+      const NEWS_LATEST_10_SUMMARIES = {
+        '722': 'Ministry of Food and Drug Safety (MFDS) cited 38 businesses (~KRW 16.7 billion, 386,000 boxes) for deceptive fertility-related food advertising during Nov–Dec 2026 inspections.',
+        '721': 'National Institute of Animal Science developed 22 SNP genetic markers distinguishing elk, red deer, and sika deer with 100% accuracy across validation samples to curb velvet origin fraud.',
+        '723': 'Ministry of Food and Drug Safety (MFDS) published results of its 3rd 2026 Health Functional Food Deliberation Committee covering individually recognised ingredient applications and safety review revisions (title-only).',
+        '724': 'Recall notice issued for imported health functional food Saw Palmetto Strong M due to vitamin B6 content falling 25% below specification (title-only).',
+        '726': 'Korea Food Safety Information Service published Vigilinfo 2026, its annual report on health functional food adverse-event information (title-only).',
+        '701': 'Korea Ginseng Corporation launched Red Ginseng 100% Stick (2 g powder sticks of six-year root, 14 Dec 2026); red ginseng health functional food purchases totalled KRW 931.5 billion (market share 25.9% to 15.2%).',
+        '705': 'Ministry of Food and Drug Safety (MFDS) YouTube channel roundup of 10 uploads in week 2 of December 2026 covering ICMRA, medical-device advertising, import quarantine, and narcotics (title-only).',
+        '706': 'Yakssook YouTube channel roundup of 15 videos in week 2 of December 2026 covering medication guidance, health shorts, and pharmacist service awards (title-only).',
+        '709': 'Yutong-eui-sin, Beef + Lamb New Zealand (B+LNZ), and Park Boo-eui Consumer YouTube roundup of 5 uploads in week 2 of December 2026 (title-only).',
+        '711': 'Akom News week 2 December 2026 roundup of Korean medicine association, volunteer, and column articles (items 69277–69301) (title-only).'
+      };
 
       function escapeHtml(val) {
         return String(val === null || val === undefined ? '' : val)
@@ -973,6 +1044,40 @@
         return '';
       }
 
+      function splitHeaderUnit(label) {
+        const raw = String(label || '').trim();
+        const m = raw.match(/^(.*?)\s+(\([^)]+\))$/);
+        if (m && m[1]) {
+          return { main: m[1].trim(), unit: m[2].trim() };
+        }
+        return { main: raw, unit: '' };
+      }
+
+      function formatHeaderLabelHtml(label, arrow) {
+        const parts = splitHeaderUnit(label);
+        const arrowStr = arrow ? String(arrow) : '';
+        if (parts.unit) {
+          return '<span class="th-main">' + escapeHtml(parts.main) + escapeHtml(arrowStr) + '</span>' +
+            '<span class="th-unit">' + escapeHtml(parts.unit) + '</span>';
+        }
+        return '<span class="th-main">' + escapeHtml(parts.main) + escapeHtml(arrowStr) + '</span>';
+      }
+
+      function getColumnClasses(c) {
+        const cls = [];
+        const fieldLow = String((c && c.field) || '').toLowerCase();
+        const labelLow = String((c && c.label) || '').toLowerCase();
+        const isYear = fieldLow === 'year' || fieldLow === 'prms_year' || fieldLow === 'first_year' || fieldLow === 'last_year' || labelLow === 'year';
+        if (c.type === 'number') cls.push('col-num', 'num', 'nowrap');
+        else if (c.type === 'date') cls.push('col-date', 'nowrap');
+        else if (c.type === 'code') cls.push('col-code', 'nowrap');
+        else if (c.type === 'id') cls.push('col-id', c.wrap ? 'wrap-id' : 'nowrap');
+        else if (c.type === 'text') cls.push('col-text');
+        else if (c.type === 'url') cls.push('col-url');
+        if (isYear) cls.push('col-year');
+        return cls;
+      }
+
       function isYbM06StdWarnRow(dsKey, row) {
         if (!row) return false;
         const sid = String(row.Series_ID || '').trim();
@@ -993,7 +1098,7 @@
         if (ds.key === 'yearbook_observations') return ds.caveat;
         const base = (tm && tm.caveat) ? String(tm.caveat) : ds.caveat;
         if (ds.key === 'yearbook_series' && base.indexOf(YBM06_STD_WARN_TEXT) === -1) {
-          return base + ' Warning — YB-M06-STD 2020–2024 (OBS-0181–0185): ' + YBM06_STD_WARN_TEXT + '.';
+          return base + ' ' + YBM06_STD_WARN_TEXT + '.';
         }
         return base;
       }
@@ -1440,10 +1545,16 @@
           getFutureEmbeddedDates: getFutureEmbeddedDates,
           hasFutureEmbeddedDate: hasFutureEmbeddedDate,
           getChinaHs8LabelEn: getChinaHs8LabelEn,
+          splitHeaderUnit: splitHeaderUnit,
+          formatHeaderLabelHtml: formatHeaderLabelHtml,
+          getColumnClasses: getColumnClasses,
           isYbM06StdWarnRow: isYbM06StdWarnRow,
           renderDatasetCaveat: renderDatasetCaveat,
           FX_800_NOTE: FX_800_NOTE,
           YBM06_STD_WARN_TEXT: YBM06_STD_WARN_TEXT,
+          GLOSSARY_TERMS: GLOSSARY_TERMS,
+          GLOSSARY_TECHNICAL_REFS: GLOSSARY_TECHNICAL_REFS,
+          NEWS_LATEST_10_SUMMARIES: NEWS_LATEST_10_SUMMARIES,
           filterNewsDisplayRows: filterNewsDisplayRows,
           formatMatchCount: formatMatchCount,
           buildTabSummaryLine: buildTabSummaryLine,
@@ -1489,8 +1600,6 @@
         metaSummary: document.getElementById('metaSummary'),
         versionFooter: document.getElementById('versionFooter'),
         tabBar: document.getElementById('tabBar'),
-        translateToggle: document.getElementById('translateToggle'),
-        translatePanel: document.getElementById('translatePanel'),
         hashNotice: document.getElementById('hashNotice'),
         hashNoticeText: document.getElementById('hashNoticeText'),
         hashNoticeDismiss: document.getElementById('hashNoticeDismiss'),
@@ -1540,12 +1649,6 @@
         el.hashNotice.classList.remove('hidden');
       }
 
-      function closeTranslatePanel() {
-        el.translateToggle.setAttribute('aria-pressed', 'false');
-        el.translateToggle.setAttribute('aria-expanded', 'false');
-        el.translatePanel.classList.add('hidden');
-      }
-
       function formatMatchCount(n) {
         const count = Number(n) || 0;
         return count.toLocaleString('en-NZ') + ' ' + (count === 1 ? 'match' : 'matches');
@@ -1579,7 +1682,7 @@
               if (!Object.prototype.hasOwnProperty.call(sample, vis[i].field)) missingCols++;
             }
           }
-          limitNote = (missingCols > 0 ? missingCols + ' field(s) not in snapshot (n/a)' : 'Coverage not yet tracked') + ' · Origin_Verified 0%';
+          limitNote = (missingCols > 0 ? missingCols + ' field(s) not in snapshot (n/a)' : 'Coverage not yet tracked') + ' · origin not verified (0%)';
         } else if (ds.key === 'news_curation') {
           let emptySummary = 0;
           let emptyPillar = 0;
@@ -1597,9 +1700,9 @@
         } else if (ds.key === 'stats_cn_monthly') {
           limitNote = 'HS8 05079090 includes non-velvet animal parts';
         } else if (ds.key === 'yearbook_series') {
-          limitNote = 'YB-M06-STD 2020–2024 (OBS-0181–0185): ' + YBM06_STD_WARN_TEXT;
+          limitNote = YBM06_STD_WARN_TEXT;
         } else if (ds.key === 'yearbook_observations') {
-          limitNote = FX_800_NOTE + ' · YB-M06-STD 2020–2024 (OBS-0181–0185): ' + YBM06_STD_WARN_TEXT;
+          limitNote = FX_800_NOTE + ' · ' + YBM06_STD_WARN_TEXT;
         } else if (ds.key === 'regulations') {
           let noUrl = 0;
           for (let i = 0; i < rows.length; i++) {
@@ -1638,7 +1741,6 @@
           btn.textContent = ds.label;
           btn.addEventListener('click', function () {
             if (state.view === ds.view) return;
-            closeTranslatePanel();
             const hash = buildHash(ds.view, { q: readSessionQuery(ds.key) });
             window.history.pushState(null, '', hash);
             applyHashRoute(hash);
@@ -1668,7 +1770,7 @@
         }).join('');
         el.aboutView.innerHTML =
           '<h2>About Velvet Knowledge Hub</h2>' +
-          '<p>Velvet Knowledge Hub is a read-only reference snapshot for Deer Industry New Zealand (DINZ) and SeoulDesk covering Korea, China, and New Zealand velvet records.</p>' +
+          '<p>Velvet Knowledge Hub is a read-only reference snapshot for Deer Industry New Zealand (DINZ) covering Korea, China, and New Zealand velvet records.</p>' +
           '<h2>Datasets included</h2><ul>' + dsItems + '</ul>' +
           '<h2>How to read dates</h2>' +
           '<p>Data through (observation period) and pulled date (when the row was extracted) are separate concepts. Header times are shown in KST. Future effective dates in Regulations are marked upcoming and sorted below issued dates. No reader-facing stale threshold is shown.</p>' +
@@ -1676,10 +1778,8 @@
           '<p>Internal notes and Drive identifiers are excluded from this snapshot.</p>' +
           '<h2>Privacy and access</h2>' +
           '<p>This site sets no cookies and runs no analytics. Search text stays in your browser and is included only in links you copy. The robots noindex tag is a search-engine hint, not access control; the site is public to anyone with the link.</p>' +
-          '<h2>Translation</h2>' +
-          '<p>English is the verified reference; machine translation is for convenience only.</p>' +
-          '<h2>Feedback</h2>' +
-          '<p>Send corrections or questions through SeoulDesk. There is no feedback form on this site.</p>' +
+          '<h2>Disclaimer &amp; Feedback</h2>' +
+          '<p>Read-only reference summary compiled using AI agents from official public sources. Figures and rules should be verified against the linked primary documents; summaries are provided for convenience and copyright remains with each original publisher. To report an error or request a correction, use the feedback form (link pending setup).</p>' +
           '<h2>Snapshot information</h2>' +
           '<p>Version: ' + escapeHtml(version) + ' · Updated: ' + escapeHtml(updated) + '.</p>' +
           '<p><button type="button" id="aboutBackBtn">Back to datasets</button></p>';
@@ -1703,11 +1803,18 @@
             : ' <span class="badge glossary-status">Confirmed</span>';
           return '<li id="term-' + escapeHtml(t.key) + '" tabindex="-1"><strong>' + escapeHtml(t.term) + ':</strong> ' + escapeHtml(t.def) + statusTag + '</li>';
         }).join('');
+        const techItems = GLOSSARY_TECHNICAL_REFS.map(function (t) {
+          return '<li id="term-' + escapeHtml(t.key) + '" tabindex="-1"><strong>' + escapeHtml(t.term) + ':</strong> ' + escapeHtml(t.def) + '</li>';
+        }).join('');
         const confirmedCount = GLOSSARY_TERMS.length - pendingCount;
         el.glossaryView.innerHTML =
           '<h2>Glossary</h2>' +
-          '<p>' + confirmedCount + ' confirmed · ' + pendingCount + ' pending data-owner confirmation (total ' + GLOSSARY_TERMS.length + ' terms). Confirmed expansions are listed first.</p>' +
+          '<p>' + confirmedCount + ' reader terms confirmed · ' + pendingCount + ' pending gaps (' + GLOSSARY_TECHNICAL_REFS.length + ' internal CSV codes separated in the Technical Reference appendix below).</p>' +
           '<ul>' + items + '</ul>' +
+          '<details class="hidden-rows-panel" id="glossaryTechAppendix">' +
+          '<summary>CSV / Technical Reference (' + GLOSSARY_TECHNICAL_REFS.length + ' internal codes)</summary>' +
+          '<ul>' + techItems + '</ul>' +
+          '</details>' +
           '<p><button type="button" id="glossaryCloseBtn">Close Glossary</button></p>';
         const closeBtn = document.getElementById('glossaryCloseBtn');
         if (closeBtn) {
@@ -1827,10 +1934,12 @@
           const isSorted = state.sortField === c.field;
           const ariaSort = isSorted ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none';
           const arrow = isSorted ? (state.sortDir === 'asc' ? ' ↑' : ' ↓') : '';
-          const thClass = c.type === 'number' ? ' class="num"' : '';
+          const thClasses = getColumnClasses(c).filter(function (k) { return k !== 'nowrap' && k !== 'wrap-id'; });
+          if (splitHeaderUnit(c.label).unit) thClasses.push('th-has-unit');
+          const thClass = thClasses.length ? ' class="' + thClasses.join(' ') + '"' : '';
           return '<th scope="col" aria-sort="' + ariaSort + '"' + thClass + '>' +
             '<button type="button" class="sort-btn" data-sort-field="' + escapeHtml(c.field) + '">' +
-            escapeHtml(c.label) + arrow + '</button></th>';
+            formatHeaderLabelHtml(c.label, arrow) + '</button></th>';
         }).join('') + '</tr>';
 
         const sortBtns = el.tableHead.querySelectorAll('.sort-btn');
@@ -1887,12 +1996,12 @@
             let cellHtml = (!c.derived && !hasKey && ds.key === 'products')
               ? '<span class="cell-na" title="Field not included in this snapshot">n/a</span>'
               : '—';
-            let tdClass = '';
+            const tdClasses = getColumnClasses(c);
+            let tdClass = tdClasses.length ? ' class="' + tdClasses.join(' ') + '"' : '';
 
             if (rawStr.trim() !== '') {
               if (c.type === 'date') {
                 const p = parseDate(rawStr, state.baselineYmd);
-                tdClass = ' class="nowrap"';
                 const futureDates = (ds.key === 'regulations' && c.field === 'Effective / last amended')
                   ? getFutureEmbeddedDates(rawStr, state.baselineYmd)
                   : [];
@@ -1929,11 +2038,9 @@
                   cellHtml = escapeHtml(rawStr);
                 }
               } else if (c.type === 'number') {
-                tdClass = ' class="num nowrap"';
                 const num = Number(rawStr.replace(/,/g, ''));
                 cellHtml = !isNaN(num) ? escapeHtml(num.toLocaleString('en-NZ')) : highlightText(rawStr, query);
               } else if (c.type === 'id' || c.type === 'code') {
-                tdClass = c.wrap ? ' class="wrap-id"' : ' class="nowrap"';
                 cellHtml = (queryIsDateToken && item.matchedField && item.matchedField !== c.field)
                   ? escapeHtml(rawStr)
                   : highlightText(rawStr, query);
@@ -1942,6 +2049,18 @@
                 cellHtml = (queryIsDateToken && item.matchedField && item.matchedField !== c.field)
                   ? escapeHtml(displayStr)
                   : highlightText(displayStr, query);
+              }
+            }
+
+            if (ds.key === 'news_curation' && c.field === 'Summary_EN') {
+              const rawCid = r && r.cluster_id !== undefined && r.cluster_id !== null ? String(r.cluster_id).trim() : '';
+              const cidKey = rawCid !== '' && !isNaN(Number(rawCid)) ? String(Math.trunc(Number(rawCid))) : rawCid;
+              const latestSum = Object.prototype.hasOwnProperty.call(NEWS_LATEST_10_SUMMARIES, cidKey) ? NEWS_LATEST_10_SUMMARIES[cidKey] : '';
+              if (latestSum) {
+                const srcHref = safeUrl(r && r.rep_url ? r.rep_url : '');
+                cellHtml = escapeHtml(latestSum) + (srcHref ? ' <a href="' + escapeHtml(srcHref) + '" target="_blank" rel="noopener noreferrer">Source</a>' : '');
+              } else {
+                cellHtml = '—';
               }
             }
 
@@ -2287,13 +2406,6 @@
         } else {
           el.copyFeedback.textContent = 'Press Ctrl/⌘+C to copy: ' + fullUrl;
         }
-      });
-
-      el.translateToggle.addEventListener('click', function () {
-        const nextOpen = el.translateToggle.getAttribute('aria-pressed') !== 'true';
-        el.translateToggle.setAttribute('aria-pressed', nextOpen ? 'true' : 'false');
-        el.translateToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-        el.translatePanel.classList.toggle('hidden', !nextOpen);
       });
 
       el.caveatToggle.addEventListener('click', function () {
