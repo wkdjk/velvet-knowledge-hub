@@ -608,6 +608,9 @@
       const FALLBACK_DATA_THROUGH = 'Data through: not recorded in snapshot metadata';
       const FALLBACK_SOURCE = 'Source: see agency listing in About';
       const FALLBACK_AUTO_INGEST = 'Auto-ingest status: not tracked in this snapshot';
+      const FX_800_NOTE = 'Fixed FX 800 KRW/NZD applied to 212/343 monetary rows; reference date pending owner confirmation';
+      const YBM06_STD_WARN_TEXT = 'Source lineage reconciliation pending (MFDS vs KIOM workbook; 2022 OBS-0183: 2,495 vs MFDS 2,454.95); do not cite as final until owner confirms';
+      const YBM06_STD_OBS_IDS = { 'OBS-0181': true, 'OBS-0182': true, 'OBS-0183': true, 'OBS-0184': true, 'OBS-0185': true };
 
       const DATASETS = [
         {
@@ -800,7 +803,7 @@
           question: 'Which annual velvet series exist, and how far do they run?',
           agency: 'Source publications (SRC-*): MFDS Food and Drug Statistical Yearbook; Korean Medicine Yearbook; QIA inspection statistics; KIOM survey; MAFRA livestock statistics',
           unit: 'per series (Unit_Display)',
-          caveat: 'Annual series index; each series cites its own source (SRC-*) and unit; coverage and last year differ by series. Note (data-owner verification pending): some series (e.g., YB-M06-GINS, YB-M06-STD) show Last year 2024 under SRC-KMY while Yearbook Observations already includes 2025 rows under SRC-MAFRA-INSAM / SRC-MFDS-SYB (e.g., OBS-0342, OBS-0343). Values are shown as recorded pending source reconciliation.',
+          caveat: 'Annual series index; each series cites its own source (SRC-*) and unit; coverage and last year differ by series. Note (data-owner verification pending): some series (e.g., YB-M06-GINS, YB-M06-STD) show Last year 2024 under SRC-KMY while Yearbook Observations already includes 2025 rows under SRC-MAFRA-INSAM / SRC-MFDS-SYB (e.g., OBS-0342, OBS-0343). Values are shown as recorded pending source reconciliation. Warning — YB-M06-STD 2020–2024 (OBS-0181–0185): ' + YBM06_STD_WARN_TEXT + '.',
           meaning: 'This tab catalogues annual series definitions. Actual annual values are in Yearbook Observations.',
           defaultSortField: 'Last_Year',
           tieBreak: [{ field: 'Series_ID', type: 'id' }],
@@ -831,8 +834,8 @@
           question: 'What are the annual values for each series?',
           agency: 'Source publications (SRC-*): MFDS Food and Drug Statistical Yearbook; Korean Medicine Yearbook; QIA inspection statistics; KIOM survey; MAFRA livestock statistics',
           unit: 'Unit_Native; KRW; NZ$ (fixed FX 800)',
-          caveat: 'Annual observations from the cited source publications; converted rows (e.g., OBS-0342, OBS-0343) use a fixed reference rate of KRW 800 = NZ$1 (reference date not recorded). Rows without a KRW or NZ$ conversion show —.',
-          meaning: 'Each row holds one annual observation. Converted rows use a fixed reference rate of KRW 800 = NZ$1 with no reference date recorded.',
+          caveat: 'Annual observations from the cited source publications. ' + FX_800_NOTE + '. Rows without a KRW or NZ$ conversion show —. Warning — YB-M06-STD 2020–2024 (OBS-0181–0185): ' + YBM06_STD_WARN_TEXT + '.',
+          meaning: 'Each row holds one annual observation. ' + FX_800_NOTE + '. Warning — YB-M06-STD 2020–2024 (OBS-0181–0185): ' + YBM06_STD_WARN_TEXT + '.',
           defaultSortField: 'Year',
           tieBreak: [{ field: 'Series_ID', type: 'id' }],
           columns: [
@@ -887,7 +890,7 @@
         { key: 'OEM', term: 'OEM', def: 'Private-label (original equipment manufacturer).' },
         { key: 'PULLED_ON', term: 'pulled_on', def: 'Date the row was extracted from its source.' },
         { key: 'YM_INDEX', term: 'ym_index', def: 'Year-month numeric index (YYYYMM).' },
-        { key: 'FX_RATE', term: 'FX_Rate', def: 'Fixed KRW 800 = NZ$1; no reference date recorded.' },
+        { key: 'FX_RATE', term: 'FX_Rate', def: FX_800_NOTE + '.' },
         { key: 'HFF', term: 'HFF / "N/A (HFF)"', def: 'definition pending (data owner confirmation).' },
         { key: 'ORIGIN_VERIFIED', term: 'Origin_Verified', def: 'definition pending (data owner confirmation).' },
         { key: 'EVENTS', term: 'events', def: 'definition pending (what counts as an import event).' },
@@ -968,6 +971,31 @@
         if (code === '05079020') return 'Deer velvet antlers and powder';
         if (code === '05079090') return 'Non-velvet animal parts (broader than velvet: turtle shell, whalebone, other horns, hooves, claws, beaks)';
         return '';
+      }
+
+      function isYbM06StdWarnRow(dsKey, row) {
+        if (!row) return false;
+        const sid = String(row.Series_ID || '').trim();
+        if (dsKey === 'yearbook_series') {
+          return sid === 'YB-M06-STD';
+        }
+        if (dsKey === 'yearbook_observations') {
+          const oid = String(row.Obs_ID || '').trim();
+          if (YBM06_STD_OBS_IDS[oid]) return true;
+          const yr = parseInt(String(row.Year || '').trim(), 10);
+          return sid === 'YB-M06-STD' && yr >= 2020 && yr <= 2024;
+        }
+        return false;
+      }
+
+      function renderDatasetCaveat(ds, tm) {
+        if (ds.key === 'news_curation') return renderNewsCaveat(ds, tm);
+        if (ds.key === 'yearbook_observations') return ds.caveat;
+        const base = (tm && tm.caveat) ? String(tm.caveat) : ds.caveat;
+        if (ds.key === 'yearbook_series' && base.indexOf(YBM06_STD_WARN_TEXT) === -1) {
+          return base + ' Warning — YB-M06-STD 2020–2024 (OBS-0181–0185): ' + YBM06_STD_WARN_TEXT + '.';
+        }
+        return base;
       }
 
       function filterNewsDisplayRows(rows) {
@@ -1412,6 +1440,10 @@
           getFutureEmbeddedDates: getFutureEmbeddedDates,
           hasFutureEmbeddedDate: hasFutureEmbeddedDate,
           getChinaHs8LabelEn: getChinaHs8LabelEn,
+          isYbM06StdWarnRow: isYbM06StdWarnRow,
+          renderDatasetCaveat: renderDatasetCaveat,
+          FX_800_NOTE: FX_800_NOTE,
+          YBM06_STD_WARN_TEXT: YBM06_STD_WARN_TEXT,
           filterNewsDisplayRows: filterNewsDisplayRows,
           formatMatchCount: formatMatchCount,
           buildTabSummaryLine: buildTabSummaryLine,
@@ -1565,9 +1597,9 @@
         } else if (ds.key === 'stats_cn_monthly') {
           limitNote = 'HS8 05079090 includes non-velvet animal parts';
         } else if (ds.key === 'yearbook_series') {
-          limitNote = 'YB-M06 2024/2025 reconciliation pending (data-owner verification)';
+          limitNote = 'YB-M06-STD 2020–2024 (OBS-0181–0185): ' + YBM06_STD_WARN_TEXT;
         } else if (ds.key === 'yearbook_observations') {
-          limitNote = 'FX 800 = NZ$1 (reference date unrecorded)';
+          limitNote = FX_800_NOTE + ' · YB-M06-STD 2020–2024 (OBS-0181–0185): ' + YBM06_STD_WARN_TEXT;
         } else if (ds.key === 'regulations') {
           let noUrl = 0;
           for (let i = 0; i < rows.length; i++) {
@@ -1760,7 +1792,7 @@
         el.datasetExtraMeta.innerHTML = extras.join('');
         el.datasetExtraMeta.classList.remove('hidden');
 
-        el.caveatText.textContent = ds.key === 'news_curation' ? renderNewsCaveat(ds, tm) : (tm && tm.caveat ? tm.caveat : ds.caveat);
+        el.caveatText.textContent = renderDatasetCaveat(ds, tm);
         el.whatThisMeansBody.textContent = ds.meaning;
         if (el.tabSummaryBar) {
           el.tabSummaryBar.textContent = buildTabSummaryLine(ds, state.rows, tm, extraInfo || null);
@@ -1913,6 +1945,9 @@
               }
             }
 
+            if (colIdx === 0 && isYbM06StdWarnRow(ds.key, r)) {
+              cellHtml += ' <span class="badge badge-warn" title="' + escapeHtml(YBM06_STD_WARN_TEXT) + '" aria-label="' + escapeHtml(YBM06_STD_WARN_TEXT) + '">Lineage pending</span>';
+            }
             if (colIdx === 0 && query && item.matchedLabel) {
               const matchTip = 'Matched in: ' + item.matchedLabel;
               cellHtml += ' <span class="match-tag" title="' + escapeHtml(matchTip) + '" aria-label="' + escapeHtml(matchTip) + '">Match</span>';
