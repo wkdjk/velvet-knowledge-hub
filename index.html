@@ -363,8 +363,8 @@
     td.nowrap { white-space: nowrap; }
     td.wrap-id { white-space: normal; overflow-wrap: anywhere; word-break: break-word; min-width: 150px; max-width: 240px; }
     .cell-na { color: var(--muted); font-style: italic; font-size: 12px; }
-    thead th:first-child { position: sticky; left: 0; z-index: 4; background: var(--bg); border-right: 1px solid var(--line); max-width: 180px; }
-    tbody td:first-child { position: sticky; left: 0; z-index: 2; background: var(--bg); border-right: 1px solid var(--line); max-width: 180px; }
+    thead th:first-child { position: sticky; left: 0; z-index: 4; background: var(--bg); border-right: 1px solid var(--line); box-shadow: 4px 0 6px -4px rgba(0, 0, 0, 0.14); max-width: 180px; }
+    tbody td:first-child { position: sticky; left: 0; z-index: 2; background: var(--bg); border-right: 1px solid var(--line); box-shadow: 4px 0 6px -4px rgba(0, 0, 0, 0.14); max-width: 180px; }
     table[data-view="cncustoms"] thead th:first-child,
     table[data-view="cncustoms"] tbody td:first-child { min-width: 72px; max-width: 128px; }
     .glossary-status { font-size: 11px; color: var(--muted); margin-left: 4px; }
@@ -375,17 +375,26 @@
     th.num button.sort-btn { justify-content: flex-end; width: 100%; }
 
     .match-tag {
-      display: block;
-      margin-top: 4px;
-      font-size: 11px;
-      line-height: 1.3;
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 10px;
+      line-height: 1.25;
       color: var(--muted);
       background: var(--subtle);
       border: 1px solid var(--line);
-      padding: 1px 4px;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      max-width: 150px;
+      padding: 0 4px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .tab-summary-bar {
+      margin: 6px 0 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--fg);
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--muted);
     }
     .hidden-rows-panel {
       margin-top: 8px;
@@ -504,6 +513,7 @@
         <div class="dataset-meta" id="datasetMeta">Loading…</div>
         <div class="dataset-meta hidden" id="datasetExtraMeta"></div>
       </div>
+      <div class="tab-summary-bar hidden" id="tabSummaryBar" role="status" aria-live="polite"></div>
 
       <section class="caveat-bar" aria-label="Scope note">
         <button type="button" class="caveat-toggle" id="caveatToggle" aria-expanded="false" aria-controls="caveatBody">Scope note</button>
@@ -1403,6 +1413,9 @@
           hasFutureEmbeddedDate: hasFutureEmbeddedDate,
           getChinaHs8LabelEn: getChinaHs8LabelEn,
           filterNewsDisplayRows: filterNewsDisplayRows,
+          formatMatchCount: formatMatchCount,
+          buildTabSummaryLine: buildTabSummaryLine,
+          resetTableScroll: resetTableScroll,
           parseDate: parseDate,
           parseDateSearchToken: parseDateSearchToken,
           parseHash: parseHash,
@@ -1455,6 +1468,7 @@
         glossaryLink: document.getElementById('glossaryLink'),
         aboutLink: document.getElementById('aboutLink'),
         datasetMeta: document.getElementById('datasetMeta'),
+        tabSummaryBar: document.getElementById('tabSummaryBar'),
         datasetExtraMeta: document.getElementById('datasetExtraMeta'),
         caveatToggle: document.getElementById('caveatToggle'),
         caveatBody: document.getElementById('caveatBody'),
@@ -1498,6 +1512,75 @@
         el.translateToggle.setAttribute('aria-pressed', 'false');
         el.translateToggle.setAttribute('aria-expanded', 'false');
         el.translatePanel.classList.add('hidden');
+      }
+
+      function formatMatchCount(n) {
+        const count = Number(n) || 0;
+        return count.toLocaleString('en-NZ') + ' ' + (count === 1 ? 'match' : 'matches');
+      }
+
+      function resetTableScroll() {
+        const wraps = document.querySelectorAll('.table-wrap');
+        for (let i = 0; i < wraps.length; i++) {
+          wraps[i].scrollLeft = 0;
+        }
+      }
+
+      function buildTabSummaryLine(ds, rows, tm, extraInfo) {
+        const sourceName = (tm && Array.isArray(tm.data_sources) && tm.data_sources.length > 0 && (tm.data_sources[0].label || tm.data_sources[0].agency))
+          ? (tm.data_sources[0].label || tm.data_sources[0].agency)
+          : ds.agency;
+        const throughVal = (tm && tm.data_through)
+          ? (function () {
+              const p = parseDate(tm.data_through, state.baselineYmd);
+              return p.precision !== 'invalid' ? p.display : String(tm.data_through);
+            })()
+          : 'not yet tracked';
+
+        let limitNote = '';
+        if (ds.key === 'products') {
+          const sample = rows.length > 0 ? rows[0] : null;
+          let missingCols = 0;
+          if (sample) {
+            const vis = getVisibleColumns(ds);
+            for (let i = 0; i < vis.length; i++) {
+              if (!Object.prototype.hasOwnProperty.call(sample, vis[i].field)) missingCols++;
+            }
+          }
+          limitNote = (missingCols > 0 ? missingCols + ' field(s) not in snapshot (n/a)' : 'Coverage not yet tracked') + ' · Origin_Verified 0%';
+        } else if (ds.key === 'news_curation') {
+          let emptySummary = 0;
+          let emptyPillar = 0;
+          for (let i = 0; i < rows.length; i++) {
+            const r = rows[i];
+            if (!r || !String(r.Summary_EN || '').trim()) emptySummary++;
+            if (!r || !String(r.Pillar_Axis || '').trim()) emptyPillar++;
+          }
+          const sumPct = rows.length ? Math.round((emptySummary / rows.length) * 100) : 0;
+          const pilPct = rows.length ? Math.round((emptyPillar / rows.length) * 100) : 0;
+          limitNote = 'Blank rates: Summary_EN ' + sumPct + '%, Pillar ' + pilPct + '% · auto-ingest not yet tracked';
+          if (extraInfo && extraInfo.excludedCount > 0) {
+            limitNote += ' · View: ' + rows.length.toLocaleString('en-NZ') + ' shown · ' + extraInfo.excludedCount.toLocaleString('en-NZ') + ' excluded';
+          }
+        } else if (ds.key === 'stats_cn_monthly') {
+          limitNote = 'HS8 05079090 includes non-velvet animal parts';
+        } else if (ds.key === 'yearbook_series') {
+          limitNote = 'YB-M06 2024/2025 reconciliation pending (data-owner verification)';
+        } else if (ds.key === 'yearbook_observations') {
+          limitNote = 'FX 800 = NZ$1 (reference date unrecorded)';
+        } else if (ds.key === 'regulations') {
+          let noUrl = 0;
+          for (let i = 0; i < rows.length; i++) {
+            const entries = parseUrlEntries(rows[i] ? rows[i]['Official source URL'] : '');
+            if (!entries.some(function (e) { return Boolean(e.url); })) noUrl++;
+          }
+          limitNote = 'Coverage not yet tracked · ' + noUrl + ' row(s) without public URL';
+        } else if (ds.key === 'stats_nz_monthly') {
+          limitNote = 'FOB NZ$ · all destinations combined';
+        } else {
+          limitNote = 'All origins combined';
+        }
+        return 'Source: ' + sourceName + ' · Data through: ' + throughVal + ' · Limit: ' + limitNote;
       }
 
       function setPagerDisabled(disabled) {
@@ -1625,7 +1708,7 @@
         return ds.caveat;
       }
 
-      function renderDatasetMeta(ds) {
+      function renderDatasetMeta(ds, extraInfo) {
         const tm = state.meta && state.meta.tables ? state.meta.tables[ds.key] : null;
         const rowLabel = state.rows.length.toLocaleString('en-NZ') + ' rows';
 
@@ -1679,6 +1762,10 @@
 
         el.caveatText.textContent = ds.key === 'news_curation' ? renderNewsCaveat(ds, tm) : (tm && tm.caveat ? tm.caveat : ds.caveat);
         el.whatThisMeansBody.textContent = ds.meaning;
+        if (el.tabSummaryBar) {
+          el.tabSummaryBar.textContent = buildTabSummaryLine(ds, state.rows, tm, extraInfo || null);
+          el.tabSummaryBar.classList.remove('hidden');
+        }
       }
 
       function updateSearchLabels(ds, count) {
@@ -1688,7 +1775,7 @@
         el.searchLabel.textContent = label;
         el.clearSearchBtn.classList.toggle('hidden', !state.query);
         if (state.query) {
-          el.searchStatus.textContent = 'Searching all rows · ' + state.matches.length.toLocaleString('en-NZ') + ' matches';
+          el.searchStatus.textContent = 'Searching all rows · ' + formatMatchCount(state.matches.length);
         } else {
           el.searchStatus.textContent = '';
         }
@@ -1827,7 +1914,8 @@
             }
 
             if (colIdx === 0 && query && item.matchedLabel) {
-              cellHtml += '<div class="match-tag">Matched in: ' + escapeHtml(item.matchedLabel) + '</div>';
+              const matchTip = 'Matched in: ' + item.matchedLabel;
+              cellHtml += ' <span class="match-tag" title="' + escapeHtml(matchTip) + '" aria-label="' + escapeHtml(matchTip) + '">Match</span>';
             }
             return '<td' + tdClass + '>' + cellHtml + '</td>';
           }).join('') + '</tr>';
@@ -1873,6 +1961,7 @@
         state.matches = sortMatches(ds, filtered, state.sortField, state.sortDir, state.baselineYmd);
         updateSearchLabels(ds, state.rows.length);
         renderTable(ds);
+        resetTableScroll();
         if (updateUrl) syncUrlReplace(ds);
       }
 
@@ -1901,6 +1990,11 @@
         el.aboutView.classList.add('hidden');
         el.glossaryView.classList.add('hidden');
         el.datasetMeta.textContent = 'Loading ' + ds.label + '…';
+        if (el.tabSummaryBar) {
+          el.tabSummaryBar.textContent = '';
+          el.tabSummaryBar.classList.add('hidden');
+        }
+        resetTableScroll();
         el.datasetExtraMeta.classList.add('hidden');
         el.caveatText.textContent = '';
         if (el.newsHiddenPanel) {
@@ -1996,8 +2090,11 @@
           if (!state.indexCache[ds.key]) {
             state.indexCache[ds.key] = buildSearchIndex(ds, activeRows, state.baselineYmd);
           }
-          el.csvDownload.textContent = 'Download full CSV (' + rows.length.toLocaleString('en-NZ') + ' rows)';
-          renderDatasetMeta(ds);
+          const excludedCount = newsHiddenInfo ? (newsHiddenInfo.hiddenNoise + newsHiddenInfo.hiddenDups) : 0;
+          el.csvDownload.textContent = excludedCount > 0
+            ? 'Download full CSV (' + rows.length.toLocaleString('en-NZ') + ' total rows)'
+            : 'Download full CSV (' + rows.length.toLocaleString('en-NZ') + ' rows)';
+          renderDatasetMeta(ds, { excludedCount: excludedCount });
           if (newsHiddenInfo && (newsHiddenInfo.hiddenNoise > 0 || newsHiddenInfo.hiddenDups > 0)) {
             el.caveatText.textContent += ' [View filtered: ' + newsHiddenInfo.hiddenNoise + ' RSS noise bundle(s), ' + newsHiddenInfo.hiddenDups + ' duplicate URL row(s) hidden.]';
             if (el.newsHiddenPanel && Array.isArray(newsHiddenInfo.hiddenItems) && newsHiddenInfo.hiddenItems.length > 0) {
