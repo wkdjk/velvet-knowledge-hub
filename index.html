@@ -361,6 +361,11 @@
     }
 
     td.nowrap { white-space: nowrap; }
+    td.wrap-id { white-space: normal; overflow-wrap: anywhere; word-break: break-word; min-width: 150px; max-width: 240px; }
+    .cell-na { color: var(--muted); font-style: italic; font-size: 12px; }
+    thead th:first-child { position: sticky; left: 0; z-index: 4; background: var(--bg); border-right: 1px solid var(--line); }
+    tbody td:first-child { position: sticky; left: 0; z-index: 2; background: var(--bg); border-right: 1px solid var(--line); }
+    .glossary-status { font-size: 11px; color: var(--muted); margin-left: 4px; }
     td.num, th.num {
       text-align: right;
       font-variant-numeric: tabular-nums;
@@ -567,9 +572,9 @@
       const VALID_PAGE_SIZES = [25, 50, 100];
       const DEFAULT_VIEW = 'products';
 
-      const FALLBACK_DATA_THROUGH = 'Data through: not available in v3.1.3 metadata (v3.2.0 adds it)';
-      const FALLBACK_SOURCE = 'Source: not available in v3.1.3 metadata';
-      const FALLBACK_AUTO_INGEST = 'Auto-ingest status: not available in v3.1.3 metadata (v3.2.0 adds it)';
+      const FALLBACK_DATA_THROUGH = 'Data through: not recorded in snapshot metadata';
+      const FALLBACK_SOURCE = 'Source: see agency listing in About';
+      const FALLBACK_AUTO_INGEST = 'Auto-ingest status: not tracked in this snapshot';
 
       const DATASETS = [
         {
@@ -581,7 +586,7 @@
           question: 'What velvet products are registered in Korea?',
           agency: 'Ministry of Food and Drug Safety (MFDS) — product register',
           unit: 'registrations (count)',
-          caveat: 'MFDS product registrations; includes OEM (private-label) products; origin is not verified in this register (Origin_Verified 0%).',
+          caveat: 'MFDS product registrations; includes OEM (private-label) products; origin is not verified in this register (Origin_Verified 0%). Cells marked n/a indicate fields not included in this snapshot; — indicates a blank value.',
           meaning: 'Counts registered products rather than verified New Zealand origin. Private-label (OEM) products are included.',
           defaultSortField: 'CHNG_DT',
           tieBreak: [{ field: 'Registry_ID', type: 'id' }],
@@ -704,8 +709,8 @@
           question: 'What does China report for velvet trade last month?',
           agency: 'China Customs',
           unit: 'weight (kg); value (US$)',
-          caveat: "Monthly customs statistics as reported by China; direction is China's trade direction; all origins combined.",
-          meaning: "Import means goods entering China; Export means goods leaving China. HS8 05079090 is broader than velvet.",
+          caveat: "Monthly customs statistics as reported by China; direction is China's trade direction; all origins combined. Warning: HS8 05079090 includes non-velvet animal parts (turtle shell, whalebone, other horns, hooves, claws, beaks) — exclude 05079090 for velvet-only totals.",
+          meaning: "Import means goods entering China; Export means goods leaving China. HS8 05079020 covers deer velvet antlers and powder; HS8 05079090 is broader than velvet.",
           defaultSortField: 'year_month',
           tieBreak: [
             { field: 'direction', type: 'code' },
@@ -720,6 +725,7 @@
             { field: 'partner_en', key: 'partner_en', label: 'Partner (English)', type: 'text' },
             { field: 'hs8', key: 'hs8', label: 'HS8 code', type: 'code' },
             { field: 'goods_label_cn', key: 'goods_label_cn', label: 'Goods label (Chinese)', type: 'text' },
+            { field: 'goods_label_en', key: 'goods_label_en', label: 'Goods label (English)', type: 'text', derived: 'cn_hs8_en' },
             { field: 'qty_kg', key: 'qty_kg', label: 'Quantity (kg)', type: 'number' },
             { field: 'qty_unit', key: 'qty_unit', label: 'Quantity unit', type: 'text' },
             { field: 'usd', key: 'usd', label: 'Value (US$)', type: 'number' },
@@ -736,7 +742,7 @@
           question: 'What changed in the news?',
           agency: 'SeoulDesk curated news (Velvet-News-Master)',
           unit: 'news items (curated clusters)',
-          caveat: 'Curated news list — manual curation, not a census; titles are mostly Korean; summary and pillar are filled for some items only; excluded rows are not yet hidden in this snapshot (the exclusion filter arrives with snapshot v3.2.0) — the CSV has all source rows.',
+          caveat: 'Curated news list — manual curation, not a census; titles are mostly Korean; summary and pillar are filled for some items only. Known RSS noise bundles and duplicate URLs are hidden in this view; the full CSV retains all source rows.',
           meaning: 'Items are clustered manually from Korean media. English summaries are present for a small subset only.',
           defaultSortField: 'Pub_Date',
           tieBreak: [{ field: 'cluster_id', type: 'number' }],
@@ -761,7 +767,7 @@
           question: 'Which annual velvet series exist, and how far do they run?',
           agency: 'Source publications (SRC-*): MFDS Food and Drug Statistical Yearbook; Korean Medicine Yearbook; QIA inspection statistics; KIOM survey; MAFRA livestock statistics',
           unit: 'per series (Unit_Display)',
-          caveat: 'Annual series index; each series cites its own source (SRC-*) and unit; coverage and last year differ by series.',
+          caveat: 'Annual series index; each series cites its own source (SRC-*) and unit; coverage and last year differ by series. Note: some series show Last year 2024 under SRC-KMY while Yearbook Observations already includes 2025 rows under SRC-MAFRA-INSAM / SRC-MFDS-SYB (e.g., OBS-0342, OBS-0343).',
           meaning: 'This tab catalogues annual series definitions. Actual annual values are in Yearbook Observations.',
           defaultSortField: 'Last_Year',
           tieBreak: [{ field: 'Series_ID', type: 'id' }],
@@ -792,7 +798,7 @@
           question: 'What are the annual values for each series?',
           agency: 'Source publications (SRC-*): MFDS Food and Drug Statistical Yearbook; Korean Medicine Yearbook; QIA inspection statistics; KIOM survey; MAFRA livestock statistics',
           unit: 'Unit_Native; KRW; NZ$ (fixed FX 800)',
-          caveat: 'Annual observations from the cited source publications; rows without a KRW or NZ$ conversion show —.',
+          caveat: 'Annual observations from the cited source publications; converted rows (e.g., OBS-0342, OBS-0343) use a fixed reference rate of KRW 800 = NZ$1 (reference date not recorded). Rows without a KRW or NZ$ conversion show —.',
           meaning: 'Each row holds one annual observation. Converted rows use a fixed reference rate of KRW 800 = NZ$1 with no reference date recorded.',
           defaultSortField: 'Year',
           tieBreak: [{ field: 'Series_ID', type: 'id' }],
@@ -829,7 +835,7 @@
             { field: 'Document (English title)', key: 'document', label: 'Document', type: 'text' },
             { field: 'Official Korean title', key: 'korean_title', label: 'Korean title', type: 'text' },
             { field: 'Issuer', key: 'issuer', label: 'Issuer', type: 'text' },
-            { field: 'Document number', key: 'document_number', label: 'Document number', type: 'id' },
+            { field: 'Document number', key: 'document_number', label: 'Document number', type: 'id', wrap: true },
             { field: 'Issued', key: 'issued', label: 'Issued', type: 'date' },
             { field: 'Effective / last amended', key: 'effective', label: 'Effective / last amended', type: 'date' },
             { field: 'Official source URL', key: 'source_url', label: 'Official source', type: 'url' },
@@ -875,6 +881,10 @@
         if (raw === null || raw === undefined) return null;
         const s = String(raw).trim();
         if (!s) return null;
+        // Reject embedded whitespace or multi-URL smuggling (e.g. semicolon-joined URLs).
+        if (/\s/.test(s)) return null;
+        if ((s.match(/https?:\/\//gi) || []).length !== 1) return null;
+        if (/%20;%20/i.test(s) || /;\s*https?:\/\//i.test(s)) return null;
         try {
           const u = new URL(s);
           if (u.protocol === 'http:' || u.protocol === 'https:') {
@@ -884,6 +894,74 @@
         } catch (err) {
           return null;
         }
+      }
+
+      function parseUrlEntries(raw) {
+        if (raw === null || raw === undefined) return [];
+        const s = String(raw).trim();
+        if (!s) return [];
+        const parts = s.split(/\s*;\s*/);
+        const entries = [];
+        let linkIdx = 0;
+        for (let i = 0; i < parts.length; i++) {
+          const part = parts[i].trim();
+          if (!part) continue;
+          const m = part.match(/(https?:\/\/[^\s;]+)/i);
+          if (m) {
+            const candidate = m[1];
+            const valid = safeUrl(candidate);
+            const prefix = part.slice(0, m.index).replace(/[:\-\u2013\u2014\s]+$/, '').trim();
+            if (valid) {
+              linkIdx++;
+              const label = prefix || (parts.length === 1 ? 'Source' : 'Source ' + linkIdx);
+              entries.push({ label: label, url: valid, text: '' });
+            } else {
+              entries.push({ label: '', url: null, text: part });
+            }
+          } else {
+            entries.push({ label: '', url: null, text: part });
+          }
+        }
+        return entries;
+      }
+
+      function sanitizeInternalText(raw) {
+        if (raw === null || raw === undefined) return '';
+        return String(raw).replace(/\bDrive file\b/gi, 'indexed reference document');
+      }
+
+      function getChinaHs8LabelEn(hs8) {
+        const code = String(hs8 || '').trim();
+        if (code === '05079020') return 'Deer velvet antlers and powder';
+        if (code === '05079090') return 'Non-velvet animal parts (broader than velvet: turtle shell, whalebone, other horns, hooves, claws, beaks)';
+        return '';
+      }
+
+      function filterNewsDisplayRows(rows) {
+        const kept = [];
+        const seenUrls = new Set();
+        let hiddenNoise = 0;
+        let hiddenDups = 0;
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const cid = String(r && r.cluster_id !== undefined && r.cluster_id !== null ? r.cluster_id : '').trim();
+          const title = String(r && r.rep_title ? r.rep_title : '');
+          const outlet = String(r && r.Outlet ? r.Outlet : '').trim();
+          if (cid === '728' || /RSS\s*수집\s*잡음\s*묶음/.test(title) || outlet === 'Multiple RSS') {
+            hiddenNoise++;
+            continue;
+          }
+          const normUrl = safeUrl(r && r.rep_url ? r.rep_url : '');
+          if (normUrl) {
+            if (seenUrls.has(normUrl)) {
+              hiddenDups++;
+              continue;
+            }
+            seenUrls.add(normUrl);
+          }
+          kept.push(r);
+        }
+        return { rows: kept, hiddenNoise: hiddenNoise, hiddenDups: hiddenDups };
       }
 
       function isValidYmd(year, month, day) {
@@ -919,6 +997,20 @@
         if (precision === 'day') return sortKey > bKeyDay;
         if (precision === 'month') return sortKey.slice(0, 6) > bKeyMonth;
         if (precision === 'year') return sortKey.slice(0, 4) > bKeyYear;
+        return false;
+      }
+
+      function hasFutureEmbeddedDate(raw, baselineYmd) {
+        if (!baselineYmd || raw === null || raw === undefined) return false;
+        const s = String(raw);
+        const re = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
+        let m;
+        while ((m = re.exec(s)) !== null) {
+          const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+          if (isValidYmd(y, mo, d)) {
+            if (compareFuture('day', m[1] + m[2] + m[3], baselineYmd)) return true;
+          }
+        }
         return false;
       }
 
@@ -1147,9 +1239,11 @@
           const dateKeys = {};
           for (let i = 0; i < cols.length; i++) {
             const c = cols[i];
-            const val = Object.prototype.hasOwnProperty.call(row, c.field) && row[c.field] !== null && row[c.field] !== undefined
-              ? String(row[c.field])
-              : '';
+            const val = c.derived === 'cn_hs8_en'
+              ? getChinaHs8LabelEn(row.hs8)
+              : (Object.prototype.hasOwnProperty.call(row, c.field) && row[c.field] !== null && row[c.field] !== undefined
+                ? String(row[c.field])
+                : '');
             texts[c.field] = val.toLowerCase();
             if (c.type === 'date' && val) {
               const parsed = parseDate(val, baselineYmd);
@@ -1257,6 +1351,11 @@
         window.__VKH_CORE__ = {
           escapeHtml: escapeHtml,
           safeUrl: safeUrl,
+          parseUrlEntries: parseUrlEntries,
+          sanitizeInternalText: sanitizeInternalText,
+          hasFutureEmbeddedDate: hasFutureEmbeddedDate,
+          getChinaHs8LabelEn: getChinaHs8LabelEn,
+          filterNewsDisplayRows: filterNewsDisplayRows,
           parseDate: parseDate,
           parseDateSearchToken: parseDateSearchToken,
           parseHash: parseHash,
@@ -1277,6 +1376,7 @@
         baselineYmd: '',
         view: DEFAULT_VIEW,
         lastDatasetView: DEFAULT_VIEW,
+        lastDatasetHash: '#' + DEFAULT_VIEW,
         cache: {},
         indexCache: {},
         rows: [],
@@ -1423,19 +1523,27 @@
         const backBtn = document.getElementById('aboutBackBtn');
         if (backBtn) {
           backBtn.addEventListener('click', function () {
-            window.history.pushState(null, '', '#' + state.lastDatasetView);
-            applyHashRoute('#' + state.lastDatasetView);
+            const backHash = state.lastDatasetHash || ('#' + (state.lastDatasetView || DEFAULT_VIEW));
+            window.history.pushState(null, '', backHash);
+            applyHashRoute(backHash);
           });
         }
       }
 
       function renderGlossaryView(focusTerm) {
+        let pendingCount = 0;
         const items = GLOSSARY_TERMS.map(function (t) {
-          return '<li id="term-' + escapeHtml(t.key) + '" tabindex="-1"><strong>' + escapeHtml(t.term) + ':</strong> ' + escapeHtml(t.def) + '</li>';
+          const isPending = /definition pending/i.test(t.def);
+          if (isPending) pendingCount++;
+          const statusTag = isPending
+            ? ' <span class="badge badge-warn glossary-status">Pending</span>'
+            : ' <span class="badge glossary-status">Confirmed</span>';
+          return '<li id="term-' + escapeHtml(t.key) + '" tabindex="-1"><strong>' + escapeHtml(t.term) + ':</strong> ' + escapeHtml(t.def) + statusTag + '</li>';
         }).join('');
+        const confirmedCount = GLOSSARY_TERMS.length - pendingCount;
         el.glossaryView.innerHTML =
           '<h2>Glossary</h2>' +
-          '<p>Confirmed expansions are listed first. Terms marked definition pending await data-owner confirmation.</p>' +
+          '<p>' + confirmedCount + ' confirmed · ' + pendingCount + ' pending data-owner confirmation (total ' + GLOSSARY_TERMS.length + ' terms). Confirmed expansions are listed first.</p>' +
           '<ul>' + items + '</ul>' +
           '<p><button type="button" id="glossaryCloseBtn">Close Glossary</button></p>';
         const closeBtn = document.getElementById('glossaryCloseBtn');
@@ -1452,7 +1560,7 @@
       }
 
       function closeGlossary() {
-        const backHash = '#' + (state.lastDatasetView || DEFAULT_VIEW);
+        const backHash = state.lastDatasetHash || ('#' + (state.lastDatasetView || DEFAULT_VIEW));
         window.history.replaceState(null, '', backHash);
         applyHashRoute(backHash);
         if (state.glossaryTrigger && typeof state.glossaryTrigger.focus === 'function') {
@@ -1513,7 +1621,7 @@
             extras.push('<span>Source: ' + escapeHtml(s0.agency || FALLBACK_SOURCE) + '</span>');
           }
         } else {
-          extras.push('<span>' + escapeHtml(FALLBACK_SOURCE) + '</span>');
+          extras.push('<span>Source: ' + escapeHtml(ds.agency || FALLBACK_SOURCE) + '</span>');
         }
         if (ds.key === 'news_curation') {
           extras.push('<span>' + escapeHtml(tm && tm.auto_ingest_last_run ? 'Auto-ingest last run: ' + tm.auto_ingest_last_run : FALLBACK_AUTO_INGEST) + '</span>');
@@ -1600,11 +1708,17 @@
         el.tableBody.innerHTML = slice.map(function (item) {
           const r = item.row;
           return '<tr>' + cols.map(function (c, colIdx) {
-            const rawVal = Object.prototype.hasOwnProperty.call(r, c.field) && r[c.field] !== null && r[c.field] !== undefined
-              ? r[c.field]
-              : '';
+            const hasKey = Object.prototype.hasOwnProperty.call(r, c.field);
+            let rawVal;
+            if (c.derived === 'cn_hs8_en') {
+              rawVal = getChinaHs8LabelEn(r.hs8);
+            } else {
+              rawVal = hasKey && r[c.field] !== null && r[c.field] !== undefined ? r[c.field] : '';
+            }
             const rawStr = String(rawVal);
-            let cellHtml = '—';
+            let cellHtml = (!c.derived && !hasKey && ds.key === 'products')
+              ? '<span class="cell-na" title="Field not included in this snapshot">n/a</span>'
+              : '—';
             let tdClass = '';
 
             if (rawStr.trim() !== '') {
@@ -1613,26 +1727,37 @@
                 tdClass = ' class="nowrap"';
                 if (p.precision !== 'invalid') {
                   cellHtml = escapeHtml(p.display);
-                  if (p.isFuture) {
+                  if (p.isFuture || (ds.key === 'regulations' && c.field === 'Effective / last amended' && hasFutureEmbeddedDate(rawStr, state.baselineYmd))) {
                     cellHtml += ' <span class="badge badge-warn">upcoming</span>';
                   }
                 } else {
                   cellHtml = highlightText(rawStr, query);
+                  if (ds.key === 'regulations' && c.field === 'Effective / last amended' && hasFutureEmbeddedDate(rawStr, state.baselineYmd)) {
+                    cellHtml += ' <span class="badge badge-warn">upcoming</span>';
+                  }
                 }
               } else if (c.type === 'url') {
-                const href = safeUrl(rawStr);
-                cellHtml = href
-                  ? '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">Source</a>'
-                  : escapeHtml(rawStr);
+                const urlEntries = parseUrlEntries(rawStr);
+                if (urlEntries.length > 0) {
+                  cellHtml = urlEntries.map(function (entry) {
+                    if (entry.url) {
+                      return '<a href="' + escapeHtml(entry.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(entry.label) + '</a>';
+                    }
+                    return escapeHtml(entry.text);
+                  }).join(' · ');
+                } else {
+                  cellHtml = escapeHtml(rawStr);
+                }
               } else if (c.type === 'number') {
                 tdClass = ' class="num nowrap"';
                 const num = Number(rawStr.replace(/,/g, ''));
                 cellHtml = !isNaN(num) ? escapeHtml(num.toLocaleString('en-NZ')) : highlightText(rawStr, query);
               } else if (c.type === 'id' || c.type === 'code') {
-                tdClass = ' class="nowrap"';
+                tdClass = c.wrap ? ' class="wrap-id"' : ' class="nowrap"';
                 cellHtml = highlightText(rawStr, query);
               } else {
-                cellHtml = highlightText(rawStr, query);
+                const displayStr = ds.key === 'regulations' ? sanitizeInternalText(rawStr) : rawStr;
+                cellHtml = highlightText(displayStr, query);
               }
             }
 
@@ -1673,6 +1798,7 @@
           p: state.page,
           r: state.pageSize
         });
+        state.lastDatasetHash = hash;
         window.history.replaceState(null, '', hash);
       }
 
@@ -1699,6 +1825,12 @@
         const token = ++state.loadToken;
         state.loading = true;
         state.lastDatasetView = ds.view;
+        state.lastDatasetHash = buildHash(ds.view, {
+          q: parsedParams.hasQueryParam ? (parsedParams.params.q || '') : readSessionQuery(ds.key),
+          s: parsedParams.params.s || '',
+          p: parseInt(parsedParams.params.p, 10) || 1,
+          r: VALID_PAGE_SIZES.indexOf(Number(parsedParams.params.r)) !== -1 ? Number(parsedParams.params.r) : 50
+        });
 
         el.datasetView.classList.remove('hidden');
         el.aboutView.classList.add('hidden');
@@ -1719,6 +1851,10 @@
         el.tableBody.innerHTML = '<tr><td>Loading ' + escapeHtml(ds.label) + '…</td></tr>';
         el.rowSummaryTop.textContent = 'Loading…';
         el.rowSummaryBottom.textContent = 'Loading…';
+        el.pageInputTop.value = '';
+        el.pageInputBottom.value = '';
+        el.pageTotalTop.textContent = '/ —';
+        el.pageTotalBottom.textContent = '/ —';
         el.dataTable.setAttribute('aria-busy', 'true');
         setPagerDisabled(true);
         el.csvDownload.href = ds.csv;
@@ -1771,17 +1907,30 @@
             el.tableBody.innerHTML = '<tr><td>Snapshot is being updated — reload in a moment.</td></tr>';
             el.rowSummaryTop.textContent = 'Not available';
             el.rowSummaryBottom.textContent = 'Not available';
+            el.pageInputTop.value = '';
+            el.pageInputBottom.value = '';
+            el.pageTotalTop.textContent = '/ —';
+            el.pageTotalBottom.textContent = '/ —';
             el.dataTable.setAttribute('aria-busy', 'false');
             state.loading = false;
             return;
           }
 
-          state.rows = rows;
+          let activeRows = rows;
+          let newsHiddenInfo = null;
+          if (ds.key === 'news_curation') {
+            newsHiddenInfo = filterNewsDisplayRows(rows);
+            activeRows = newsHiddenInfo.rows;
+          }
+          state.rows = activeRows;
           if (!state.indexCache[ds.key]) {
-            state.indexCache[ds.key] = buildSearchIndex(ds, rows, state.baselineYmd);
+            state.indexCache[ds.key] = buildSearchIndex(ds, activeRows, state.baselineYmd);
           }
           el.csvDownload.textContent = 'Download full CSV (' + rows.length.toLocaleString('en-NZ') + ' rows)';
           renderDatasetMeta(ds);
+          if (newsHiddenInfo && (newsHiddenInfo.hiddenNoise > 0 || newsHiddenInfo.hiddenDups > 0)) {
+            el.caveatText.textContent += ' [View filtered: ' + newsHiddenInfo.hiddenNoise + ' RSS noise bundle(s), ' + newsHiddenInfo.hiddenDups + ' duplicate URL row(s) hidden.]';
+          }
           applyFilterSortAndRender(ds, false);
           el.dataTable.setAttribute('aria-busy', 'false');
           state.loading = false;
@@ -1802,6 +1951,10 @@
           }
           el.rowSummaryTop.textContent = 'Not available';
           el.rowSummaryBottom.textContent = 'Not available';
+          el.pageInputTop.value = '';
+          el.pageInputBottom.value = '';
+          el.pageTotalTop.textContent = '/ —';
+          el.pageTotalBottom.textContent = '/ —';
           el.dataTable.setAttribute('aria-busy', 'false');
           state.loading = false;
         }
