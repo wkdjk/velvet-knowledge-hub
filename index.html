@@ -234,7 +234,8 @@
     }
 
     .caveat-toggle {
-      display: none;
+      display: inline-flex;
+      margin-bottom: 4px;
       border: 0;
       background: transparent;
       padding: 0;
@@ -242,6 +243,8 @@
       font-weight: 600;
       color: var(--link);
     }
+
+    .caveat-body.collapsed { display: none; }
 
     .caveat-meta {
       margin-top: 4px;
@@ -657,7 +660,7 @@
 
     <footer>
       <span>Read-only reference summary compiled using AI agents from official public sources. Figures and rules should be verified against the linked primary documents; summaries are provided for convenience and copyright remains with each original publisher. To report an error or request a correction, use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfxTM9m0z9mQg0N0YyhBhwkYspocXKx-yHQdFEeU7X7DZFDFA/viewform" target="_blank" rel="noopener noreferrer">feedback form</a>.</span>
-      <span id="missingLegend">Markers: — blank value · n/a not included/applicable</span> <span id="versionFooter">VKH r20</span>
+      <span id="missingLegend">Markers: — blank value · n/a not included/applicable</span> <span id="versionFooter">VKH r21</span>
     </footer>
   </div>
 
@@ -1739,7 +1742,7 @@
               if (!Object.prototype.hasOwnProperty.call(sample, vis[i].field)) missingCols++;
             }
           }
-          limitNote = (missingCols > 0 ? missingCols + ' field(s) not in snapshot (n/a)' : 'Coverage not yet tracked') + ' · origin not verified (0%) · content bases incompatible (inner 5 vs product 18) · VPR-0235 recall-flagged';
+          limitNote = (missingCols > 0 ? missingCols + ' field(s) not in snapshot (n/a)' : 'Coverage not yet tracked') + ' · origin not verified (0%) · content bases incompatible (inner 5 vs product 18) — do not sum or compare';
         } else if (ds.key === 'news_curation') {
           let emptySummary = 0;
           let emptyPillar = 0;
@@ -1750,16 +1753,16 @@
           }
           const sumPct = rows.length ? Math.round((emptySummary / rows.length) * 100) : 0;
           const pilPct = rows.length ? Math.round((emptyPillar / rows.length) * 100) : 0;
-          limitNote = 'Blank rates: Summary_EN ' + sumPct + '% (10 most recent displayed items summarised by Desk policy), Pillar ' + pilPct + '% · auto-ingest not yet tracked';
+          limitNote = 'Blank rates: Summary_EN ' + sumPct + '%, Pillar ' + pilPct + '% · auto-ingest not yet tracked';
           if (extraInfo && extraInfo.excludedCount > 0) {
             limitNote += ' · View: ' + rows.length.toLocaleString('en-NZ') + ' shown · ' + extraInfo.excludedCount.toLocaleString('en-NZ') + ' excluded';
           }
         } else if (ds.key === 'stats_cn_monthly') {
           limitNote = 'HS8 05079090 includes non-velvet animal parts';
         } else if (ds.key === 'yearbook_series') {
-          limitNote = YBM06_STD_WARN_TEXT + ' ' + DEERPOP_NOTE_TEXT + ' ' + YB_P2_NOTE;
+          limitNote = 'See Scope note for lineage and unit notes';
         } else if (ds.key === 'yearbook_observations') {
-          limitNote = FX_800_NOTE + ' · ' + YBM06_STD_WARN_TEXT + ' ' + DEERPOP_NOTE_TEXT + ' ' + YB_P2_NOTE;
+          limitNote = 'See Scope note for FX, lineage and unit notes';
         } else if (ds.key === 'regulations') {
           let noUrl = 0;
           for (let i = 0; i < rows.length; i++) {
@@ -1769,9 +1772,9 @@
           limitNote = 'Coverage not yet tracked · ' + noUrl + ' row(s) without public URL';
         } else if (ds.key === 'stats_nz_monthly') {
           const nzFlag = flagNzStatsMisclassifiedRows(rows);
-          limitNote = 'FOB NZ$ · partial sum of 5 whitelisted destinations (' + nzFlag.flagged.length + ' powder row(s) flagged HS 0511990035 vs 0507900038, unverified — do not include in totals)';
+          limitNote = nzFlag.flagged.length + ' powder row(s) flagged HS 0511990035 vs 0507900038, unverified — do not include in totals';
         } else if (ds.key === 'stats_kcs_monthly') {
-          limitNote = 'All origins combined · HS10 0507901110/1190 only · 29 rows round to US$0 · 2026-08 13 kg outlier unconfirmed';
+          limitNote = 'All origins combined · 2026-08 13 kg outlier unconfirmed';
         } else {
           limitNote = 'All origins combined';
         }
@@ -2396,13 +2399,13 @@
             ? state.meta.total_rows.toLocaleString('en-NZ') + ' records'
             : 'Not available';
           el.metaSummary.textContent = 'Snapshot ' + ver + ' · Updated ' + gen + ' · ' + total;
-          el.versionFooter.textContent = 'VKH r20';
+          el.versionFooter.textContent = 'VKH r21';
           if (state.meta.version) el.versionFooter.title = 'Data snapshot: ' + state.meta.version;
         } catch (err) {
           console.error('VKH metadata load failed:', err);
           state.meta = null;
           el.metaSummary.textContent = 'VKH · snapshot metadata unavailable';
-          el.versionFooter.textContent = 'VKH r20';
+          el.versionFooter.textContent = 'VKH r21';
         }
       }
 
