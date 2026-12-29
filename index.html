@@ -657,7 +657,7 @@
 
     <footer>
       <span>Read-only reference summary compiled using AI agents from official public sources. Figures and rules should be verified against the linked primary documents; summaries are provided for convenience and copyright remains with each original publisher. To report an error or request a correction, use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfxTM9m0z9mQg0N0YyhBhwkYspocXKx-yHQdFEeU7X7DZFDFA/viewform" target="_blank" rel="noopener noreferrer">feedback form</a>.</span>
-      <span id="missingLegend">Markers: — blank value · n/a not included/applicable</span> <span id="versionFooter">VKH r15</span>
+      <span id="missingLegend">Markers: — blank value · n/a not included/applicable</span> <span id="versionFooter">VKH r17</span>
     </footer>
   </div>
 
@@ -676,6 +676,10 @@
       const YBM06_STD_WARN_TEXT = 'YB-M06-STD source lineage unified to MFDS Industry Trend Statistics (Log 278, 29 Dec 2026). OBS-0183 (2022) retained at 2,495 (KRW 100M) with internal MFDS discrepancy footnote (Table 6-2-1 p.406 = 245,495M vs Table 6-3-16 p.432 = 249,495M).';
       const YBM06_STD_OBS_IDS = { 'OBS-0181': true, 'OBS-0182': true, 'OBS-0183': true, 'OBS-0184': true, 'OBS-0185': true };
       const DEERPOP_NOTE_TEXT = 'YB-X01-DEERPOP (2015–2024): head counts from MAFRA 2024 Other Livestock Statistics; 2024 records 19,054 head across 890 farms.';
+      const QIA_P2_NOTE = 'Two source rows show events=1 with kg=0.0 due to rounding (2023-07 China Frozen; 2026-08 Australia Dried).';
+      const CN_P2_NOTE = 'Two Hong Kong SAR export rows show extreme unit prices (2021-02: US$4,050/kg; 2022-10: US$2,997.55/kg); 2017 import average price stepped up from US$19.35 to US$58.79/kg.';
+      const YB_P2_NOTE = 'YB-M11-ANIMAL switches Value_Native unit from KRW 1,000 (2018–2019) to KRW 100M (2020–2025); Value_KRW and Value_NZD are normalised and verified. Data_Quality D-23 remains blocked awaiting the KMY 2025 release.';
+      const NZ_PARTIAL_NOTE = 'Partial sum of 5 whitelisted destinations (annual understatement ~2.6–4.0% vs total exports; 6 non-whitelist rows held pending raw Stats NZ CSV reload). Note: 7 powder rows in 2026-06–2026-11 (3,618 kg, NZD 207,037) are flagged under HS 0511990035 (other animal products, deer) rather than HS 0507900038 pending Stats NZ CSV reload.';
 
       const DATASETS = [
         {
@@ -687,7 +691,7 @@
           question: 'What velvet products are registered in Korea?',
           agency: 'Ministry of Food and Drug Safety (MFDS) — product register',
           unit: 'registrations (count)',
-          caveat: 'Ministry of Food and Drug Safety (MFDS) product registrations; includes original equipment manufacturer (OEM / private-label) products; product origin is not verified in this register (0% verified). Cells marked n/a indicate fields not included in this snapshot; — indicates a blank value.',
+          caveat: 'Ministry of Food and Drug Safety (MFDS) product registrations; includes original equipment manufacturer (OEM / private-label) products; product origin is not verified in this register (0% verified). Cells marked n/a indicate fields not included in this snapshot; — indicates a blank value. Velvet_Form is a heuristic classification from product/ingredient wording (extract, concentrate, powder, raw, fermented) and may differ from processing method. Velvet_Content_Pct mixes inner_share (5 rows) and product_share (18 rows; 23/4,905 populated) — always read Content_Basis alongside the percentage. Status is blank on 90.4% of rows (4,432/4,905) and CHNG_DT is blank on 716 HFF rows; Brand_Group is blank across all 4,905 rows and omitted from JSON exports.',
           meaning: 'Counts registered products rather than verified New Zealand origin. Private-label (OEM) products are included.',
           defaultSortField: 'CHNG_DT',
           tieBreak: [{ field: 'Registry_ID', type: 'id' }],
@@ -724,7 +728,7 @@
           question: 'What did Korea import last month (quarantine inspections)?',
           agency: 'Korea Animal and Plant Quarantine Agency (QIA)',
           unit: 'import events (count); weight (kg)',
-          caveat: 'Animal and Plant Quarantine Agency (QIA) import inspection statistics: counts of import events and weight (kg); all origins combined.',
+          caveat: 'Animal and Plant Quarantine Agency (QIA) import inspection statistics: counts of import events and weight (kg); all origins combined. ' + QIA_P2_NOTE,
           meaning: 'Reflects quarantine inspections at entry, not customs clearance. Totals combine all exporting countries.',
           defaultSortField: 'year_month',
           tieBreak: [
@@ -783,8 +787,8 @@
           question: 'What did New Zealand export last month?',
           agency: 'Stats NZ',
           unit: 'quantity (kg); FOB value (NZ$)',
-          caveat: 'Stats NZ export statistics: quantity (kg) and FOB value (NZ$); all destinations.',
-          meaning: 'Covers New Zealand merchandise exports reported on a Free On Board (NZ$) basis across destinations.',
+          caveat: 'Stats NZ export statistics: quantity (kg) and FOB value (NZ$). ' + NZ_PARTIAL_NOTE,
+          meaning: 'Covers New Zealand merchandise exports reported on a Free On Board (NZ$) basis for the 5 whitelisted destinations (partial sum, not total exports).',
           defaultSortField: 'year_month',
           tieBreak: [
             { field: 'destination', type: 'text' },
@@ -810,7 +814,7 @@
           question: 'What does China report for velvet trade last month?',
           agency: 'China Customs',
           unit: 'weight (kg); value (US$)',
-          caveat: "Monthly customs statistics as reported by China; direction is China's trade direction; all origins combined. Warning: HS8 05079090 includes non-velvet animal parts (turtle shell, whalebone, other horns, hooves, claws, beaks) — exclude 05079090 for velvet-only totals.",
+          caveat: "Monthly customs statistics as reported by China; direction is China's trade direction; all origins combined. Warning: HS8 05079090 includes non-velvet animal parts (turtle shell, whalebone, other horns, hooves, claws, beaks) — exclude 05079090 for velvet-only totals." + ' ' + CN_P2_NOTE,
           meaning: "Import means goods entering China; Export means goods leaving China. HS8 05079020 covers deer velvet antlers and powder; HS8 05079090 is broader than velvet.",
           defaultSortField: 'year_month',
           tieBreak: [
@@ -981,7 +985,7 @@
         '705': 'Ministry of Food and Drug Safety (MFDS) YouTube channel roundup of 10 uploads in week 2 of December 2026 covering ICMRA, medical-device advertising, import quarantine, and narcotics (title-only).',
         '706': 'Yakssook YouTube channel roundup of 15 videos in week 2 of December 2026 covering medication guidance, health shorts, and pharmacist service awards (title-only).',
         '709': 'Yutong-eui-sin, Beef + Lamb New Zealand (B+LNZ), and Park Boo-eui Consumer YouTube roundup of 5 uploads in week 2 of December 2026 (title-only).',
-        '727': 'Ashwagandha extract flagged for 2027 MFDS functional-ingredient re-evaluation (no domestic liver-toxicity reports noted to date; title-only).',
+        '701': 'Korea Ginseng Corporation launched Red Ginseng 100% Stick (2 g powder sticks of six-year root, 14 Dec 2026); red ginseng health functional food purchases are forecast at KRW 931.5 billion for 2026 (share 25.9% to 15.2%, prior survey baseline/expanded sample).',
         '725': 'Mountain River signed an MoU with Shanghai Donghao Lansheng (China) for venison ready-meal/hotpot cuts distribution (volume and price undisclosed).'
       };
 
@@ -1105,12 +1109,16 @@
 
       function renderDatasetCaveat(ds, tm) {
         if (ds.key === 'news_curation') return renderNewsCaveat(ds, tm);
-        if (ds.key === 'yearbook_observations') return ds.caveat;
+        if (ds.key === 'yearbook_observations') return ds.caveat.indexOf(YB_P2_NOTE) === -1 ? ds.caveat + ' ' + YB_P2_NOTE : ds.caveat;
         const base = (tm && tm.caveat) ? String(tm.caveat) : ds.caveat;
+        if (ds.key === 'stats_nz_monthly') return ds.caveat;
+        if (ds.key === 'stats_qia_monthly') return base.indexOf(QIA_P2_NOTE) === -1 ? base + ' ' + QIA_P2_NOTE : base;
+        if (ds.key === 'stats_cn_monthly') return base.indexOf(CN_P2_NOTE) === -1 ? base + ' ' + CN_P2_NOTE : base;
         if (ds.key === 'yearbook_series') {
           let out = base;
           if (out.indexOf(YBM06_STD_WARN_TEXT) === -1) out += ' ' + YBM06_STD_WARN_TEXT;
           if (out.indexOf(DEERPOP_NOTE_TEXT) === -1) out += ' ' + DEERPOP_NOTE_TEXT;
+          if (out.indexOf(YB_P2_NOTE) === -1) out += ' ' + YB_P2_NOTE;
           return out;
         }
         return base;
@@ -1713,9 +1721,9 @@
         } else if (ds.key === 'stats_cn_monthly') {
           limitNote = 'HS8 05079090 includes non-velvet animal parts';
         } else if (ds.key === 'yearbook_series') {
-          limitNote = YBM06_STD_WARN_TEXT + ' ' + DEERPOP_NOTE_TEXT;
+          limitNote = YBM06_STD_WARN_TEXT + ' ' + DEERPOP_NOTE_TEXT + ' ' + YB_P2_NOTE;
         } else if (ds.key === 'yearbook_observations') {
-          limitNote = FX_800_NOTE + ' · ' + YBM06_STD_WARN_TEXT + ' ' + DEERPOP_NOTE_TEXT;
+          limitNote = FX_800_NOTE + ' · ' + YBM06_STD_WARN_TEXT + ' ' + DEERPOP_NOTE_TEXT + ' ' + YB_P2_NOTE;
         } else if (ds.key === 'regulations') {
           let noUrl = 0;
           for (let i = 0; i < rows.length; i++) {
@@ -1724,7 +1732,7 @@
           }
           limitNote = 'Coverage not yet tracked · ' + noUrl + ' row(s) without public URL';
         } else if (ds.key === 'stats_nz_monthly') {
-          limitNote = 'FOB NZ$ · all destinations combined';
+          limitNote = 'FOB NZ$ · partial sum of 5 whitelisted destinations (7 powder rows flagged HS 0511990035)';
         } else {
           limitNote = 'All origins combined';
         }
@@ -2348,13 +2356,13 @@
             ? state.meta.total_rows.toLocaleString('en-NZ') + ' records'
             : 'Not available';
           el.metaSummary.textContent = 'Snapshot ' + ver + ' · Updated ' + gen + ' · ' + total;
-          el.versionFooter.textContent = 'VKH r15';
+          el.versionFooter.textContent = 'VKH r17';
           if (state.meta.version) el.versionFooter.title = 'Data snapshot: ' + state.meta.version;
         } catch (err) {
           console.error('VKH metadata load failed:', err);
           state.meta = null;
           el.metaSummary.textContent = 'VKH · snapshot metadata unavailable';
-          el.versionFooter.textContent = 'VKH r15';
+          el.versionFooter.textContent = 'VKH r17';
         }
       }
 

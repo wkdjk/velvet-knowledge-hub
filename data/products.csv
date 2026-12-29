@@ -233,7 +233,7 @@ VPR-0231,ANTLER,20200376508188,Mixed Plant Concentrate (CJM),식물혼합농축�
 VPR-0232,ANTLER,2014060123011,Ginseng & Probiotics Pills,인삼&프로바이오틱스환,Yaksik Dongwon,약식동원,과.채가공품,20261012,2026,20261014,아니오,O,POWDER,,,10,,,,
 VPR-0233,ANTLER,201500461216,Hwalhyeolbo,활혈보,Mangang Biotechnology,만강생명공학,기타가공품,20261016,2026,20261017,아니오,O,ANTLER_PIECE,,,5,,활혈보,,
 VPR-0234,ANTLER,2020021417718,XP88,XP88,Donghaengyu Agricultural Corp.,동행유농업법인주식회사,기타가공품,20261104,2026,20261106,아니오,O,ANTLER_PIECE,,,30,,XP88,,
-VPR-0235,DEER_OTHER,199803970553,Cheongseongnokyangbotang,청성녹양보탕,"Cheongseong Aewon Co., Ltd.",청성애원 주식회사,추출가공식품,19980908,1998,20230610,아니오,,,,,5,,청성녹양보탕,,
+VPR-0235,DEER_OTHER,199803970553,Cheongseongnokyangbotang,청성녹양보탕,"Cheongseong Aewon Co., Ltd.",청성애원 주식회사,추출가공식품,19980908,1998,20230610,예,,,,,5,,청성녹양보탕,,
 VPR-0236,DEER_OTHER,1989044501451,Raw Deer Velvet Cordyceps,사슴생녹용동충하초,"Taewoong Food Co., Ltd.",태웅식품(주),액상차,20000421,2000,20170120,아니오,,,,,3,,,,
 VPR-0237,DEER_OTHER,1989044501455,Authentic Silkworm Cordyceps Gold,진품누에동충하초골드,"Taewoong Food Co., Ltd.",태웅식품(주),기타가공품,20001221,2000,20170120,아니오,,,,,4,,진품누에,,
 VPR-0238,DEER_OTHER,2009041508789,Cheongin Red Ginseng Fermented Extract,청인 홍삼 발효진액,"Healing Bio Co., Ltd.",주식회사 힐링바이오,유산균음료,20131029,2013,20170331,아니오,O,,,,12,,청인,,
@@ -917,7 +917,7 @@ VPR-1398,VELVET,2004001519171,Energy Source,활력소,Pharmtech Korea Ltd.,(주)
 VPR-1399,VELVET,2013006355074,Fermented Deer Velvet Concentrate Powder Premium,발효녹용농축분말프리미엄,"Biocean Co., Ltd.",(주)바이오션,기타가공품,20161104,2016,20260314,아니오,O,RAW,,,3,,,,
 VPR-1400,VELVET,201600025724,Health Bon Power Capsules,헬스본파워캡슐,"Biocean Co., Ltd.",(주)바이오션,N-아세틸글루코사민,20161104,2016,,아니오,N/A (HFF),FERMENTED,,,19,,,,
 VPR-1401,VELVET,2010036216360,Deer Velvet Red Ginseng Jelly,녹용홍삼젤리,Gimpo-Paju Ginseng Agricultural Cooperative Ginseng Processing Plant,김포파주인삼농협인삼가공공장,캔디류,20161108,2016,20240327,아니오,O,POWDER,,,9,,,,
-VPR-1402,VELVET,20020383603258,Cheonnok Tablets,천녹정편,Pharmtech Korea Ltd.,(주)팜텍코리아,추출가공식품,20161109,2016,20230610,아니오,O,EXTRACT,,,13,,천녹,㈜한국인삼공사 (정관장),
+VPR-1402,VELVET,20020383603258,Cheonnok Tablets,천녹정편,Pharmtech Korea Ltd.,(주)팜텍코리아,추출가공식품,20161109,2016,20230610,아니오,O,EXTRACT,,,13,,천녹,"㈜한국인삼공사 (정관장, OEM 제조: (주)팜텍코리아)",
 VPR-1403,VELVET,2013001712234,Red Ginseng Extract Anytime,홍삼정애니타임,"Isu Bio Co., Ltd.",주식회사 이수바이오,홍삼,20161124,2016,,아니오,N/A (HFF),FERMENTED,,,11,,,,
 VPR-1404,VELVET,2015038360076,Cheonnok Ton,천녹톤,Korea Ginseng Corp.,(주)한국인삼공사,추출가공식품,20161129,2016,20250221,아니오,O,EXTRACT,,,9,,천녹,㈜한국인삼공사 (정관장),
 VPR-1405,VELVET,2016034542214,Han Jae-won Byeonkwaehwaneseu,한제원변쾌환에스,"Hanjewon Co., Ltd.",(주)한제원,기타가공품,20161130,2016,20190919,아니오,O,RAW,,,13,,한제원변쾌,,
@@ -1281,7 +1281,7 @@ VPR-1762,VELVET,20010443091248,Imperial Cheonyong Stick,황제천용스틱,"Bair
 VPR-1763,VELVET,2004001703883,Kids Joa 2 Stage,키즈조아 2단계,"KG Lab Co., Ltd.",케이지랩 주식회사,홍삼,20190107,2019,,아니오,N/A (HFF),EXTRACT,,,24,,,,
 VPR-1764,VELVET,20010443091249,Haru Deer Velvet Honey,하루녹용꿀,"Baireok Bio Co., Ltd.",바이럭바이오 주식회사,기타가공품,20190107,2019,20190516,아니오,O,EXTRACT,,,2,,하루,,
 VPR-1765,VELVET,200603721688,Fermented Cultured Wild Ginseng Root Jin Cho Extract,발효산삼배양근 진초진액,"Hwajin Bio Cosmetic Co., Ltd.",(주)화진바이오코스메틱,기타가공품,20190108,2019,20190118,아니오,N,EXTRACT,,,33,,,,
-VPR-1766,VELVET,20080377130367,Director Kim O-gon Premium Agarwood Pills,김오곤원장명품침향원,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20190110,2019,20260430,아니오,O,RAW,,,23,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-1766,VELVET,20080377130367,Director Kim O-gon Premium Agarwood Pills,김오곤원장명품침향원,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20190110,2019,20260430,아니오,O,RAW,,,23,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 경주생약식품사업부),
 VPR-1767,VELVET,2018004237072,Jinsangdan,진상단,Yuhan Nature,유한네이처,기타가공품,20190110,2019,20190117,아니오,O,RAW,,,11,,진상단,,
 VPR-1768,VELVET,201803897428,Chamdahan Red Ginseng Large Pills,참다한 홍삼대환,"Gaeseong Sangin Co., Ltd.",주식회사 개성상인,기타가공품,20190110,2019,20260825,아니오,O,EXTRACT,,,12,,,,
 VPR-1769,VELVET,2004002003775,Goryeo Red Ginseng Ingredient Capsules,고려홍삼성분캡슐,"Baireok Bio Co., Ltd.",바이럭바이오 주식회사,홍삼,20190115,2019,,아니오,N/A (HFF),EXTRACT,,,20,,,,
@@ -1406,7 +1406,7 @@ VPR-1887,VELVET,2016034542276,Danbaekhan Haru Women's Pills,단백한하루여�
 VPR-1888,VELVET,2016034424427,Royal Agarwood Pills GOLD,황실침향환GOLD,Urin Biotech,우린바이오텍,기타가공품,20190704,2019,20190706,아니오,O,RAW,,,21,,,,
 VPR-1889,VELVET,19880355033797,Imperial Hwangjin Pills Agarwood,황제황진환 침향,"Hanmi Yanghaeng Co., Ltd.",(주)한미양행,기타가공품,20190704,2019,20190723,아니오,N,RAW,,,14,,,,
 VPR-1890,VELVET,20100358426173,6 Nyeon Sincerity Red Ginseng Deer Velvet Stick,6년 정성 홍삼녹용스틱,"Green Bio Co., Ltd.",(주)그린바이오,기타가공품,20190705,2019,20230117,아니오,N,EXTRACT,,,6,,,,
-VPR-1891,VELVET,20020383603364,Cheon Nok Extract Convenience,천녹익스트랙트 컨비니언스(Cheon Nok Extract Convenience),Pharmtech Korea Ltd.,(주)팜텍코리아,추출가공식품,20190705,2019,20260203,아니오,O,EXTRACT,,,14,,천녹,㈜한국인삼공사 (정관장),
+VPR-1891,VELVET,20020383603364,Cheon Nok Extract Convenience,천녹익스트랙트 컨비니언스(Cheon Nok Extract Convenience),Pharmtech Korea Ltd.,(주)팜텍코리아,추출가공식품,20190705,2019,20260203,아니오,O,EXTRACT,,,14,,천녹,"㈜한국인삼공사 (정관장, OEM 제조: (주)팜텍코리아)",
 VPR-1892,VELVET,2002046722675,Red Ginseng Deer Velvet Jeong,홍녹정,Geumsan Red Ginseng Land,금산홍삼랜드,추출가공식품,20190705,2019,20191121,아니오,N,EXTRACT,,,6,,홍녹정,,
 VPR-1893,VELVET,2018037961829,Agarwood Mixed Extract,침향혼합추출액,"Sejong Biopharm Co., Ltd.",(주)세종바이오팜,기타가공품,20190709,2019,20260101,아니오,O,RAW,,,19,,,,
 VPR-1894,VELVET,2016034424428,Agarwood Pills Gold,침향환골드,Urin Biotech,우린바이오텍,기타가공품,20190710,2019,20230914,아니오,O,RAW,,,18,,,,
@@ -1485,7 +1485,7 @@ VPR-1966,VELVET,2015016893410,Power Plus Agarwood Pills,파워플러스 침향�
 VPR-1967,VELVET,2018038974249,Deer Velvet Red Ginseng Plus,녹용 홍삼 플러스,"Gaeseong Sangin Co., Ltd.",주식회사 개성상인,인삼.홍삼음료,20191014,2019,20260825,아니오,O,EXTRACT,,,8,,,,
 VPR-1968,VELVET,20040017015222,Hansuwi Nourishing Red Ginseng,한수위 보양홍삼,"Huons N Co., Ltd.",(주)휴온스엔,홍삼,20191015,2019,,아니오,N/A (HFF),RAW,,,7,,한수위보양,,
 VPR-1969,VELVET,20100614388414,Cheongjeong New Zealand Deer Velvet's Strength Deer Velvet Red Ginseng gold,청정 뉴질랜드 녹용의 힘 녹용홍삼 gold,"Chunho N Care Co., Ltd.",(주)천호엔케어,인삼.홍삼음료,20191017,2019,20210903,아니오,O,EXTRACT,,,8,,,,
-VPR-1970,VELVET,20080377130412,Director Kim O-gon Imperial Agarwood Pills,김오곤원장 황제침향단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20191018,2019,20201223,아니오,O,EXTRACT,,,23,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-1970,VELVET,20080377130412,Director Kim O-gon Imperial Agarwood Pills,김오곤원장 황제침향단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20191018,2019,20201223,아니오,O,EXTRACT,,,23,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 경주생약식품사업부),
 VPR-1971,VELVET,2009008703230,6-Year-Old Haru Korean Sachets Jeonchesik Red Ginseng Stick 365,6년근하루한포전체식홍삼스틱365,"KCN Biotech Co., Ltd.",(주)케이씨엔바이오텍,인삼.홍삼음료,20191024,2019,20250403,아니오,O,EXTRACT,,,6,,,,
 VPR-1972,VELVET,2003013006449,Gongjin Kids,공진키즈,Songgang F&B,송강에프엔비(F&B),기타가공품,20191024,2019,20191025,아니오,O,RAW,,,9,,,,
 VPR-1973,VELVET,20040020013314,Red Ginseng Tonic Yunjeong,홍삼보윤정,Korea Ginseng Corp.,(주)한국인삼공사,홍삼,20191024,2019,,아니오,N/A (HFF),EXTRACT,,,11,,,,
@@ -1495,7 +1495,7 @@ VPR-1976,VELVET,20040017015224,Hansuwi Kids Red Ginseng,한수위 키즈홍삼,"
 VPR-1977,VELVET,20080377130413,Songak Agarwood Pills,송악 침향단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20191104,2019,20191105,아니오,O,EXTRACT,,,21,,송악,,
 VPR-1978,VELVET,2016004291615,Cheonjong Imperial Gongcheon Pills,천종 황제 공천단,"Ilwon Bio Co., Ltd.",(주)일원바이오,기타가공품,20191104,2019,20240117,아니오,N,RAW,,,7,,천종,,
 VPR-1979,VELVET,2019045600367,Kwangdong 6-Year-Old Red Ginseng Boryeok Pills,광동6년근홍삼보력환,F&B Bio Agricultural Corp.,농업회사법인주식회사에프앤비바이오,기타가공품,20191105,2019,20191121,아니오,O,EXTRACT,,,7,,광동,광동제약㈜ / 판매 광동생활건강㈜,
-VPR-1980,VELVET,20080377130417,Director Kim O-gon Royal Agarwood Pills Gold,김오곤 원장 황실 침향단 골드,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20191105,2019,20210417,아니오,O,RAW,,,18,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-1980,VELVET,20080377130417,Director Kim O-gon Royal Agarwood Pills Gold,김오곤 원장 황실 침향단 골드,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20191105,2019,20210417,아니오,O,RAW,,,18,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 경주생약식품사업부),
 VPR-1981,VELVET,2011053320459,Baegolgilbaebaksa Flower Chafer Larva Large Pills,배골길 배박사 꽃벵이 대환,"I World Co., Ltd.",주식회사 아이월드,기타가공품,20191105,2019,20260325,아니오,N,RAW,,,8,,,,
 VPR-1982,VELVET,2018038974252,Gaeseong Sangin Red Ginseng Baekse Q Plus,개성상인 홍삼 백세 큐 플러스,"Gaeseong Sangin Co., Ltd.",주식회사 개성상인,인삼.홍삼음료,20191106,2019,20260825,아니오,O,EXTRACT,,,10,,개성상인,,
 VPR-1983,VELVET,20130415052142,Deer Velvet Tonic,녹용보,"Suheung Healthcare Co., Ltd.",(주)서흥헬스케어,기타가공품,20191106,2019,20200603,아니오,O,FERMENTED,,,11,,,,
@@ -1646,7 +1646,7 @@ VPR-2127,VELVET,2013001712271,Lee Gyeong-je The Energetic Immune Aen Ampoule,이
 VPR-2128,VELVET,20120383884139,Jin Nokhyang Extract,진녹향고,"Manjong Bio Co., Ltd.",(주)만종바이오,액상차,20200413,2020,20230610,아니오,O,RAW,,,14,,진녹향고,,
 VPR-2129,VELVET,20040020019422,Cordyceps Gold Pills (For Export),동충하초골드환(수출용),"Inseong Pharmaceutical Co., Ltd.",인성제약(주),옥타코사놀 함유 유지,20200414,2020,,아니오,N/A (HFF),POWDER,,,18,,,,
 VPR-2130,VELVET,2008052100729,Agarwood Pills,침향단,"JBT Co., Ltd.",주식회사제이비티,기타가공품,20200414,2020,20260701,아니오,O,POWDER,,,9,,,,
-VPR-2131,VELVET,2016046708365,Cheonnok Red Ginseng Extract,천녹홍삼진액,"Korea Ginseng Natural Co., Ltd.",(주)한국인삼내츄럴,액상차,20200417,2020,20220211,아니오,N,EXTRACT,,,15,,천녹,㈜한국인삼공사 (정관장),
+VPR-2131,VELVET,2016046708365,Cheonnok Red Ginseng Extract,천녹홍삼진액,"Korea Ginseng Natural Co., Ltd.",(주)한국인삼내츄럴,액상차,20200417,2020,20220211,아니오,N,EXTRACT,,,15,,천녹,"㈜한국인삼공사 (정관장, OEM 제조: (주)한국인삼내츄럴)",
 VPR-2132,VELVET,20130020024164,Fatigue ⦁ Immune,피로 ⦁ 면역엔,"Suheung Healthcare Co., Ltd.",(주)서흥헬스케어,홍삼,20200417,2020,,아니오,N/A (HFF),EXTRACT,,,45,,,,
 VPR-2133,VELVET,20140042901206,Wawadan,와와단,Sambo Food,삼보식품,기타가공품,20200419,2020,20200422,아니오,N,RAW,,,14,,와와단,,
 VPR-2134,VELVET,2017046702647,Anseongmachum Red Ginseng Deer Velvet,안성마춤홍삼녹용,"Daehan Red Ginseng Co., Ltd.",대한홍삼 주식회사,인삼.홍삼음료,20200420,2020,20200513,아니오,O,EXTRACT,,,4,,안성마춤,,
@@ -1667,7 +1667,7 @@ VPR-2148,VELVET,20110394009202,Geonguk Deer Velvet High Jin Rok,건국녹용 하
 VPR-2149,VELVET,20150442025564,Joa High Complex,조아하이컴플렉스,"Haram Co., Ltd.",주식회사 하람,기타 농산가공품,20200522,2020,20200716,아니오,N,RAW,,,7,,조아하이컴플렉스,,
 VPR-2150,VELVET,20150042798260,Cheonje Agarwood Pills Powder Set,천제침향단 분말세트,Health Plus,건강플러스,기타가공품,20200522,2020,20200526,아니오,O,RAW,,,4,,천제,,
 VPR-2151,VELVET,20030467180137,Cheonbigo Kids,천비고 키즈,"Daehwa Bio Co., Ltd.",(주)대화바이오,액상차,20200527,2020,20250729,아니오,O,EXTRACT,,,9,,천비고,,
-VPR-2152,VELVET,20020383603391,Cheonnok Pyeonbang,천녹편방,Pharmtech Korea Ltd.,(주)팜텍코리아,추출가공식품,20200528,2020,20230610,아니오,O,EXTRACT,,,9,,천녹,㈜한국인삼공사 (정관장),
+VPR-2152,VELVET,20020383603391,Cheonnok Pyeonbang,천녹편방,Pharmtech Korea Ltd.,(주)팜텍코리아,추출가공식품,20200528,2020,20230610,아니오,O,EXTRACT,,,9,,천녹,"㈜한국인삼공사 (정관장, OEM 제조: (주)팜텍코리아)",
 VPR-2153,VELVET,200400150831300,Triple Rina,트리플리나,"Hanmi Yanghaeng Co., Ltd.",주식회사한미양행,스피루리나,20200528,2020,,아니오,N/A (HFF),EXTRACT,,,24,,,,
 VPR-2154,VELVET,200000428151006,DN Cheongi Boryeok Pills,DN 천기보력환,Seongyeong Bio,선경바이오,기타가공품,20200529,2020,20260213,아니오,O,RAW,,,13,,DN천기보력,,
 VPR-2155,VELVET,2018038914230,Deer Velvet Powder,녹용분말,"Biocare Co., Ltd.",주식회사 바이오케어,기타가공품,20200603,2020,20200604,아니오,O,RAW,,,1,,,,
@@ -1682,7 +1682,7 @@ VPR-2163,VELVET,20100358426187,6-Year-Old Red Ginseng Gold,6년근 홍삼골드,
 VPR-2164,VELVET,20080377130449,Gonggyeongdan Premium,공경단프리미엄,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20200609,2020,20201020,아니오,O,RAW,,,7,,공경단,,
 VPR-2165,VELVET,2016056300853,Dongui Jin Deer Velvet Tonic Seuwellia,동의진 녹용 보스웰리아,Wellbeing Bio,웰빙바이오,추출가공식품,20200611,2020,20201219,아니오,O,EXTRACT,,,2,,동의진,,
 VPR-2166,VELVET,2018013130217,Kien Ssukssuk,키엔쑥쑥,Kosen Herb,코센허브,액상차,20200612,2020,20200616,아니오,O,RAW,,,14,,키엔쑥쑥,,
-VPR-2167,VELVET,20080377130450,Director Kim O-gon Agarwood Deer Velvet Pills,김오곤원장 침향녹용단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20200615,2020,20200617,아니오,O,RAW,,,15,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-2167,VELVET,20080377130450,Director Kim O-gon Agarwood Deer Velvet Pills,김오곤원장 침향녹용단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20200615,2020,20200617,아니오,O,RAW,,,15,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 경주생약식품사업부),
 VPR-2168,VELVET,2019001640339,Seulgiroun Red Ginseng Saenghwaljeongnyu Daily Stick,슬기로운 홍삼생활 정 뉴데일리스틱,"Huons N Co., Ltd.",(주)휴온스엔,홍삼,20200615,2020,,아니오,N/A (HFF),EXTRACT,,,9,,슬기로운,,
 VPR-2169,VELVET,2015033007755,Jingyeongok,진경옥,"Daehan Cell Pharm Co., Ltd.",대한쎌팜(주),기타가공품,20200615,2020,20200623,아니오,O,RAW,,,5,,진경옥,,
 VPR-2170,VELVET,202004701331,Sinnong Agarwood Pills,신농 침향환 (神農 沈香丸),Samwoo Biopharm Agricultural Corp.,농업회사법인 삼우바이오팜(주),곤충가공식품,20200616,2020,20210114,아니오,O,RAW,,,6,,신농,,
@@ -1696,7 +1696,7 @@ VPR-2177,VELVET,20140370108264,Samsung Imperial Premium Mixed Plant Powder,삼�
 VPR-2178,VELVET,2018038974263,Thousand-Year Imperial Deer Velvet Pills Gold,천년황제녹용단골드,"Gaeseong Sangin Co., Ltd.",주식회사 개성상인,기타가공품,20200624,2020,20260825,아니오,O,EXTRACT,,,6,,,,
 VPR-2179,VELVET,2015001201117,Samjinhwang Tonic Pills,삼진황보환,"Amazonherb Co., Ltd.",(주)아마존허브,홍삼,20200625,2020,,아니오,N/A (HFF),POWDER,,,13,,삼진황보,,
 VPR-2180,VELVET,20180042191270,Ansangwon Director's Jin Agarwood,안상원원장의 진침향,"The Good Nature Co., Ltd.",주식회사 더좋은네이처,기타가공품,20200626,2020,20240307,아니오,O,RAW,,,9,,안상원원,,
-VPR-2181,VELVET,20080377130451,Director Kim O-gon Red Ginseng Deer Velvet Jiryeok,김오곤원장 홍녹지력,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,액상차,20200629,2020,20200701,아니오,O,EXTRACT,,,8,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-2181,VELVET,20080377130451,Director Kim O-gon Red Ginseng Deer Velvet Jiryeok,김오곤원장 홍녹지력,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,액상차,20200629,2020,20200701,아니오,O,EXTRACT,,,8,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 경주생약식품사업부),
 VPR-2182,VELVET,20130063550142,Fermented Deer Velvet Concentrate Powder Gold,발효녹용농축분말골드,"Biocean Co., Ltd.",(주)바이오션,기타가공품,20200629,2020,20260314,아니오,O,FERMENTED,,,2,,,,
 VPR-2183,VELVET,202003549972,Jincho Yeongmyo Musk Pills,진초영묘사향단,E&G Korea,이앤지코리아,기타가공품,20200629,2020,20230804,아니오,O,RAW,,,8,,진초영묘,,
 VPR-2184,VELVET,20080377130452,Royal Gongjin Tonic,로열공진보,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20200701,2020,20220402,아니오,O,EXTRACT,,,22,,로열,,
@@ -1797,11 +1797,11 @@ VPR-2278,VELVET,2008056300435,Goryeo Deer Velvet Red Ginseng,고려녹용홍삼,
 VPR-2279,VELVET,2018028036034,Bogwang Gongjin Stick,보광공진스틱,"SS Nature Co., Ltd.",(주)에스에스네이쳐,액상차,20201022,2020,20201208,아니오,O,EXTRACT,,,3,,보광,,
 VPR-2280,VELVET,2020044271637,Hwang Boryeok,황보력,Well Bio,웰바이오,액상차,20201023,2020,20201024,아니오,O,EXTRACT,,,16,,황보력,,
 VPR-2281,VELVET,20180042190202,Deer Velvet Powder,녹용분말,Sochang,소창,기타가공품,20201026,2020,20201031,아니오,N,RAW,,,1,,,,
-VPR-2282,VELVET,2007049601093,Cheonnok Deer Velvet,천녹용,Porem Agricultural Corp.,농업회사법인 주식회사 포렘,액상차,20201026,2020,20240702,아니오,O,EXTRACT,,,6,,천녹,㈜한국인삼공사 (정관장),
+VPR-2282,VELVET,2007049601093,Cheonnok Deer Velvet,천녹용,Porem Agricultural Corp.,농업회사법인 주식회사 포렘,액상차,20201026,2020,20240702,아니오,O,EXTRACT,,,6,,천녹,"㈜한국인삼공사 (정관장, OEM 제조: 농업회사법인 주식회사 포렘)",
 VPR-2283,VELVET,19840362024362,Deer Velvet Extract Concentrate No.10,녹용추출농축액 No.10,"Samyeong Food Ingredient Industry Co., Ltd.",삼영식품원료공업(주),기타가공품,20201027,2020,20201105,아니오,O,RAW,,,2,,,,
 VPR-2284,VELVET,2017041514218,Energetic Fermented Deer Velvet,활기찬 발효녹용,Momenyong Bio Agricultural Corp.,몸엔용바이오 농업회사법인 주식회사,추출가공식품,20201027,2020,20210424,아니오,N,EXTRACT,,,7,,활기찬,,
 VPR-2285,VELVET,2016034424439,Imperial Cheonsuhwan Gold,황제천수환골드,Urin Biotech,우린바이오텍,기타가공품,20201027,2020,20210618,아니오,O,RAW,,,18,,,,
-VPR-2286,VELVET,20080377130464,Director Kim O-gon Cheonjong Wild Ginseng Songteukgongdan,김오곤원장 천종산삼와송 특공단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20201028,2020,20201106,아니오,O,EXTRACT,,,25,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-2286,VELVET,20080377130464,Director Kim O-gon Cheonjong Wild Ginseng Songteukgongdan,김오곤원장 천종산삼와송 특공단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20201028,2020,20201106,아니오,O,EXTRACT,,,25,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 경주생약식품사업부),
 VPR-2287,VELVET,20190473161119,Jin Red Ginseng Deer Velvet Pills,진홍삼녹용환,"Huons N Co., Ltd.",(주)휴온스엔,기타 농산가공품,20201028,2020,20201106,아니오,O,POWDER,,,4,,,,
 VPR-2288,VELVET,20180379618129,Imperial Agarwood Pills,황제침향단,"Sejong Biopharm Co., Ltd.",(주)세종바이오팜,기타가공품,20201028,2020,20210701,아니오,O,POWDER,,,29,,,,
 VPR-2289,VELVET,2018038974277,Deer Velvet Red Ginseng,녹용홍삼,"Gaeseong Sangin Co., Ltd.",주식회사 개성상인,인삼.홍삼음료,20201102,2020,20260825,아니오,O,EXTRACT,,,8,,,,
@@ -1840,7 +1840,7 @@ VPR-2321,VELVET,20050211021120,Red Ginseng Deer Velvet Extract,홍삼녹용진�
 VPR-2322,VELVET,19890445014873,Deer Velvet Red Ginseng Tonic,녹용홍삼보,"Taewoong Food Co., Ltd.",태웅식품(주),혼합음료,20201126,2020,20201211,아니오,N,EXTRACT,,,11,,,,
 VPR-2323,VELVET,2020042406519,Wang Hye-mun Deer Velvet Extract,왕혜문 녹용진액,"Kwangdong Health Bio Co., Ltd.",광동헬스바이오(주),액상차,20201126,2020,20201127,아니오,N,EXTRACT,,,17,,왕혜문,,
 VPR-2324,VELVET,20080377130470,Goryeo Deer Velvet Pills,고려녹용단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20201130,2020,20201203,아니오,O,RAW,,,19,,,,
-VPR-2325,VELVET,20080377130469,Director Kim O-gon Deer Velvet Red Ginseng Stick,김오곤원장녹용홍삼스틱,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,액상차,20201130,2020,20201203,아니오,O,EXTRACT,,,7,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-2325,VELVET,20080377130469,Director Kim O-gon Deer Velvet Red Ginseng Stick,김오곤원장녹용홍삼스틱,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,액상차,20201130,2020,20201203,아니오,O,EXTRACT,,,7,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 경주생약식품사업부),
 VPR-2326,VELVET,20160042274289,Deer Velvet Powder,녹용분말,Daeseong,대성,기타가공품,20201202,2020,20201205,아니오,N,RAW,,,1,,,,
 VPR-2327,VELVET,2018050300458,Right Sincerity Mixed Plant Powder,바른정성 식물혼합분말,Blue Park Agricultural Cooperative,블루파크영농조합법인,기타가공품,20201203,2020,20240117,아니오,O,RAW,,,14,,바른,,
 VPR-2328,VELVET,202004730639,Jadam Deer Velvet Red Ginseng Extract Gold,자담 녹용홍삼정골드,"Yuseong Korea Red Ginseng Co., Ltd.",유성고려홍삼(주),액상차,20201207,2020,20201212,아니오,O,EXTRACT,,,5,,자담,,
@@ -2031,7 +2031,7 @@ VPR-2512,VELVET,20080377130495,Joeunsamcheongsamdan M,조은삶청삼단M,"Gyeon
 VPR-2513,VELVET,20190456003145,6-Year-Old Goryeo Red Ginseng Extract Power Wellbeing,6년근 고려 홍삼정 파워웰빙,F&B Bio Agricultural Corp.,농업회사법인주식회사에프앤비바이오,액상차,20210511,2021,20210610,아니오,O,EXTRACT,,,9,,,,
 VPR-2514,VELVET,2017041514221,Deer Velvet Extract (Solids 0.01%),녹용추출액(고형분0.01%),Momenyong Bio Agricultural Corp.,몸엔용바이오 농업회사법인 주식회사,추출가공식품,20210512,2021,20210515,아니오,O,EXTRACT,,,2,,,,
 VPR-2515,VELVET,2015004216534,Hwanghucha,황후차,"Jongno Gangnam Korean Medicine Clinic Food Division K Ssanghwa Co., Ltd.",종로강남한의원식품사업부 케이쌍화(K SSANG HWA),액상차,20210512,2021,20210514,아니오,O,RAW,,,13,,황후,,
-VPR-2516,VELVET,20080377130499,Director Kim O-gon Imperial Agarwood Pills GOLD,김오곤원장황제침향단GOLD,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20210513,2021,20230815,아니오,O,RAW,,,22,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-2516,VELVET,20080377130499,Director Kim O-gon Imperial Agarwood Pills GOLD,김오곤원장황제침향단GOLD,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20210513,2021,20230815,아니오,O,RAW,,,22,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 경주생약식품사업부),
 VPR-2517,VELVET,19870364007300,Jeil Hanbang Deer Velvet Extract Premium,제일한방 녹용추출물 premium,"Borak Co., Ltd.",(주)보락,기타가공품,20210513,2021,20260429,아니오,O,RAW,,,3,,제일,,
 VPR-2518,VELVET,20080439008176,Gurokwon Pure Deer Velvet Liquid,구록원순수녹용액,Gurokwon,구록원,추출가공식품,20210514,2021,20261016,아니오,N,EXTRACT,,,3,,구록원,,
 VPR-2519,VELVET,20030554188185,Noksan Red Ginseng Plus Concentrate,녹산홍삼플러스농축액,Vitrosis Agricultural Corp.,(주)비트로시스농업회사법인,액상차,20210514,2021,20210518,아니오,N,EXTRACT,,,2,,녹산,,
@@ -2243,7 +2243,7 @@ VPR-2724,VELVET,20030445025611,High Bon Gold,하이본(本)골드,"Korea CNS Pha
 VPR-2725,VELVET,20160368773109,Premium Agarwood Pills,명품침향원,Hwani Joa,환이조아,기타가공품,20211027,2021,20211216,아니오,O,RAW,,,9,,,,
 VPR-2726,VELVET,19750368001112,Iksu NokHyang 4.2,익수녹향4.2 (Iksu NokHyang 4.2),"Iksu Pharmaceutical Co., Ltd.",익수제약(주),기타가공품,20211027,2021,20230308,아니오,O,RAW,,,12,,익수녹향4.2IksuNokHyang4.2,,
 VPR-2727,VELVET,2021045109620,Tongjjaerogalaneoteun Red Ginseng Liquid (Jeon),통째로 갈아 넣은 全(전) 홍삼액,"Nature Is the Answer Co., Ltd.",주식회사 자연이정답이다,기타가공품,20211027,2021,20211123,아니오,N,EXTRACT,,,4,,통째로갈아넣은全전,,
-VPR-2728,VELVET,20080377130517,Director Kim O-gon Mountain-cultivated Ginseng Cordyceps Pills,김오곤원장 산양삼동충하초환,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20211028,2021,20211105,아니오,O,EXTRACT,,,20,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-2728,VELVET,20080377130517,Director Kim O-gon Mountain-cultivated Ginseng Cordyceps Pills,김오곤원장 산양삼동충하초환,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20211028,2021,20211105,아니오,O,EXTRACT,,,20,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 경주생약식품사업부),
 VPR-2729,VELVET,20090624059423,Premium Goryeo Red Ginseng Extract Deer Velvet Red Ginseng Extract,프리미엄 고려홍삼정 녹용홍삼진액,Healing Pharm Agricultural Corp.,농업회사법인(주)힐링팜,인삼.홍삼음료,20211028,2021,20230328,아니오,O,EXTRACT,,,8,,,,
 VPR-2730,VELVET,2016034424452,Premium Hwangbi Agarwood Pills,프리미엄 황비침향단,Urin Biotech,우린바이오텍,기타가공품,20211028,2021,20230914,아니오,O,EXTRACT,,,19,,,,
 VPR-2731,VELVET,2021060692815,Imperial Achyranthes Deer Velvet Extract,황제 우슬녹용 진액,"Maru Bio Co., Ltd.",주식회사 마루바이오,액상차,20211028,2021,20250903,아니오,O,EXTRACT,,,9,,,,
@@ -2265,10 +2265,10 @@ VPR-2746,VELVET,2020047817328,Emperor · s Chim Hyang Dan,"황제침향단(Emper
 VPR-2747,VELVET,20000467023151,6-Year-Old Deer Velvet Fermented Black Ginseng Extract,6년근 녹용발효흑삼진액,Chamhansam Agricultural Corp.,농업회사법인(주)참한삼,액상차,20211104,2021,20240402,아니오,O,EXTRACT,,,10,,,,
 VPR-2748,VELVET,20020383603590,Gongchim Liquid Mixed Extract,공침원액혼합추출물,Pharmtech Korea Ltd.,(주)팜텍코리아,기타가공품,20211104,2021,20260711,아니오,O,RAW,,,21,,공침원,,
 VPR-2749,VELVET,20160345422127,Biteun Agarwood,빚은침향,"Hanjewon Co., Ltd.",(주)한제원,기타가공품,20211104,2021,20250619,아니오,O,RAW,,,21,,빚은,,
-VPR-2750,VELVET,19970378043512,Cheonnok Deer Velvet Red Ginseng Agarwood Extract Stick,천녹용홍삼침향 진액스틱,"KG Lab Co., Ltd.",케이지랩(주),인삼.홍삼음료,20211104,2021,20230301,아니오,O,EXTRACT,,,7,,천녹,㈜한국인삼공사 (정관장),
+VPR-2750,VELVET,19970378043512,Cheonnok Deer Velvet Red Ginseng Agarwood Extract Stick,천녹용홍삼침향 진액스틱,"KG Lab Co., Ltd.",케이지랩(주),인삼.홍삼음료,20211104,2021,20230301,아니오,O,EXTRACT,,,7,,천녹,"㈜한국인삼공사 (정관장, OEM 제조: 케이지랩(주))",
 VPR-2751,VELVET,20130358242378,Imperial Deer Velvet Extract,황제 녹용고,"Isu Bio Co., Ltd.",주식회사 이수바이오,액상차,20211104,2021,20220125,아니오,O,EXTRACT,,,11,,,,
 VPR-2752,VELVET,20190004553180,BF-7 Brain Singong,BF-7 두뇌신공,"Natural Way Co., Ltd. Pocheon Plant 2",주식회사 네추럴웨이 포천 제2공장,피브로인추출물 BF-7(제2009-46호),20211105,2021,,아니오,N/A (HFF),EXTRACT,,,40,,BF-7두뇌신공,,
-VPR-2753,VELVET,20080377130521,Director Kim O-gon Fermented Agarwood Pills,김오곤원장 발효침향단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20211105,2021,20220106,아니오,O,EXTRACT,,,16,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-2753,VELVET,20080377130521,Director Kim O-gon Fermented Agarwood Pills,김오곤원장 발효침향단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20211105,2021,20220106,아니오,O,EXTRACT,,,16,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 경주생약식품사업부),
 VPR-2754,VELVET,20180389742121,Kim O-gon's Dongui Secret Agarwood Pills,김오곤의 동의비책 침향단,"Gaeseong Sangin Co., Ltd.",주식회사 개성상인,기타가공품,20211105,2021,20260825,아니오,O,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
 VPR-2755,VELVET,2007008605736,Nyu - Silver Sseon Power,뉴-실버 썬파워,Korea Native Food Research Institute,한국토종식품연구원,기타가공품,20211105,2021,20211109,아니오,N,RAW,,,17,,뉴-실버썬,,
 VPR-2756,VELVET,20160345422129,Jin Deer Velvet Agarwood Pills,진녹용침향환,"Hanjewon Co., Ltd.",(주)한제원,기타가공품,20211108,2021,20211110,아니오,O,EXTRACT,,,8,,,,
@@ -2282,7 +2282,7 @@ VPR-2763,VELVET,20080377130523,Cheonsam Agarwood Pills,천삼침향단,"Gyeongju
 VPR-2764,VELVET,20020467215174,Goryeo Red Ginseng Extract Wondei Deer Velvet Red Ginseng Liquid,고려홍삼정원데이녹용홍삼액,Korea Sam Agricultural Corp.,농업회사법인 주식회사 한국삼,액상차,20211116,2021,20211118,아니오,O,EXTRACT,,,4,,,,
 VPR-2765,VELVET,20160131017118,Sinnong Agarwood Pills,신농침향단,Shinnong Bio,신농바이오,기타가공품,20211117,2021,20211123,아니오,N,POWDER,,,6,,신농,,
 VPR-2766,VELVET,2014015210831,Vitality Gung,활력궁,"GM Biotechnology Co., Ltd.",(주)지엠생명공학,기타가공품,20211117,2021,20221025,아니오,O,POWDER,,,19,,,,
-VPR-2767,VELVET,20080377130536,Director Kim O-gon Fermented Cheonsu Agarwood Pills Gold,김오곤원장 발효천수침향단골드,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20211118,2021,20211125,아니오,O,RAW,,,30,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-2767,VELVET,20080377130536,Director Kim O-gon Fermented Cheonsu Agarwood Pills Gold,김오곤원장 발효천수침향단골드,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20211118,2021,20211125,아니오,O,RAW,,,30,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 경주생약식품사업부),
 VPR-2768,VELVET,20010445002690,Fermented Red Ginseng Deer Velvet Ssanghwa,발효홍삼 녹용쌍화,"MS Biotech Co., Ltd.",엠에스바이오텍(주),인삼.홍삼음료,20211118,2021,20211230,아니오,O,RAW,,,10,,,,
 VPR-2769,VELVET,2011046722920,Kids Reop Red Ginseng,아이럽홍삼,"Cheonbu Co., Ltd.",(주)천부,액상차,20211118,2021,20211120,아니오,O,EXTRACT,,,23,,아이럽,,
 VPR-2770,VELVET,20070435069468,Kim So-hyeong Agarwood Pills Deer Velvet Gold,김소형 침향환녹용골드,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20211119,2021,20221006,아니오,O,EXTRACT,,,8,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조 농업법인㈜옻가네),
@@ -2413,7 +2413,7 @@ VPR-2894,VELVET,2006001510964,Hosijeol Premium Gold,호시절 프리미엄 골�
 VPR-2895,VELVET,2019047316377,Jinsaengberi Red Ginseng Deer Velvet Concentrate,진생베리홍삼녹용농축액,Global Geumsan Ginseng Agricultural Corp.,농업회사법인(주)글로벌금산진생,액상차,20220222,2022,20221007,아니오,O,EXTRACT,,,8,,진생베리,,
 VPR-2896,VELVET,19900372087536,Gyeongnam Deer Velvet Fermented Extract,경남녹용발효추출액,"Fine Natural Co., Ltd.",(주)화인내츄럴,기타가공품,20220223,2022,20220303,아니오,O,FERMENTED,,,1,,경남,,
 VPR-2897,VELVET,19990611136100,Raw Deer Velvet Bone Broth,생녹용육골즙,Daon Health Agricultural Corp.,농업회사 다온건강,추출가공식품,20220223,2022,20260522,아니오,N,FRESH,,,16,,,,
-VPR-2898,VELVET,20080377130554,Director Kim O-gon Mountain-cultivated Ginseng Deer Velvet Gastrodia Pills,김오곤원장 산양삼녹용천마환,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20220224,2022,20220226,아니오,O,RAW,,,4,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-2898,VELVET,20080377130554,Director Kim O-gon Mountain-cultivated Ginseng Deer Velvet Gastrodia Pills,김오곤원장 산양삼녹용천마환,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20220224,2022,20220226,아니오,O,RAW,,,4,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 경주생약식품사업부),
 VPR-2899,VELVET,19970467075130,Red Ginseng Deer Velvet Darin,홍삼애(愛) 녹용다린,"Guan Industry Co., Ltd.",구안산업(주),인삼.홍삼음료,20220224,2022,20220524,아니오,O,EXTRACT,,,5,,,,
 VPR-2900,VELVET,20170372040820,Mixed Plant Powder GH150,식물혼합분말GH150,"The One Nature Co., Ltd.",(주)더원네이처,기타가공품,20220225,2022,20220304,아니오,N,RAW,,,15,,,,
 VPR-2901,VELVET,2019047316340,Jinsaengberi Red Ginseng Deer Velvet,진생베리홍삼녹용,Global Geumsan Ginseng Agricultural Corp.,농업회사법인(주)글로벌금산진생,액상차,20220225,2022,20221007,아니오,O,EXTRACT,,,12,,진생베리,,
@@ -2467,7 +2467,7 @@ VPR-2948,VELVET,202105291838,Black Goat Deer Velvet Gold Premium,흑염소녹용
 VPR-2949,VELVET,2020001635715,Yungwanbo Premium,윤관보 프리미엄,Global Geumsan Ginseng Agricultural Corp.,농업회사법인(주)글로벌금산진생,칼슘,20220401,2022,,아니오,N/A (HFF),EXTRACT,,,22,,윤관보,,
 VPR-2950,VELVET,20080377130556,Ildong Fermented Agarwood Pills Premium,일동발효침향원 Premium,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20220404,2022,20220406,아니오,O,RAW,,,17,,일동,,
 VPR-2951,VELVET,2017052812773,Chamdeun Red Ginseng Deer Velvet Won,참든 홍녹원,Chamdeun Health Science Agricultural Corp.,(주)참든건강과학 농업회사법인,액상차,20220404,2022,20260701,아니오,O,EXTRACT,,,10,,,,
-VPR-2952,VELVET,2013001712296,Kim O-gon Joint Tonic 365 Premium,김오곤 관절보 365 프리미엄,"Isu Bio Co., Ltd.",주식회사 이수바이오,"엠에스엠(MSM, Methyl sulfonylmethane, 디메틸설폰)",20220405,2022,,아니오,N/A (HFF),EXTRACT,,,23,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-2952,VELVET,2013001712296,Kim O-gon Joint Tonic 365 Premium,김오곤 관절보 365 프리미엄,"Isu Bio Co., Ltd.",주식회사 이수바이오,"엠에스엠(MSM, Methyl sulfonylmethane, 디메틸설폰)",20220405,2022,,아니오,N/A (HFF),EXTRACT,,,23,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 이수바이오),
 VPR-2953,VELVET,19980554246152,Achyranthes Deer Velvet Red Ginseng Tonic,우슬녹용홍삼보,Punggi Specialty Agricultural Cooperative,풍기특산물영농조합법인,인삼.홍삼음료,20220405,2022,20220406,아니오,N,EXTRACT,,,20,,,,
 VPR-2954,VELVET,20190473161190,Hwansim ; Hwanemaeumeuldamda,환심;환에 마음을 담다,"Huons N Co., Ltd.",(주)휴온스엔,기타 농산가공품,20220405,2022,20220409,아니오,O,POWDER,,,5,,,,
 VPR-2955,VELVET,2019047318053,6-Year-Old Goryeo Red Ginseng Extract Deer Velvet Jin Extract Gold,6년근 고려홍삼정 녹용진고 골드,Cheoni Korea Red Ginseng EG,천이고려홍삼EG,액상차,20220406,2022,20220414,아니오,O,EXTRACT,,,4,,,,
@@ -2520,7 +2520,7 @@ VPR-3001,VELVET,2020039153729,Chong Kun Dang Premium Agarwood Tonic Pills,종근
 VPR-3002,VELVET,20180389142138,Deer Velvet Concentrate,녹용농축액,"Biocare Co., Ltd.",주식회사 바이오케어,추출가공식품,20220511,2022,20220514,아니오,O,RAW,,,2,,,,
 VPR-3003,VELVET,20070435069513,Saenggihwan,생기환,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20220511,2022,20231012,아니오,O,RAW,,,16,,생기,,
 VPR-3004,VELVET,201504612251023,Mixed Plant Extract (32 Kinds · Solids 4% or more),(32종)식물혼합추출액(고형분:4%이상),Haechansol Food,해찬솔푸드,기타가공품,20220512,2022,20250621,아니오,O,RAW,,,33,,32종,,
-VPR-3005,VELVET,20150377187179,Director Kim O-gon's Yeongmyo Musk Pills,김오곤원장의영묘사향단,"JM Group Co., Ltd.",주식회사 제이엠그룹,기타가공품,20220512,2022,20220526,아니오,O,POWDER,,,12,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-3005,VELVET,20150377187179,Director Kim O-gon's Yeongmyo Musk Pills,김오곤원장의영묘사향단,"JM Group Co., Ltd.",주식회사 제이엠그룹,기타가공품,20220512,2022,20220526,아니오,O,POWDER,,,12,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 제이엠그룹),
 VPR-3006,VELVET,20150377187178,Dongui Herbal Yeongmyo Musk Pills,동의본초 영묘사향단,"JM Group Co., Ltd.",주식회사 제이엠그룹,기타가공품,20220512,2022,20220517,아니오,O,POWDER,,,11,,동의본초영묘,,
 VPR-3007,VELVET,20200391559164,Momae Secret Agarwood Pills,몸애비책 침향환,"Seongjin Bio Co., Ltd. Plant 1",(주)성진바이오 제1공장,기타가공품,20220512,2022,20260624,아니오,O,RAW,,,6,,몸애,,
 VPR-3008,VELVET,20200391559171,Joseon Agarwood Pills (Seonmulhyeong 60),조선 침향환 (선물형 60환),"Seongjin Bio Co., Ltd. Plant 1",(주)성진바이오 제1공장,기타가공품,20220512,2022,20250628,아니오,O,RAW,,,18,,조선,,
@@ -2557,7 +2557,7 @@ VPR-3038,VELVET,2019001626122,Joint Myeongga Premium Gold UP,관절명가 프리
 VPR-3039,VELVET,2015044907498,Mixed Plant Extract Ⅵ,식물혼합추출물Ⅵ,"SS Biopharm Co., Ltd.",에스에스바이오팜주식회사,기타 농산가공품,20220602,2022,20230525,아니오,N,RAW,,,20,,,,
 VPR-3040,VELVET,2021050509460,Deer Velvet Extract Concentrate 20,녹용추출농축액 20,"Garin Hanbang Co., Ltd.",주식회사 가린한방,액상차,20220603,2022,20240117,아니오,O,EXTRACT,,,2,,,,
 VPR-3041,VELVET,19980355336401,Red Ginseng Deer Velvet Ssanghwa Tonic,홍삼녹용쌍화보,"Korea Ginseng Science Co., Ltd.",고려인삼과학(주),인삼.홍삼음료,20220603,2022,20230317,아니오,O,EXTRACT,,,4,,,,
-VPR-3042,VELVET,20070435069518,Kim O-gon's Dongui Secret Agarwood Pills Gold,김오곤의 동의비책 침향단 골드,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20220607,2022,20250220,아니오,O,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-3042,VELVET,20070435069518,Kim O-gon's Dongui Secret Agarwood Pills Gold,김오곤의 동의비책 침향단 골드,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20220607,2022,20250220,아니오,O,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 농업법인(주)옻가네),
 VPR-3043,VELVET,20170372040849,Vigor Mixed Plant Powder,원기식물혼합분말,"The One Nature Co., Ltd.",(주)더원네이처,기타가공품,20220607,2022,20220609,아니오,N,RAW,,,15,,원기,,
 VPR-3044,VELVET,20100614388533,Dong Mixed Plant Extract,동식물혼합추출액,"Chunho N Care Co., Ltd.",(주)천호엔케어,기타가공품,20220608,2022,20220720,아니오,O,RAW,,,21,,,,
 VPR-3045,VELVET,20120362523106,Agarwood Mixed Powder,침향혼합분말,Mono Pharm Korea,모노팜코리아,기타가공품,20220608,2022,20220623,아니오,O,RAW,,,15,,,,
@@ -2609,7 +2609,7 @@ VPR-3090,VELVET,20020383603617,Pulloman Golden Deer Velvet,풀로만 황금녹�
 VPR-3091,VELVET,2020039153733,Red Ginseng Deer Velvet Agarwood Pills,홍삼녹용 침향환,"Korea Nest Co., Ltd. Plant 2",(주)한국네스트 제2공장,기타가공품,20220707,2022,20230117,아니오,O,POWDER,,,10,,,,
 VPR-3092,VELVET,2020039153734,Black Ginseng Deer Velvet Tonic Power Pills,흑삼녹용 보력환,"Korea Nest Co., Ltd. Plant 2",(주)한국네스트 제2공장,기타가공품,20220707,2022,20230117,아니오,O,POWDER,,,7,,,,
 VPR-3093,VELVET,20080377130572,Royal Gongjin Pills,황실공진補단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20220708,2022,20220709,아니오,O,EXTRACT,,,22,,,,
-VPR-3094,VELVET,20070435069525,Director Kim O-gon's Deer Velvet Agarwood Energy Jin,김오곤원장의 녹용침향기력진,Otgane Agricultural Corp.,농업법인(주)옻가네,액상차,20220711,2022,20220819,아니오,O,EXTRACT,,,7,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-3094,VELVET,20070435069525,Director Kim O-gon's Deer Velvet Agarwood Energy Jin,김오곤원장의 녹용침향기력진,Otgane Agricultural Corp.,농업법인(주)옻가네,액상차,20220711,2022,20220819,아니오,O,EXTRACT,,,7,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 농업법인(주)옻가네),
 VPR-3095,VELVET,20040017015360,Bugwangontong Joint Tantanbo,부광온통관절탄탄보,"Huons N Co., Ltd.",(주)휴온스엔,칼슘,20220711,2022,,아니오,N/A (HFF),EXTRACT,,,27,,부광온통,,
 VPR-3096,VELVET,2016004291647,Mixed Powder,혼합분말,"Ilwon Bio Co., Ltd.",(주)일원바이오,기타가공품,20220711,2022,20240117,아니오,N,RAW,,,6,,,,
 VPR-3097,VELVET,2016000396662,Hwangpungjeong Immune Pills Royal,황풍정 면역단 로얄,"Dream Bio Co., Ltd.",드림바이오(주),홍삼,20220711,2022,,아니오,N/A (HFF),EXTRACT,,,9,,황풍정,,
@@ -2702,7 +2702,7 @@ VPR-3183,VELVET,2021050509473,Deer Velvet Concentrate (New Zealand),녹용농축
 VPR-3184,VELVET,20150377187193,Samsung Bio Yeongmyo Musk Pills,삼성바이오영묘사향단,"JM Group Co., Ltd.",주식회사 제이엠그룹,기타가공품,20220926,2022,20220928,아니오,O,POWDER,,,8,,삼성,,
 VPR-3185,VELVET,20170372040888,Traditional Mixed Powder NHC Gold,전통혼합분말NHC골드,"The One Nature Co., Ltd.",(주)더원네이처,기타가공품,20220926,2022,20220929,아니오,N,RAW,,,14,,전통,,
 VPR-3186,VELVET,20150377187195,Goryeo Gongcheon Pills Gold,고려공천환골드,"JM Group Co., Ltd.",주식회사 제이엠그룹,기타가공품,20220927,2022,20220929,아니오,O,POWDER,,,8,,,,
-VPR-3187,VELVET,2002044518147,Kim O-gon's Dongui Secret Agarwood Pills,김오곤의 동의비책 침향단,"Seum Biotech Co., Ltd.",(주)세움바이오텍,기타가공품,20220927,2022,20241119,아니오,N,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-3187,VELVET,2002044518147,Kim O-gon's Dongui Secret Agarwood Pills,김오곤의 동의비책 침향단,"Seum Biotech Co., Ltd.",(주)세움바이오텍,기타가공품,20220927,2022,20241119,아니오,N,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: (주)세움바이오텍),
 VPR-3188,VELVET,2016000659811,Samsung Bio Super Hogwanho Gold,삼성바이오 슈퍼 호관호 골드,"Toeum Bio Co., Ltd.",토음바이오 주식회사,"엠에스엠(MSM, Methyl sulfonylmethane, 디메틸설폰)",20220927,2022,,아니오,N/A (HFF),EXTRACT,,,21,,삼성,,
 VPR-3189,VELVET,20160042150477,Cheongsu Agarwood Pills,청수침향원,JEast Medipharm,제이이스트메디팜,기타가공품,20220927,2022,20230129,아니오,O,RAW,,,10,,청수,,
 VPR-3190,VELVET,19900372087555,Premium Deer Velvet Red Ginseng Gold Stick,프리미엄 녹용홍삼 골드스틱,"Fine Natural Co., Ltd.",(주)화인내츄럴,액상차,20220927,2022,20220930,아니오,O,EXTRACT,,,7,,,,
@@ -2824,7 +2824,7 @@ VPR-3305,VELVET,20090624059482,Jinsi Deer Velvet Gongjin Deer,진시 녹용 공�
 VPR-3306,VELVET,2015000215292,Hongirang Ssukssuk,홍이랑쑥쑥,Korea Ginseng Corp.,(주)한국인삼공사,홍삼,20221207,2022,,아니오,N/A (HFF),EXTRACT,,,15,,홍이랑쑥쑥,,
 VPR-3307,VELVET,2015000215291,Hongirang Strong,홍이랑튼튼,Korea Ginseng Corp.,(주)한국인삼공사,홍삼,20221207,2022,,아니오,N/A (HFF),EXTRACT,,,14,,홍이랑튼튼,,
 VPR-3308,VELVET,20070435069595,Royal Family Deer Velvet Fermented Agarwood Pills,왕가녹용발효침향환,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20221208,2022,20221214,아니오,O,EXTRACT,,,8,,왕가,,
-VPR-3309,VELVET,19900372087560,Kim So-hyeong Wonbang Agarwood Pomegranate Extract Stick,김소형 원방 침향석류진액스틱,"Fine Natural Co., Ltd.",(주)화인내츄럴,액상차,20221209,2022,20221213,아니오,O,EXTRACT,,,11,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조 농업법인㈜옻가네),
+VPR-3309,VELVET,19900372087560,Kim So-hyeong Wonbang Agarwood Pomegranate Extract Stick,김소형 원방 침향석류진액스틱,"Fine Natural Co., Ltd.",(주)화인내츄럴,액상차,20221209,2022,20221213,아니오,O,EXTRACT,,,11,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조: (주)화인내츄럴),
 VPR-3310,VELVET,200400150831800,Right Hadeukoeo Power 115 Saw Palmetto Octacosanol,바른 하드코어 파워 115 쏘팔메토 옥타코사놀,"Hanmi Yanghaeng Co., Ltd.",주식회사한미양행,옥타코사놀 함유 유지,20221214,2022,,아니오,N/A (HFF),EXTRACT,,,46,,바른하드코어,,
 VPR-3311,VELVET,20040017015375,Eutteum Joint MSM,으뜸관절 MSM,"Huons N Co., Ltd.",(주)휴온스엔,"엠에스엠(MSM, Methyl sulfonylmethane, 디메틸설폰)",20221214,2022,,아니오,N/A (HFF),EXTRACT,,,20,,으뜸,,
 VPR-3312,VELVET,20170474063130,Imperial Jin Hyangdan,황제 진향단,"Daewon Healthcare Co., Ltd. Plant 2",대원헬스케어주식회사2공장,기타가공품,20221214,2022,20250515,아니오,O,EXTRACT,,,6,,,,
@@ -2921,7 +2921,7 @@ VPR-3402,VELVET,20160563008118,Sincerity Korean Jum Deer Velvet Red Ginseng Stic
 VPR-3403,VELVET,20190473163165,Black Ginseng Deer Velvet Extract,흑삼녹용정,Global Geumsan Ginseng Agricultural Corp.,농업회사법인(주)글로벌금산진생,액상차,20230223,2023,20230314,아니오,O,EXTRACT,,,8,,,,
 VPR-3404,VELVET,198604350131253,Strong Kids Deer Velvet Red Ginseng Stick Peach Flavor,아이튼튼 녹용홍삼스틱 복숭아맛,"COSMAX Bio Co., Ltd.",코스맥스바이오(주),기타가공품,20230224,2023,20240705,아니오,O,POWDER,,,22,,아이튼튼,,
 VPR-3405,VELVET,2022065305513,Gongnokjindan,공녹진단,"Pharmco Food Co., Ltd.",파마코푸드주식회사,기타가공품,20230227,2023,20230614,아니오,O,POWDER,,,6,,공녹진단,,
-VPR-3406,VELVET,2002044518165,Kim O-gon Premium Agarwood Pills,김오곤 프리미엄 침향단,"Seum Biotech Co., Ltd.",(주)세움바이오텍,기타가공품,20230227,2023,20231114,아니오,N,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-3406,VELVET,2002044518165,Kim O-gon Premium Agarwood Pills,김오곤 프리미엄 침향단,"Seum Biotech Co., Ltd.",(주)세움바이오텍,기타가공품,20230227,2023,20231114,아니오,N,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: (주)세움바이오텍),
 VPR-3407,VELVET,20020383603323,Deer Velvet with Black Maca Stick,녹용담은 블랙마카스틱,Pharmtech Korea Ltd.,(주)팜텍코리아,추출가공식품,20230227,2023,20230610,아니오,O,EXTRACT,,,5,,,,
 VPR-3408,VELVET,2018039135487,Premium Fermented Jin Ju Baekse Pills,명품 발효진주 백세단,Green MK Bio,그린엠케이바이오,기타가공품,20230227,2023,20230303,아니오,O,POWDER,,,12,,,,
 VPR-3409,VELVET,19750368001115,Iksu Nokyong Chimhyanghwan Nokhyang 4.2 Gold,익수녹용침향환녹향4.2골드 (Iksu NokYong ChimHyangHwan NokHyang 4.2 Gold),"Iksu Pharmaceutical Co., Ltd.",익수제약(주),기타가공품,20230227,2023,20230728,아니오,O,RAW,,,15,,익수,,
@@ -2942,7 +2942,7 @@ VPR-3423,VELVET,2016036832487,TE Deer Velvet Mixed Concentrate,TE녹용혼합농
 VPR-3424,VELVET,20190473161281,Deer Velvet Extract,녹용추출액,"Huons N Co., Ltd.",(주)휴온스엔,추출가공식품,20230313,2023,20230315,아니오,O,RAW,,,2,,,,
 VPR-3425,VELVET,2020044702960,Golden Ne Nature Bangmok Black Goat Extract (Deer Velvet Chuga),황금이네 자연방목 흑염소진액(녹용추가),Hwanggeumine,황금이네,추출가공식품,20230313,2023,20230719,아니오,N,FRESH,,,30,,황금이네,,
 VPR-3426,VELVET,20110141049121,Fermented Wonyong Powder Premium,발효원용분말 프리미엄,Samsung Nature Made,삼성네이쳐메이드,기타가공품,20230314,2023,20230316,아니오,O,FERMENTED,,,1,,,,
-VPR-3427,VELVET,2001045830347,Cheonnok Agarwood Jin,천녹침향진,Gyeryong Chamsari Agricultural Cooperative,계룡참살이영농조합,액상차,20230314,2023,20230513,아니오,O,EXTRACT,,,11,,천녹,㈜한국인삼공사 (정관장),
+VPR-3427,VELVET,2001045830347,Cheonnok Agarwood Jin,천녹침향진,Gyeryong Chamsari Agricultural Cooperative,계룡참살이영농조합,액상차,20230314,2023,20230513,아니오,O,EXTRACT,,,11,,천녹,"㈜한국인삼공사 (정관장, OEM 제조: 계룡참살이영농조합)",
 VPR-3428,VELVET,20070435069627,Kim So-hyeong Wonbang Yeongmyo Musk Deer Velvet Agarwood Pills,김소형원방 영묘사향 녹용침향단,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20230315,2023,20230321,아니오,O,RAW,,,25,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조 농업법인㈜옻가네),
 VPR-3429,VELVET,20120362523112,Royal Jeoksongdongchunghwan,로얄적송동충환,Mono Pharm Korea,모노팜코리아,기타가공품,20230315,2023,20230520,아니오,O,RAW,,,21,,,,
 VPR-3430,VELVET,2019037647643,Seullak V,슬락V,"Horangi Healthwon F&B Co., Ltd.",호랑이건강원에프앤비 주식회사,액상차,20230315,2023,20240221,아니오,N,EXTRACT,,,16,,슬락V,,
@@ -3030,7 +3030,7 @@ VPR-3511,VELVET,2021061717741,Deer Velvet with Black Goat Extract,녹용담은 �
 VPR-3512,VELVET,2021061717740,Deer Velvet Extract,녹용추출액,Chaeum F&B Agricultural Corp.,채움에프앤비농업회사법인주식회사,추출가공식품,20230523,2023,20251021,아니오,N,RAW,,,2,,,,
 VPR-3513,VELVET,20190326100245,Active α- Black Maca 1900,Active α-블랙마카 1900,"Uri Bio Co., Ltd.",우리바이오 주식회사,음료베이스,20230524,2023,20230823,아니오,N,POWDER,,,20,,Activeα-,,
 VPR-3514,VELVET,20110149027429,Irim Deer Velvet with Black Goat Extract Premium,이림 녹용품은 흑염소진액 프리미엄,"Daol Bio Co., Ltd.",주식회사 다올바이오,추출가공식품,20230524,2023,20230525,아니오,O,RAW,,,3,,이림,,
-VPR-3515,VELVET,20020445002740,Kim O-gon Agarwood Deer Velvet Pills,김오곤 침향녹용환,"Inseong Pharmaceutical Food Division Co., Ltd.",인성제약(주)식품사업부,기타가공품,20230526,2023,20230531,아니오,O,POWDER,,,10,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-3515,VELVET,20020445002740,Kim O-gon Agarwood Deer Velvet Pills,김오곤 침향녹용환,"Inseong Pharmaceutical Food Division Co., Ltd.",인성제약(주)식품사업부,기타가공품,20230526,2023,20230531,아니오,O,POWDER,,,10,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 인성제약(주)식품사업부),
 VPR-3516,VELVET,20190424104150,Pure Fermented Red Ginseng Deer Velvet Stick,순(純)발효홍삼 녹용스틱,"NHC Biotech Co., Ltd.",엔에이치씨바이오텍(주),인삼.홍삼음료,20230526,2023,20250219,아니오,N,EXTRACT,,,10,,순純,,
 VPR-3517,VELVET,2010015607951,Imperial Deer Velvet Red Ginseng Extract,황제 녹용홍삼진액,Hwangto Farm,황토농원,액상차,20230530,2023,20230531,아니오,,EXTRACT,,,9,,,,
 VPR-3518,VELVET,2020044702964,Golden Ne Black Goat Extract,황금이네  흑염소진액,Hwanggeumine,황금이네,추출가공식품,20230601,2023,20230719,아니오,N,FRESH,,,30,,황금이네,,
@@ -3149,7 +3149,7 @@ VPR-3630,VELVET,201903745908,K- Black Ginseng Deer Velvet 365,k-흑삼녹용365,
 VPR-3631,VELVET,20130063550172,Deer Velvet Fermented Extract Concentrate Liquid,녹용발효추출농축원액,"Biocean Co., Ltd.",(주)바이오션,기타가공품,20230818,2023,20260314,아니오,O,RAW,,,3,,,,
 VPR-3632,VELVET,2020039153776,Fermented Agarwood Pills,발효침향환,"Korea Nest Co., Ltd. Plant 2",(주)한국네스트 제2공장,기타가공품,20230818,2023,20231209,아니오,O,POWDER,,,9,,,,
 VPR-3633,VELVET,20030443106129,Hanuiseowon Agarwood Pills,한의서원 침향환,"Cosis Bio Co., Ltd.",(주)코시스바이오,기타가공품,20230820,2023,20230826,아니오,N,RAW,,,15,,한의서원,,
-VPR-3634,VELVET,2002044518198,Kim So-hyeong Wonbang Ginseng Bon Agarwood Pills (Sambon),김소형원방 삼본(三本)침향환,"Seum Biotech Co., Ltd.",(주)세움바이오텍,기타가공품,20230821,2023,20230830,아니오,N,POWDER,,,10,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조 농업법인㈜옻가네),
+VPR-3634,VELVET,2002044518198,Kim So-hyeong Wonbang Ginseng Bon Agarwood Pills (Sambon),김소형원방 삼본(三本)침향환,"Seum Biotech Co., Ltd.",(주)세움바이오텍,기타가공품,20230821,2023,20230830,아니오,N,POWDER,,,10,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조: (주)세움바이오텍),
 VPR-3635,VELVET,202206837696,Wonkwang Agarwood Pills,원광침향원,"Wongwang Pharmaceutical Co., Ltd.",원광제약(주),기타가공품,20230821,2023,20240117,아니오,N,POWDER,,,9,,원광,,
 VPR-3636,VELVET,2011046705271,True Jin Fermented Deer Velvet,참진발효녹용,Arihang,아리항,액상차,20230821,2023,20250909,아니오,O,FERMENTED,,,6,,,,
 VPR-3637,VELVET,20080377130616,Vita Power Bol,비타파워볼,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20230822,2023,20231021,아니오,O,RAW,,,13,,비타,,
@@ -3420,7 +3420,7 @@ VPR-3901,VELVET,20050332528393,Black Maca Premium Gold Mixed Powder,블랙마카
 VPR-3902,VELVET,20130020024370,Cognitive Joint Triple Reoseu,인지관절 트리플러스,"Suheung Healthcare Co., Ltd.",(주)서흥헬스케어,참당귀 추출분말(Nutragen)(제2014-44호),20240220,2024,,아니오,N/A (HFF),EXTRACT,,,54,,인지,,
 VPR-3903,VELVET,202405542573,Daehan Ssanai,대한싸나이,"Rokwon F&B Co., Ltd.",(주)록원에프앤비,추출가공식품,20240221,2024,20241105,아니오,N,EXTRACT,,,1,,대한싸나이,,
 VPR-3904,VELVET,202405542574,Daehan Jangwongeupje,대한장원급제,"Rokwon F&B Co., Ltd.",(주)록원에프앤비,추출가공식품,20240221,2024,20241105,아니오,N,EXTRACT,,,1,,대한,,
-VPR-3905,VELVET,202405542575,Daehan Jin Deer Velvet,대한진녹용,"Rokwon F&B Co., Ltd.",(주)록원에프앤비,추출가공식품,20240221,2024,20241105,아니오,N,EXTRACT,30,RAW / product_share,1,,대한진,,CONTENT_CAPTURED
+VPR-3905,VELVET,202405542575,Daehan Jin Deer Velvet,대한진녹용,"Rokwon F&B Co., Ltd.",(주)록원에프앤비,추출가공식품,20240221,2024,20241105,아니오,N,EXTRACT,30,EXTRACT / product_share,1,,대한진,,CONTENT_CAPTURED
 VPR-3906,VELVET,202405542572,Rokwon Raw Deer Velvet,록원생녹용,"Rokwon F&B Co., Ltd.",(주)록원에프앤비,추출가공식품,20240221,2024,20250101,아니오,N,EXTRACT,,,1,,록원생,,NO_SALE
 VPR-3907,VELVET,2021062516817,Baideujinpi Agarwood Pills,바이드 진피침향환,Kosat,코삿,기타가공품,20240222,2024,20240330,아니오,O,POWDER,,,13,,바이드진피,,
 VPR-3908,VELVET,2017048750444,Daewang Kokkiri Garlic Large Pills,대왕코끼리마늘 대환,"Himchan Georeum Co., Ltd.",(주)힘찬걸음,기타가공품,20240226,2024,20250213,아니오,O,RAW,,,16,,대왕코끼리마늘대,,
@@ -3512,7 +3512,7 @@ VPR-3993,VELVET,202103731018,Misulgwan Black Goat Extract,미술관 흑염소 �
 VPR-3994,VELVET,202302164643,Hansaenggongokseon,한생공옥선,"Hanui Life Co., Ltd.",(주)한의생명,기타가공품,20240422,2024,20240718,아니오,N,POWDER,,,6,,한생공옥선,,
 VPR-3995,VELVET,20070435069715,Kim So-hyeong Wonbang First Class Masterpiece Agarwood Pills,김소형원방 일품명작침향환,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20240424,2024,20240426,아니오,O,RAW,,,21,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조 농업법인㈜옻가네),
 VPR-3996,VELVET,2023066113714,Deer Velvet Red Ginseng,녹용홍삼,"Sejong F&B Co., Ltd.",세종에프앤비 주식회사,인삼.홍삼음료,20240424,2024,20260519,아니오,O,EXTRACT,,,10,,,,NO_SALE
-VPR-3997,VELVET,2021044410496,Director Kim O-gon's Deer Velvet Red Ginseng Tonic Premium Gold,김오곤원장의 녹용홍삼보 프리미엄골드,NH Bio,엔에이치 바이오,액상차,20240425,2024,20240426,아니오,O,FERMENTED,,,8,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),SALE_FOUND_NO_CONTENT
+VPR-3997,VELVET,2021044410496,Director Kim O-gon's Deer Velvet Red Ginseng Tonic Premium Gold,김오곤원장의 녹용홍삼보 프리미엄골드,NH Bio,엔에이치 바이오,액상차,20240425,2024,20240426,아니오,O,FERMENTED,,,8,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 엔에이치 바이오),SALE_FOUND_NO_CONTENT
 VPR-3998,VELVET,202305084087,Hwadam Gongui Pills,화담 공의단,Samdawon,삼다원,기타가공품,20240425,2024,20260317,아니오,O,RAW,,,11,,화담공의단,,
 VPR-3999,VELVET,20050456315107,Red Ginseng Deer Velvet Eternal Cho,홍삼녹용불로초,"Chongkundang Healthcare Co., Ltd.",종근당건강(주),인삼.홍삼음료,20240426,2024,20240803,아니오,N,EXTRACT,,,6,,,,SALE_FOUND_NO_CONTENT
 VPR-4000,VELVET,20180042370253,Fermented Kookmin Agarwood Pills 49,발효국민침향단49,Yuhan Nature,유한네이처,기타가공품,20240429,2024,20260723,아니오,N,RAW,,,19,,,,
@@ -3550,9 +3550,9 @@ VPR-4031,VELVET,20180389742190,Kim O-gon Sanyang Milk Protein Jilaenhorasanmil P
 VPR-4032,VELVET,20130020024404,Cognitive Care,인지 케어,"Suheung Healthcare Co., Ltd.",(주)서흥헬스케어,참당귀 추출분말(Nutragen)(제2014-44호),20240522,2024,,아니오,N/A (HFF),EXTRACT,,,19,,인지,,
 VPR-4033,VELVET,20030467230324,Black Ginseng Jeong Deer Velvet Extract,흑삼정녹용진액고,"Daehan Red Ginseng Promotion Institute Co., Ltd.",(주)대한홍삼진흥원,액상차,20240522,2024,20241107,아니오,O,EXTRACT,,,8,,,,SALE_FOUND_NO_CONTENT
 VPR-4034,VELVET,2020001602017,6-Year-Old Goryeo Red Ginseng Extract Immune Fortified Stick,6년근 고려홍삼정 면역강화 스틱,"NHC Biotech Co., Ltd.",엔에이치씨바이오텍 주식회사,홍삼,20240524,2024,,아니오,N/A (HFF),EXTRACT,,,9,,,,
-VPR-4035,VELVET,2005037514181,The Energetic Deer Velvet Pills,더힘찬녹용환,"KH&B Co., Ltd.",(주)케이에이치앤비,기타가공품,20240527,2024,20240529,아니오,O,POWDER,10.5,RAW / product_share (뉴질랜드 녹용 육십분골분말 10.5%),20,,더힘찬,,CONTENT_CAPTURED
+VPR-4035,VELVET,2005037514181,The Energetic Deer Velvet Pills,더힘찬녹용환,"KH&B Co., Ltd.",(주)케이에이치앤비,기타가공품,20240527,2024,20240529,아니오,O,POWDER,10.5,POWDER / product_share (뉴질랜드 녹용 육십분골분말 10.5%),20,,더힘찬,,CONTENT_CAPTURED
 VPR-4036,VELVET,20200478173101,Wonkwang Wonbang Fermented Yeongmyo Musk Pills,원광원방발효영묘사향단,"Amazonherb Co., Ltd.",주식회사 아마존허브,기타가공품,20240527,2024,20240618,아니오,O,POWDER,,,12,,원광,,
-VPR-4037,VELVET,2005037514183,Imperial Deer Velvet Pills,황제녹용단,"KH&B Co., Ltd.",(주)케이에이치앤비,기타가공품,20240527,2024,20240529,아니오,O,POWDER,33.4,RAW / product_share (뉴질랜드 육십분골 녹용분말 33.4%),21,,,,CONTENT_CAPTURED
+VPR-4037,VELVET,2005037514183,Imperial Deer Velvet Pills,황제녹용단,"KH&B Co., Ltd.",(주)케이에이치앤비,기타가공품,20240527,2024,20240529,아니오,O,POWDER,33.4,POWDER / product_share (뉴질랜드 육십분골 녹용분말 33.4%),21,,,,CONTENT_CAPTURED
 VPR-4038,VELVET,20090555025101,Haeol Eel Extract,해올 장어진액,"Boseong Food Co., Ltd.",(주)보성식품,추출가공식품,20240528,2024,20260110,아니오,O,RAW,,,30,,해올,,
 VPR-4039,VELVET,20180389742191,Kim O-gon Yeongmyo Musk Agarwood Pills,김오곤 영묘사향 침향단,"Gaeseong Sangin Co., Ltd.",주식회사 개성상인,기타가공품,20240529,2024,20260825,아니오,O,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
 VPR-4040,VELVET,202405301117,1988 Traditional Tea Deer Velvet,1988전통차:녹용,"Yonsei Bonchodang Co., Ltd.",(주)연세본초당,액상차,20240531,2024,20260625,아니오,N,EXTRACT,,,4,,1988전통,,SALE_FOUND_NO_CONTENT
@@ -3639,7 +3639,7 @@ VPR-4120,VELVET,20070435069747,Kim So-hyeong Wonbang Red Ginseng Deer Velvet Aga
 VPR-4121,VELVET,20120019007982,Rasepinaen Joint MSM,라세핀 앤 관절엔 MSM,"Hanpoong Nature Pharm Co., Ltd.",(주)한풍네이처팜,칼슘,20240719,2024,,아니오,N/A (HFF),EXTRACT,,,22,,라세핀,,
 VPR-4122,VELVET,202405746761,Deobeul Power Seupesyeoleumnyo,더블파워 스페셜음료,"Himna Him Bio Co., Ltd.",주식회사 힘나힘바이오,혼합음료,20240722,2024,20241025,아니오,N,RAW,,,8,,더블,,
 VPR-4123,VELVET,20200478173109,Imperial Longevity Pills,황제장수환,"Amazonherb Co., Ltd.",주식회사 아마존허브,기타가공품,20240722,2024,20240723,아니오,O,POWDER,,,13,,,,
-VPR-4124,VELVET,202402034223,Kim O-gon's Jirisanminmul Eel Deer Velvet Extract,김오곤의 지리산 민물장어 녹용진액,"Mippeum Living Health Co., Ltd.",주식회사 미쁨생활건강,추출가공식품,20240723,2024,20250627,아니오,O,EXTRACT,,,2,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),SALE_FOUND_NO_CONTENT
+VPR-4124,VELVET,202402034223,Kim O-gon's Jirisanminmul Eel Deer Velvet Extract,김오곤의 지리산 민물장어 녹용진액,"Mippeum Living Health Co., Ltd.",주식회사 미쁨생활건강,추출가공식품,20240723,2024,20250627,아니오,O,EXTRACT,,,2,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 미쁨생활건강),SALE_FOUND_NO_CONTENT
 VPR-4125,VELVET,20020383603905,Naemom Albumin,내몸愛 알부민,Pharmtech Korea Ltd.,(주)팜텍코리아,혼합음료,20240723,2024,20250419,아니오,O,FERMENTED,,,18,,내몸愛,,
 VPR-4126,VELVET,2010046714714,Geonhaengbun Deer Velvet,건행분녹용,Geonhaeng Saengyak,건행생약,액상차,20240724,2024,20250308,아니오,O,RAW,,,13,,건행분,,NO_SALE
 VPR-4127,VELVET,2010027506044,Hwanghu Agarwood Pills Gold,황후 침향단 골드,"Cheongmyeong Nature Science Co., Ltd.",(주)청명자연과학,기타가공품,20240725,2024,20260618,아니오,O,RAW,,,8,,황후,,
@@ -3720,7 +3720,7 @@ VPR-4201,VELVET,20200478173117,Premium Fermented Longevity Yeongmyo Musk,명품�
 VPR-4202,VELVET,2016004291685,ES01 Concentrate,ES01 농축액,"Ilwon Bio Co., Ltd.",(주)일원바이오,기타가공품,20240923,2024,20240928,아니오,O,EXTRACT,,,4,,ES01,,
 VPR-4203,VELVET,2022049705398,Myeongga Dongcheongok,명가동청옥,"FD Pharm Co., Ltd.",(주)에프디팜,기타가공품,20240923,2024,20241101,아니오,O,EXTRACT,,,10,,,,
 VPR-4204,VELVET,20080377130665,Premium Cheongnoe Baekse Pills,명품 청뇌백세단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20240923,2024,20250822,아니오,O,EXTRACT,,,27,,,,
-VPR-4205,VELVET,20070435069762,Director Kim O-gon's Deer Velvet Red Ginseng Boryeok Pills,김오곤원장의 녹용홍삼보력환,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20240924,2024,20240927,아니오,O,EXTRACT,,,8,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),SALE_FOUND_NO_CONTENT
+VPR-4205,VELVET,20070435069762,Director Kim O-gon's Deer Velvet Red Ginseng Boryeok Pills,김오곤원장의 녹용홍삼보력환,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20240924,2024,20240927,아니오,O,EXTRACT,,,8,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 농업법인(주)옻가네),SALE_FOUND_NO_CONTENT
 VPR-4206,VELVET,20070435069763,Kim So-hyeong Wonbang Red Ginseng The Korean Pure Deer Velvet,김소형원방 홍삼을 더한 순수녹용,Otgane Agricultural Corp.,농업법인(주)옻가네,액상차,20240925,2024,20241101,아니오,O,EXTRACT,,,2,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조 농업법인㈜옻가네),SALE_FOUND_NO_CONTENT
 VPR-4207,VELVET,2011038375258,Black Ginseng Deer Velvet Gold,흑삼녹용골드,"Ginseng Biopharm Co., Ltd.",(주)진생바이팜,인삼.홍삼음료,20240925,2024,20241010,아니오,O,EXTRACT,,,9,,,,SALE_FOUND_NO_CONTENT
 VPR-4208,VELVET,20160356390161,Handong Kids Strong Deer Velvet Calcium Stick,한동키즈튼튼 녹용칼슘스틱,"Biodot Co., Ltd.",(주)바이오닷,기타가공품,20240926,2024,20241003,아니오,O,EXTRACT,,,13,,한동,,SALE_FOUND_NO_CONTENT
@@ -3787,9 +3787,9 @@ VPR-4268,VELVET,2016004291690,Gongdeundan,공든단,"Ilwon Bio Co., Ltd.",(주)�
 VPR-4269,VELVET,2016004291688,Deer Velvet Cheonsego,녹용 천세고,"Ilwon Bio Co., Ltd.",(주)일원바이오,기타가공품,20241108,2024,20241113,아니오,O,RAW,,,6,,,,NO_SALE
 VPR-4270,VELVET,20240373752102,Dang Tea Bag,당티백,"Hanbang Medical Science Research Institute Co., Ltd.",한방의과학연구소(주),침출차,20241108,2024,20241213,아니오,O,EXTRACT,,,12,,당티백,,
 VPR-4271,VELVET,2016004291689,Red Ginseng Deer Velvet Cheonsego,홍녹 천세고,"Ilwon Bio Co., Ltd.",(주)일원바이오,기타가공품,20241108,2024,20241113,아니오,O,RAW,,,6,,홍녹천세고,,
-VPR-4272,VELVET,20070435069775,Director Kim O-gon Yeongmyo Wonbang Musk Pills,김오곤원장 영묘원방사향단,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20241111,2024,20241112,아니오,O,RAW,,,6,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-4272,VELVET,20070435069775,Director Kim O-gon Yeongmyo Wonbang Musk Pills,김오곤원장 영묘원방사향단,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20241111,2024,20241112,아니오,O,RAW,,,6,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 농업법인(주)옻가네),
 VPR-4273,VELVET,20200478173122,Yeongjin Golden Pills,영진황금환,"Amazonherb Co., Ltd.",주식회사 아마존허브,기타가공품,20241111,2024,20250509,아니오,O,POWDER,,,22,,영진황금,,
-VPR-4274,VELVET,20210444104160,Kim O-gon's Deer Velvet Energy Tonic,김오곤의 녹용기력보,NH Bio,엔에이치 바이오,액상차,20241112,2024,20241114,아니오,O,RAW,,,15,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),SALE_FOUND_NO_CONTENT
+VPR-4274,VELVET,20210444104160,Kim O-gon's Deer Velvet Energy Tonic,김오곤의 녹용기력보,NH Bio,엔에이치 바이오,액상차,20241112,2024,20241114,아니오,O,RAW,,,15,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 엔에이치 바이오),SALE_FOUND_NO_CONTENT
 VPR-4275,VELVET,20070435069781,Baeksan Yeongmyo Musk Pills,백산영묘사향단,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20241112,2024,20241128,아니오,O,RAW,,,6,,백산영묘,,
 VPR-4276,VELVET,200000428151238,Seonchohwan,선초환,Seongyeong Bio,선경바이오,기타가공품,20241112,2024,20241130,아니오,O,RAW,,,14,,선초,,
 VPR-4277,VELVET,2008046721816,Aneoseu Deer Velvet Bone Extract Premium,아너스 녹용분골 추출물 Premium,"Korea Panax Manufacturing Co., Ltd. Plant 2",한국파낙스제조(주)제2공장,기타가공품,20241112,2024,20241114,아니오,O,RAW,,,3,,아너스,,NO_SALE
@@ -3821,7 +3821,7 @@ VPR-4302,VELVET,19900372087677,Lee Gyeong-je Cultured Wild Ginseng Root Premium,
 VPR-4303,VELVET,20070435069797,Cheonokjin,천옥진,Otgane Agricultural Corp.,농업법인(주)옻가네,액상차,20241127,2024,20241129,아니오,O,RAW,,,8,,천옥진,,
 VPR-4304,VELVET,20070435069799,Cheonokjindanji,천옥진단지,Otgane Agricultural Corp.,농업법인(주)옻가네,액상차,20241127,2024,20241206,아니오,O,RAW,,,6,,천옥진단지,,
 VPR-4305,VELVET,20070435069796,Agarwood Sugohyeon,침향수고현,Otgane Agricultural Corp.,농업법인(주)옻가네,액상차,20241127,2024,20241130,아니오,O,EXTRACT,,,19,,,,
-VPR-4306,VELVET,20030554150324,Kim So-hyeong Wonbang Premium Jin Deer Extract Premium,김소형원방 명품진녹고 프리미엄,PG Bio Health Agricultural Cooperative,피지바이오헬스영농조합법인,인삼.홍삼음료,20241128,2024,20241208,아니오,O,EXTRACT,,,10,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조 농업법인㈜옻가네),
+VPR-4306,VELVET,20030554150324,Kim So-hyeong Wonbang Premium Jin Deer Extract Premium,김소형원방 명품진녹고 프리미엄,PG Bio Health Agricultural Cooperative,피지바이오헬스영농조합법인,인삼.홍삼음료,20241128,2024,20241208,아니오,O,EXTRACT,,,10,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조: 피지바이오헬스영농조합법인),
 VPR-4307,VELVET,20040020028787,Jin Power (GINPOWER) (For Export),진파워(GINPOWER) (수출용),"Unicell Pharm Co., Ltd.",(주)유니쎌팜,비타민 B2,20241128,2024,,아니오,N/A (HFF),EXTRACT,,,21,,,,NA_B2B
 VPR-4308,VELVET,20040020028785,Koligin D (KOLIGIN-D) (For Export),코리긴 디(KOLIGIN-D) (수출용),"Unicell Pharm Co., Ltd.",(주)유니쎌팜,비타민 B2,20241128,2024,,아니오,N/A (HFF),EXTRACT,,,19,,코리긴디KOLIGIN-D,,NA_B2B
 VPR-4309,VELVET,20040020028788,Koligin Extract Teura (Koligin-extra) (For Export),코리긴 엑스트라(KOLIGIN-EXTRA) (수출용),"Unicell Pharm Co., Ltd.",(주)유니쎌팜,비타민 B2,20241128,2024,,아니오,N/A (HFF),EXTRACT,,,18,,코리긴엑스트라KOLIGIN-EXTRA,,NA_B2B
@@ -3835,9 +3835,9 @@ VPR-4316,VELVET,20160042875185,Precious Saengok,진귀생옥,Hyosamo,효사모,�
 VPR-4317,VELVET,20200478173124,Aged Fermented Dongui Myeongga Agarwood Pills Premium,숙성발효동의명가침향단프리미엄,"Amazonherb Co., Ltd.",주식회사 아마존허브,기타가공품,20241205,2024,20250411,아니오,O,EXTRACT,,,16,,,,
 VPR-4318,VELVET,20190016403191,Rich Ginseng Premium 6-Year-Old Red Ginseng Stick,진한삼 프리미엄 6년근 홍삼스틱,"Huons N Co., Ltd.",(주)휴온스엔,홍삼,20241205,2024,,아니오,N/A (HFF),EXTRACT,,,13,,,,
 VPR-4319,VELVET,20160345422173,Imperial Deer Velvet Extract,황제녹용고,"Hanjewon Co., Ltd.",(주)한제원,액상차,20241205,2024,20241207,아니오,O,RAW,,,6,,,,NO_SALE
-VPR-4320,VELVET,20030554150328,Kim O-gon Premium Deer Velvet Red Ginseng Stick,김오곤 명품 녹용홍삼스틱,PG Bio Health Agricultural Cooperative,피지바이오헬스영농조합법인,인삼.홍삼음료,20241206,2024,20241210,아니오,O,EXTRACT,,,5,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),SALE_FOUND_NO_CONTENT
-VPR-4321,VELVET,20030554150327,Kim O-gon Premium Agarwood Red Ginseng Stick,김오곤 명품 침향홍삼스틱,PG Bio Health Agricultural Cooperative,피지바이오헬스영농조합법인,인삼.홍삼음료,20241206,2024,20241210,아니오,O,EXTRACT,,,6,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
-VPR-4322,VELVET,20070435069249,Kim O-gon Yeongmyo Musk Pills,김오곤 영묘사향단,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20241206,2024,20241210,아니오,O,RAW,,,6,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-4320,VELVET,20030554150328,Kim O-gon Premium Deer Velvet Red Ginseng Stick,김오곤 명품 녹용홍삼스틱,PG Bio Health Agricultural Cooperative,피지바이오헬스영농조합법인,인삼.홍삼음료,20241206,2024,20241210,아니오,O,EXTRACT,,,5,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 피지바이오헬스영농조합법인),SALE_FOUND_NO_CONTENT
+VPR-4321,VELVET,20030554150327,Kim O-gon Premium Agarwood Red Ginseng Stick,김오곤 명품 침향홍삼스틱,PG Bio Health Agricultural Cooperative,피지바이오헬스영농조합법인,인삼.홍삼음료,20241206,2024,20241210,아니오,O,EXTRACT,,,6,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 피지바이오헬스영농조합법인),
+VPR-4322,VELVET,20070435069249,Kim O-gon Yeongmyo Musk Pills,김오곤 영묘사향단,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20241206,2024,20241210,아니오,O,RAW,,,6,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 농업법인(주)옻가네),
 VPR-4323,VELVET,20040017055121,Samsung Bio Hogwanho Premium,삼성바이오 호관호 프리미엄,Korea Hongsamwon Agricultural Corp.,농업회사법인 고려홍삼원 주식회사,"엠에스엠(MSM, Methyl sulfonylmethane, 디메틸설폰)",20241209,2024,,아니오,N/A (HFF),EXTRACT,,,21,,삼성,,
 VPR-4324,VELVET,20070435069805,Thousand-Year Longevity Fermented Red Ginseng Agarwood Deer Velvet Tonic,천년장수 발효홍삼침향녹용보,Otgane Agricultural Corp.,농업법인(주)옻가네,인삼.홍삼음료,20241209,2024,20241210,아니오,O,EXTRACT,,,5,,,,SALE_FOUND_NO_CONTENT
 VPR-4325,VELVET,2012002001466,Fermented Red Ginseng Gyeongjinwon Premium,발효홍삼경진원프리미엄,"Korea Ginseng Natural Co., Ltd.",(주)한국인삼내츄럴,홍삼,20241210,2024,,아니오,N/A (HFF),EXTRACT,,,21,,,,
@@ -3849,7 +3849,7 @@ VPR-4330,VELVET,2019001029748,Tiger Red Ginseng Plus,호랑이홍삼플러스,"K
 VPR-4331,VELVET,2010050944550,Deer Velvet Ssanghwa Rok,녹용 쌍화록,Dongbu Saengyak Agricultural Cooperative,동부생약영농조합,액상차,20241214,2024,20260701,아니오,O,RAW,,,12,,,,NO_SALE
 VPR-4332,VELVET,20210376666189,Deer Velvet Albumin & Placenta,녹용 알부민&태반,"Dongseo Biopharm Co., Ltd.",동서바이오팜(주),당류가공품,20241216,2024,20241224,아니오,O,EXTRACT,,,22,,,,NO_SALE
 VPR-4333,VELVET,20080439008268,Gaeundam Hovenia Deer Velvet,개운담 헛개녹용,Gurokwon,구록원,액상차,20241217,2024,20261021,아니오,O,RAW,,,16,,개운담헛개,,NO_SALE
-VPR-4334,VELVET,2012043501818,Gujeon Deer Velvet Pyeon,구전녹용 편,"Pyeongang Hanbang Research Institute Co., Ltd.",주식회사 편강한방연구소,액상차,20241217,2024,20241228,아니오,O,RAW,1.16,EXTRACT / inner_share (녹용혼합추출액 100% 내부 녹용박 배합함량 1.16%),15,,구전녹용,㈜편강한방연구소,CONTENT_CAPTURED
+VPR-4334,VELVET,2012043501818,Gujeon Deer Velvet Pyeon,구전녹용 편,"Pyeongang Hanbang Research Institute Co., Ltd.",주식회사 편강한방연구소,액상차,20241217,2024,20241228,아니오,O,EXTRACT,1.16,EXTRACT / inner_share (녹용혼합추출액 100% 내부 녹용박 배합함량 1.16%),15,,구전녹용,㈜편강한방연구소,CONTENT_CAPTURED
 VPR-4335,VELVET,2013001702376,Premium Fermented Agarwood Red Ginseng Pills (For Export Only),프리미엄발효침향홍삼단(전량수출용),"Cheongmyeong Nature Science Co., Ltd.",(주)청명자연과학,아연,20241217,2024,,아니오,N/A (HFF),RAW,,,24,,,,NA_B2B
 VPR-4336,VELVET,20030467230339,Imperial Red Ginseng Deer Velvet Tonic Yangjeong,황제홍삼녹용보양정,"Daehan Red Ginseng Promotion Institute Co., Ltd.",(주)대한홍삼진흥원,액상차,20241217,2024,20241218,아니오,O,EXTRACT,,,6,,,,NO_SALE
 VPR-4337,VELVET,20030467230340,Black Goat Deer Velvet Black Ginseng Extract,흑염소녹용흑삼고,"Daehan Red Ginseng Promotion Institute Co., Ltd.",(주)대한홍삼진흥원,액상차,20241217,2024,20250318,아니오,O,EXTRACT,,,7,,,,NO_SALE
@@ -3876,12 +3876,12 @@ VPR-4357,VELVET,20110449015920,Hyedang Jang Tonic Pills,혜당 장보환,"O2 Bio
 VPR-4358,VELVET,20180389142292,Gamsa Mixed Powder,감사 혼합분말,"Biocare Co., Ltd.",주식회사 바이오케어,기타가공품,20250106,2025,20250110,아니오,O,RAW,,,9,,감사,,
 VPR-4359,VELVET,20020383603935,Kwangdong Plant and Others Mixed Extract,광동식물등혼합추출물,Pharmtech Korea Ltd.,(주)팜텍코리아,기타가공품,20250106,2025,20250111,아니오,O,FERMENTED,,,11,,광동,광동제약㈜ / 판매 광동생활건강㈜,
 VPR-4360,VELVET,2019053711838,Vitality Extract,활력엑스,"Diwalli Co., Ltd.",디왈리주식회사,기타가공품,20250106,2025,20250108,아니오,O,POWDER,,,7,,,,
-VPR-4361,VELVET,20110467162227,Kim O-gon Deer Velvet Cheonguk,김오곤 녹용천국,K&B Bio Agricultural Corp.,농업회사법인(주) 케이앤바이오,혼합음료,20250107,2025,20250110,아니오,O,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),SALE_FOUND_NO_CONTENT
+VPR-4361,VELVET,20110467162227,Kim O-gon Deer Velvet Cheonguk,김오곤 녹용천국,K&B Bio Agricultural Corp.,농업회사법인(주) 케이앤바이오,혼합음료,20250107,2025,20250110,아니오,O,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 농업회사법인(주) 케이앤바이오),SALE_FOUND_NO_CONTENT
 VPR-4362,VELVET,20110467162228,Gastrodia Red Ginseng Deer Velvet Tonic,천마홍녹보,K&B Bio Agricultural Corp.,농업회사법인(주) 케이앤바이오,혼합음료,20250107,2025,20250110,아니오,O,EXTRACT,,,12,,,,
 VPR-4363,VELVET,20080377130680,Imperial Gold Premium Agarwood Pills,황제골드 프리미엄 침향환,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20250107,2025,20250109,아니오,O,EXTRACT,,,19,,,,
 VPR-4364,VELVET,20160356390166,Deer Velvet Cheongmyeong Concentrate,녹용청명농축액,"Biodot Co., Ltd.",(주)바이오닷,기타가공품,20250108,2025,20250510,아니오,N,RAW,,,21,,,,NA_B2B
 VPR-4365,VELVET,20140612266120,Mixed Plant Concentrate 1,식물혼합농축액1,Muldaendongsan Agricultural Cooperative,영농조합법인 물댄동산,액상차,20250109,2025,20250228,아니오,N,RAW,,,16,,,,
-VPR-4366,VELVET,20110467162232,Kim O-gon Deer Velvet Red Ginseng Concentrate Stick,김오곤 녹용홍삼농축스틱,K&B Bio Agricultural Corp.,농업회사법인(주) 케이앤바이오,인삼.홍삼음료,20250110,2025,20250112,아니오,O,EXTRACT,10,EXTRACT / product_share (녹용추출액(고형분 0.1% 이상) 10%),12,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),CONTENT_CAPTURED
+VPR-4366,VELVET,20110467162232,Kim O-gon Deer Velvet Red Ginseng Concentrate Stick,김오곤 녹용홍삼농축스틱,K&B Bio Agricultural Corp.,농업회사법인(주) 케이앤바이오,인삼.홍삼음료,20250110,2025,20250112,아니오,O,EXTRACT,10,EXTRACT / product_share (녹용추출액(고형분 0.1% 이상) 10%),12,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 농업회사법인(주) 케이앤바이오),CONTENT_CAPTURED
 VPR-4367,VELVET,19750368001121,IksuGongjindan,수성황제용진환 [수출명: IksuGongjindan],"Iksu Pharmaceutical Co., Ltd.",익수제약(주),기타가공품,20250110,2025,20250118,아니오,O,RAW,,,10,,수성,,
 VPR-4368,VELVET,2020039153790,Jeongjin Agarwood Pills,정진침향단,"Korea Nest Co., Ltd. Plant 2",(주)한국네스트 제2공장,기타가공품,20250110,2025,20250417,아니오,O,POWDER,,,19,,정진,,
 VPR-4369,VELVET,20210505094133,Mixed Plant Concentrate GR-5,식물혼합농축액 GR-5,"Garin Hanbang Co., Ltd.",주식회사 가린한방,액상차,20250113,2025,20250116,아니오,O,RAW,,,15,,,,
@@ -3889,7 +3889,7 @@ VPR-4370,VELVET,20140612266121,Mixed Plant Concentrate 2,식물혼합농축액2,
 VPR-4371,VELVET,2013001702378,Premium Ginkgo Red Ginseng Agarwood (For Export Only),프리미엄징코홍삼침향(전량수출용),"Cheongmyeong Nature Science Co., Ltd.",(주)청명자연과학,은행잎 추출물,20250113,2025,,아니오,N/A (HFF),RAW,,,25,,,,NA_B2B
 VPR-4372,VELVET,2022004975917,Cheonsam Pills,천삼단,"Joseon Hanbang Co., Ltd.",(주)조선한방,기타가공품,20250114,2025,20250121,아니오,O,POWDER,,,15,,천삼단,,
 VPR-4373,VELVET,20040015094250,Choehongnim Joint Baekse,최홍림 관절백세,"Fine Natural Co., Ltd.",(주)화인내츄럴,"엠에스엠(MSM, Methyl sulfonylmethane, 디메틸설폰)",20250114,2025,,아니오,N/A (HFF),EXTRACT,,,21,,최홍림,,
-VPR-4374,VELVET,20110467162233,Kim O-gon Deer Velvet Red Ginseng Concentrate Stick Gold,김오곤 녹용홍삼농축스틱골드,K&B Bio Agricultural Corp.,농업회사법인(주) 케이앤바이오,인삼.홍삼음료,20250115,2025,20250121,아니오,O,EXTRACT,,,11,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),NO_SALE
+VPR-4374,VELVET,20110467162233,Kim O-gon Deer Velvet Red Ginseng Concentrate Stick Gold,김오곤 녹용홍삼농축스틱골드,K&B Bio Agricultural Corp.,농업회사법인(주) 케이앤바이오,인삼.홍삼음료,20250115,2025,20250121,아니오,O,EXTRACT,,,11,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 농업회사법인(주) 케이앤바이오),NO_SALE
 VPR-4375,VELVET,202505130601,Gyeongnam Deer Velvet Fermented Extract,경남녹용발효추출액,"MG Natural Bio Lab Co., Ltd.",주식회사엠지네추럴바이오랩,기타가공품,20250116,2025,20250122,아니오,N,FERMENTED,,,1,,경남,,SALE_FOUND_NO_CONTENT
 VPR-4376,VELVET,20010443091322,Daily Deer Velvet Red Ginseng Stick,데일리 녹용홍삼스틱,"Baireok Bio Co., Ltd.",바이럭바이오 주식회사,인삼.홍삼음료,20250116,2025,20251015,아니오,O,EXTRACT,,,10,,,,SALE_FOUND_NO_CONTENT
 VPR-4377,VELVET,202505940371,Jinmodan,진모단,Momone Jinmodan,모모네진모단,기타가공품,20250120,2025,20250204,아니오,N,RAW,,,4,,진모단,,
@@ -3898,7 +3898,7 @@ VPR-4379,VELVET,20180389142295,Deer Velvet Tonic Persimmon Gold Pills Mixed Powd
 VPR-4380,VELVET,20180389142294,Deer Velvet Tonic Persimmon Pills Mixed Powder,녹용보감환 혼합분말,"Biocare Co., Ltd.",주식회사 바이오케어,기타가공품,20250121,2025,20250123,아니오,O,FERMENTED|POWDER,,,9,,,,NA_B2B
 VPR-4381,VELVET,201504420251205,Mixed Plant Concentrate (BMF001),식물혼합농축액(BMF001),"Haram Co., Ltd.",주식회사 하람,기타 농산가공품,20250121,2025,20250123,아니오,N,RAW,,,18,,,,
 VPR-4382,VELVET,20070309132741,Cheollima First Class Boryeok Pills,천리마 일품 보력환,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,기타가공품,20250121,2025,20250307,아니오,O,EXTRACT,,,5,,천리마일품보력,,
-VPR-4383,VELVET,20110467162235,Kim O-gon's Dongui Secret Agarwood Pills,김오곤의 동의비책 침향단,K&B Bio Agricultural Corp.,농업회사법인(주) 케이앤바이오,기타가공품,20250122,2025,20250124,아니오,O,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-4383,VELVET,20110467162235,Kim O-gon's Dongui Secret Agarwood Pills,김오곤의 동의비책 침향단,K&B Bio Agricultural Corp.,농업회사법인(주) 케이앤바이오,기타가공품,20250122,2025,20250124,아니오,O,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 농업회사법인(주) 케이앤바이오),
 VPR-4384,VELVET,2019038480590,Century Deer Velvet Energy Jin,백년녹용 녹용기력진(眞),Dreol,드리올,액상차,20250122,2025,20260201,아니오,O,RAW,,,14,,백년,,NO_SALE
 VPR-4385,VELVET,20110467162236,6-Year-Old Red Ginseng Extract Gold,6년근 홍삼진액골드,K&B Bio Agricultural Corp.,농업회사법인(주) 케이앤바이오,인삼.홍삼음료,20250123,2025,20251113,아니오,O,EXTRACT,,,8,,,,
 VPR-4386,VELVET,20220497053113,Kwangdong Deer Velvet Tonic Persimmon Extract,광동녹용보감고,"FD Pharm Co., Ltd.",(주)에프디팜,기타가공품,20250123,2025,20250124,아니오,O,FERMENTED,,,6,,광동,광동제약㈜ / 판매 광동생활건강㈜,SALE_FOUND_NO_CONTENT
@@ -3911,7 +3911,7 @@ VPR-4392,VELVET,20200012016184,Premium Multi Vitamin & Mineral,프리미엄 멀�
 VPR-4393,VELVET,2018037971864,Kyung Hee Fermented Agarwood 49,경희발효침향49(慶熙醱酵沈香四九),"The Good Wellbeing Co., Ltd.",(주)더좋은웰빙,기타가공품,20250205,2025,20250213,아니오,N,POWDER,,,23,,경희,,
 VPR-4394,VELVET,20110449015931,Hyedang Longevity Pills,혜당장수환,"O2 Bio Co., Ltd.",주식회사오투바이오,기타가공품,20250205,2025,20250223,아니오,O,FERMENTED,,,12,,혜당,,
 VPR-4395,VELVET,20090555025136,Gummy Pills Seonheukbojeong,구미단 선흑보정,"Boseong Food Co., Ltd.",(주)보성식품,추출가공식품,20250206,2025,20250326,아니오,O,RAW,,,26,,구미단선흑보정,,
-VPR-4396,VELVET,19900372087690,Kim So-hyeong Wonbang Albumin Extract Stick,김소형 원방 알부민 진액스틱,"Fine Natural Co., Ltd.",(주)화인내츄럴,혼합음료,20250206,2025,20250208,아니오,O,EXTRACT,,,16,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조 농업법인㈜옻가네),
+VPR-4396,VELVET,19900372087690,Kim So-hyeong Wonbang Albumin Extract Stick,김소형 원방 알부민 진액스틱,"Fine Natural Co., Ltd.",(주)화인내츄럴,혼합음료,20250206,2025,20250208,아니오,O,EXTRACT,,,16,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조: (주)화인내츄럴),
 VPR-4397,VELVET,20180389142296,Wonbang Mixed Plant Powder,원방식물혼합분말,"Biocare Co., Ltd.",주식회사 바이오케어,기타가공품,20250206,2025,20250210,아니오,O,RAW,,,3,,,,
 VPR-4398,VELVET,20030467108974,Badijensu,바디젠 수,"Daedong Korea Ginseng Co., Ltd.",대동고려삼(주),액상차,20250207,2025,20250208,아니오,O,EXTRACT,,,10,,바디젠수,,
 VPR-4399,VELVET,20220520255160,Fermented Myeongga Agarwood Pills Gold S,발효명가 침향단 골드 S,Ain Pharm,아인팜,기타가공품,20250207,2025,20250211,아니오,N,EXTRACT,,,18,,,,
@@ -3923,7 +3923,7 @@ VPR-4404,VELVET,2016004246977,Onahansaengmaekbo,오나한 생맥보,"Yongbo Phar
 VPR-4405,VELVET,202205780592,Seongsim Whole Deer Velvet Ssanghwa Tea,성심원 녹용쌍화차,Seongsimwon,성심원,액상차,20250211,2025,20251023,아니오,N,RAW,,,14,,성심원,,NO_SALE
 VPR-4406,VELVET,2023066113727,Red Ginseng Deer Velvet Cordyceps Gold,홍삼녹용 동충하초 골드,"Sejong F&B Co., Ltd.",세종에프앤비 주식회사,액상차,20250211,2025,20250214,아니오,O,EXTRACT,,,7,,,,NO_SALE
 VPR-4407,VELVET,20190473163229,Jeonggian Thousand Days Ginseng Deuringkeu,정기안 천일인삼 드링크,Global Geumsan Ginseng Agricultural Corp.,농업회사법인(주)글로벌금산진생,인삼.홍삼음료,20250212,2025,20250301,아니오,O,EXTRACT,,,14,,정기안천일,,
-VPR-4408,VELVET,20110467162238,Kim O-gon Health Secret Agarwood Pills Gold,김오곤 건강비책 침향환 골드,K&B Bio Agricultural Corp.,농업회사법인(주) 케이앤바이오,기타가공품,20250213,2025,20250215,아니오,O,EXTRACT,,,12,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-4408,VELVET,20110467162238,Kim O-gon Health Secret Agarwood Pills Gold,김오곤 건강비책 침향환 골드,K&B Bio Agricultural Corp.,농업회사법인(주) 케이앤바이오,기타가공품,20250213,2025,20250215,아니오,O,EXTRACT,,,12,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 농업회사법인(주) 케이앤바이오),
 VPR-4409,VELVET,19970443044449,Red Ginseng Wonkoeo,홍삼원코어,"Dajeong Co., Ltd.",(주)다정,인삼.홍삼음료,20250213,2025,20260807,아니오,O,EXTRACT,,,16,,,,
 VPR-4410,VELVET,2024057497527,SJM002,SJM002,"Dongyang Herb Medi Food Co., Ltd.",(주)동양허브메디푸드,액상차,20250217,2025,20260519,아니오,N,RAW,,,21,,SJM002,,
 VPR-4411,VELVET,20070435069827,Royal Agarwood Pills Premium,로얄침향환 프리미엄,Otgane Agricultural Corp.,농업법인(주)옻가네,기타가공품,20250217,2025,20250220,아니오,O,RAW,,,25,,,,
@@ -4038,7 +4038,7 @@ VPR-4519,VELVET,2015033007785,Myeonggungdan,명궁단,"Daehan Cell Pharm Co., Lt
 VPR-4520,VELVET,20080377130695,Boryeong Fermented Agarwood Pills,보령발효침향단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20250430,2025,20250503,아니오,O,RAW,,,16,,보령,,
 VPR-4521,VELVET,20190456003334,Cheonmyodan,천묘단,F&B Bio Agricultural Corp.,농업회사법인주식회사에프앤비바이오,기타가공품,20250430,2025,20250507,아니오,O,POWDER,,,10,,천묘단,,
 VPR-4522,VELVET,2015000221751,Pyeongjewon Musk Pills (For Export Only),평제원사향단(전량수출용),GH Natural Agricultural Corp.,농업회사법인지에이치내츄럴,테아닌,20250502,2025,,아니오,N/A (HFF),POWDER,,,11,,평제원,,NA_B2B
-VPR-4523,VELVET,20070309132775,Kim O-gon Mega Silk Albumin Q,김오곤 메가 실크알부민Q,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,액상차,20250508,2025,20250626,아니오,O,EXTRACT,,,17,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-4523,VELVET,20070309132775,Kim O-gon Mega Silk Albumin Q,김오곤 메가 실크알부민Q,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,액상차,20250508,2025,20250626,아니오,O,EXTRACT,,,17,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: (주)코리아화인에프티),
 VPR-4524,VELVET,20030467230346,Red Ginseng Deer Velvet Jin,홍삼엔녹용진,"Daehan Red Ginseng Promotion Institute Co., Ltd.",(주)대한홍삼진흥원,인삼.홍삼음료,20250508,2025,20250509,아니오,O,EXTRACT,,,5,,,,SALE_FOUND_NO_CONTENT
 VPR-4525,VELVET,20210389682281,Imperial Raw Deer Velvet Bone Extract,황제 생녹용 육골진액,"Korea Goryeo Red Ginseng Co., Ltd.",주식회사 한국고려홍삼,추출가공식품,20250508,2025,20250822,아니오,O,EXTRACT,,,9,,,,SALE_FOUND_NO_CONTENT
 VPR-4526,VELVET,20160555102386,Yongwangjin,용왕진,Wongwang Agricultural Corp.,농업회사법인(주)원광,기타가공품,20250509,2025,20250719,아니오,O,POWDER,,,11,,용왕진,,
@@ -4074,7 +4074,7 @@ VPR-4555,VELVET,20200478173137,Premium Fermented Imperial Agarwood Musk Pills,�
 VPR-4556,VELVET,20200478173136,Wonkwang Liposomal Agarwood Pills,원광리포좀침향원,"Amazonherb Co., Ltd.",주식회사 아마존허브,기타가공품,20250604,2025,20250605,아니오,O,POWDER,,,9,,원광리포좀,,
 VPR-4557,VELVET,2023002830212,Dahuisu Premium Pills Gold,다희수 명품 환 골드,"Seum Biotech Co., Ltd.",(주)세움바이오텍,아연,20250605,2025,,아니오,N/A (HFF),RAW,,,10,,다희수,,
 VPR-4558,VELVET,20020445002774,Hanppuri Black Ginseng Pills Agarwood Pills,한뿌리 흑삼단 침향환,"Inseong Pharmaceutical Food Division Co., Ltd.",인성제약(주)식품사업부,기타가공품,20250605,2025,20250624,아니오,O,POWDER,,,9,,한뿌리,,
-VPR-4559,VELVET,20070309132840,Kim O-gon Dongui Agarwood Pills Premium,김오곤 동의침향단 프리미엄,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,기타가공품,20250608,2025,20250613,아니오,O,POWDER,,,10,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-4559,VELVET,20070309132840,Kim O-gon Dongui Agarwood Pills Premium,김오곤 동의침향단 프리미엄,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,기타가공품,20250608,2025,20250613,아니오,O,POWDER,,,10,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: (주)코리아화인에프티),
 VPR-4560,VELVET,20070309132834,Seok Yeong-hwan's Cheon Black Ginseng Musk Pills,석영환의 천흑삼 사향단,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,기타가공품,20250608,2025,20250613,아니오,O,POWDER,,,7,,석영,,
 VPR-4561,VELVET,20040017039639,Premium Cheonhwang Gongjin Liquid (For Export Only),프리미엄 천황 공진액(전량수출용),"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,아연,20250610,2025,,아니오,N/A (HFF),EXTRACT,,,9,,,,NA_B2B
 VPR-4562,VELVET,20110467162257,6-Year-Old Goryeo Red Ginseng Deer Velvet Gold Won,6년근 고려홍삼 녹용 골드원,K&B Bio Agricultural Corp.,농업회사법인(주) 케이앤바이오,액상차,20250611,2025,20250730,아니오,O,EXTRACT,,,9,,,,SALE_FOUND_NO_CONTENT
@@ -4102,8 +4102,8 @@ VPR-4583,VELVET,2016004291696,Royal Family Secret Red Ginseng Deer Velvet Gyeong
 VPR-4584,VELVET,2016004291698,Jesaeng Bogam Jesaenggo,제생보감 제생고,"Ilwon Bio Co., Ltd.",(주)일원바이오,기타가공품,20250620,2025,20250625,아니오,O,RAW,,,8,,제생보감제생고,,
 VPR-4585,VELVET,20160042916102,Jesaeng Bogam Agarwood Pills,제생보감 침향환,"Ilwon Bio Co., Ltd.",(주)일원바이오,기타가공품,20250620,2025,20250624,아니오,O,RAW,,,16,,제생보감,,
 VPR-4586,VELVET,20180479049134,Samso Fermented Agarwood Pills,삼소발효침향환,HMO Health Dream Agricultural Cooperative,에이치엠오건강드림영농조합법인,기타가공품,20250621,2025,20250624,아니오,O,RAW,,,15,,삼소,,
-VPR-4587,VELVET,20070309132835,Kim O-gon Dongui Agarwood Pills Gold,김오곤 동의침향단 골드,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,기타가공품,20250622,2025,20250623,아니오,O,EXTRACT,,,8,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
-VPR-4588,VELVET,20070309132836,Kim O-gon Mountain-cultivated Wild Ginseng Deer Velvet Extract,김오곤 산양산삼 녹용고,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,액상차,20250622,2025,20250623,아니오,O,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),SALE_FOUND_NO_CONTENT
+VPR-4587,VELVET,20070309132835,Kim O-gon Dongui Agarwood Pills Gold,김오곤 동의침향단 골드,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,기타가공품,20250622,2025,20250623,아니오,O,EXTRACT,,,8,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: (주)코리아화인에프티),
+VPR-4588,VELVET,20070309132836,Kim O-gon Mountain-cultivated Wild Ginseng Deer Velvet Extract,김오곤 산양산삼 녹용고,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,액상차,20250622,2025,20250623,아니오,O,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: (주)코리아화인에프티),SALE_FOUND_NO_CONTENT
 VPR-4589,VELVET,201703720401141,Musk Cheonjindan Fermented Mixed Powder,사향천진단발효혼합분말,"The One Nature Co., Ltd.",(주)더원네이처,기타가공품,20250623,2025,20250625,아니오,N,RAW,,,13,,,,
 VPR-4590,VELVET,20200478173142,Wonbang Agarwood Musk Pills,원방침향사향단,"Amazonherb Co., Ltd.",주식회사 아마존허브,기타가공품,20250623,2025,20250705,아니오,O,POWDER,,,22,,,,
 VPR-4591,VELVET,201703720401142,Traditional Mixed Powder N16,전통혼합분말N16,"The One Nature Co., Ltd.",(주)더원네이처,기타가공품,20250623,2025,20250625,아니오,N,RAW,,,16,,전통,,
@@ -4111,7 +4111,7 @@ VPR-4592,VELVET,2019053711842,Mongjinwon,몽진원,"Diwalli Co., Ltd.",디왈리
 VPR-4593,VELVET,20180389142313,Fermented Deer Velvet Extract Powder NH,발효녹용추출분말NH,"Biocare Co., Ltd.",주식회사 바이오케어,기타가공품,20250624,2025,20250625,아니오,O,FERMENTED,,,2,,,,NA_B2B
 VPR-4594,VELVET,20160042274381,Bokcheon Wonbang Yeongmyo Musk Pills,복천원방영묘사향단,Daeseong,대성,기타가공품,20250624,2025,20250702,아니오,O,RAW,,,8,,복천,,
 VPR-4595,VELVET,20080377130699,Imperial Agarwood Pills,황제침향환,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20250624,2025,20250627,아니오,O,EXTRACT,,,17,,,,
-VPR-4596,VELVET,20070309132844,Kim O-gon Deer Velvet Red Ginseng Concentrate Stick,김오곤 녹용 홍삼농축 스틱,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,액상차,20250625,2025,20251118,아니오,O,EXTRACT,,,11,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),NO_SALE
+VPR-4596,VELVET,20070309132844,Kim O-gon Deer Velvet Red Ginseng Concentrate Stick,김오곤 녹용 홍삼농축 스틱,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,액상차,20250625,2025,20251118,아니오,O,EXTRACT,,,11,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: (주)코리아화인에프티),NO_SALE
 VPR-4597,VELVET,20070309132845,Kokena Samsung Richer Albumin,코케나 삼성 더진한 알부민,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,액상차,20250625,2025,20250628,아니오,O,EXTRACT,,,17,,코케나삼성더,,
 VPR-4598,VELVET,2012055500270,Dainmam Complex Extract,다잇맘 복합추출물,"Nanum Pharmaceutical Corporate Research Institute (Yeongcheon Medicinal Crop Industrialization Support Center) Co., Ltd.",나눔제약(주)기업부설연구소(영천시약용작물산업화지원센터),기타가공품,20250626,2025,20250628,아니오,O,RAW,,,8,,다잇,,
 VPR-4599,VELVET,2011044314188,The Energetic Deer Velvet Daebo Tea,더힘찬녹용대보차,"Jeongwon Co., Ltd.",(주)정원,고형차,20250626,2025,20250627,아니오,O,EXTRACT,,,4,,더힘찬,,NO_SALE
@@ -4127,7 +4127,7 @@ VPR-4608,VELVET,20070435069880,Deer Velvet Extract,녹용추출액,Otgane Agricu
 VPR-4609,VELVET,202506613062,Yakseon Eternal Pills,약선불로환,Jecheon Hanbang Yaksun Food,제천한방약선식품,기타가공품,20250701,2025,20250703,아니오,N,POWDER,,,6,,약선,,
 VPR-4610,VELVET,20190326100421,Red Ginseng Deer Velvet Agarwood Pills,홍삼녹용 침향환,"Uri Bio Co., Ltd.",우리바이오 주식회사,기타가공품,20250701,2025,20250709,아니오,O,POWDER,,,10,,,,SALE_FOUND_NO_CONTENT
 VPR-4611,VELVET,20100614388663,New Zealand SAT Deoganghan Deer Velvet,뉴질랜드 SAT 더 강한 녹용,"Chunho N Care Co., Ltd.",(주)천호엔케어,추출가공식품,20250702,2025,20250705,아니오,O,EXTRACT,,,3,,뉴질랜드SAT더강한,,SALE_FOUND_NO_CONTENT
-VPR-4612,VELVET,20020383603964,Cheonnok Tablets Royal,천녹정편로얄,Pharmtech Korea Ltd.,(주)팜텍코리아,추출가공식품,20250702,2025,20250708,아니오,O,EXTRACT,,,14,,천녹,㈜한국인삼공사 (정관장),
+VPR-4612,VELVET,20020383603964,Cheonnok Tablets Royal,천녹정편로얄,Pharmtech Korea Ltd.,(주)팜텍코리아,추출가공식품,20250702,2025,20250708,아니오,O,EXTRACT,,,14,,천녹,"㈜한국인삼공사 (정관장, OEM 제조: (주)팜텍코리아)",
 VPR-4613,VELVET,20070496010168,Red Ginseng Deer Velvet Maga Bogam,홍녹용마가보감,Porem Agricultural Corp.,농업회사법인 주식회사 포렘,액상차,20250702,2025,20250711,아니오,O,EXTRACT,,,7,,,,NO_SALE
 VPR-4614,VELVET,20070309132849,Imperial Energy Agarwood Pills,황제기력 침향환,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,기타가공품,20250702,2025,20250726,아니오,O,EXTRACT,,,15,,,,
 VPR-4615,VELVET,20080377130700,Ojin Fermented Agarwood Pills,오진발효침향단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20250703,2025,20250709,아니오,O,EXTRACT,,,18,,오진,,
@@ -4206,7 +4206,7 @@ VPR-4687,VELVET,20190004553419,Immune Fatigue Red Ginseng Stick,면역 피로엔
 VPR-4688,VELVET,2020035499721,Yunhachoi Yeongmyo Musk Imperial Okyongdan,윤하초이 영묘사향황제옥용단,E&G Korea,이앤지코리아,기타가공품,20250818,2025,20250826,아니오,O,RAW,,,8,,윤하초이영묘,,
 VPR-4689,VELVET,2016056309227,Magamokjin Premium Concentrate Stick,마가목진 프리미엄 농축스틱,Uiseong Fermented Black Garlic Agricultural Corp.,의성발효흑마늘 농업회사법인 주식회사,액상차,20250819,2025,20250825,아니오,O,EXTRACT,,,17,,마가목진,,
 VPR-4690,VELVET,2024057444176,Mixed Food Powder SSH,식품혼합분말SSH,Dongyang Herb C&P,동양허브 C&P,기타가공품,20250819,2025,20250820,아니오,N,RAW,,,16,,식품,,
-VPR-4691,VELVET,20070309132870,Kim O-gon Dongui Bogam Agarwood Pills Gold,김오곤 동의보감 침향단 골드,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,기타가공품,20250820,2025,20250902,아니오,O,EXTRACT,,,7,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-4691,VELVET,20070309132870,Kim O-gon Dongui Bogam Agarwood Pills Gold,김오곤 동의보감 침향단 골드,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,기타가공품,20250820,2025,20250902,아니오,O,EXTRACT,,,7,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: (주)코리아화인에프티),
 VPR-4692,VELVET,20140500065155,Deer Velvet Mixed Extract,녹용혼합추출액,Gochang Food Industry Research Institute Foundation,재단법인 고창식품산업연구원,액상차,20250820,2025,20250822,아니오,O,RAW,,,19,,,,NA_B2B
 VPR-4693,VELVET,20200424065111,Large Pills,대환,"Kwangdong Health Bio Co., Ltd.",광동헬스바이오(주),기타가공품,20250820,2025,20250823,아니오,N,POWDER,,,9,,,,
 VPR-4694,VELVET,20200424065112,Sohwan,소환,"Kwangdong Health Bio Co., Ltd.",광동헬스바이오(주),기타가공품,20250820,2025,20250823,아니오,N,POWDER,,,7,,,,
@@ -4330,7 +4330,7 @@ VPR-4811,VELVET,202504663306,Myeonginjuseongno Fermented Agarwood Pills,명인�
 VPR-4812,VELVET,20030470059290,Premium Tip Bone Upper Section Fermented Deer Velvet Red Ginseng Extract,프리미엄 팁분골 상대 발효녹용홍삼 진액,Geumsan Ginseng Agricultural Cooperative,금산인삼농협,인삼.홍삼음료,20251110,2025,20260101,아니오,O,FERMENTED,,,13,,,,NO_SALE
 VPR-4813,VELVET,2024074239933,Deer Velvet Concentrate Pills,녹용 농축환,"Onerb Co., Ltd.",주식회사 오너브,기타가공품,20251111,2025,20251113,아니오,O,POWDER,,,8,,,,NO_SALE
 VPR-4814,VELVET,202302164646,Hansaenghwan,한생환,"Hanui Life Co., Ltd.",(주)한의생명,기타가공품,20251111,2025,20260721,아니오,O,POWDER,,,18,,한생,,
-VPR-4815,VELVET,20030554150379,Kim O-gon Saengsaeng Vitality Albumin Stick,김오곤 생생 활력 알부민스틱,PG Bio Health Agricultural Cooperative,피지바이오헬스영농조합법인,혼합음료,20251112,2025,20251127,아니오,O,EXTRACT,,,6,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-4815,VELVET,20030554150379,Kim O-gon Saengsaeng Vitality Albumin Stick,김오곤 생생 활력 알부민스틱,PG Bio Health Agricultural Cooperative,피지바이오헬스영농조합법인,혼합음료,20251112,2025,20251127,아니오,O,EXTRACT,,,6,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 피지바이오헬스영농조합법인),
 VPR-4816,VELVET,19900372087847,Royal Power Albumin Gold,로얄 파워 알부민골드,"Fine Natural Co., Ltd.",(주)화인내츄럴,혼합음료,20251112,2025,20251114,아니오,O,EXTRACT,,,14,,,,
 VPR-4817,VELVET,2009046720487,Premium Deer Velvet Red Ginseng Extract,프리미엄 녹용 홍삼정,Tree of Faith Agricultural Corp.,(주)믿음의나무 농업회사법인,액상차,20251112,2025,20251126,아니오,O,EXTRACT,,,8,,,,NO_SALE
 VPR-4818,VELVET,20070309132894,Gyeongnam Silk Albumin Premium,경남 실크알부민 프리미엄,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,혼합음료,20251113,2025,20260324,아니오,O,EXTRACT,,,13,,경남실크,,
@@ -4416,14 +4416,14 @@ VPR-4897,VELVET,20190326100464,Gongseukin L- Arginine,공스킨L-아르기닌,"U
 VPR-4898,VELVET,2023050840815,Jang Man-sun Wild Ginseng Gonguiboseutaendadeu,장만순산삼가 공의보 스탠다드,Samdawon,삼다원,기타가공품,20251229,2025,20260317,아니오,O,RAW,,,9,,,,
 VPR-4899,VELVET,20180491044475,Drinking Albumin Gold King 365,마시는 알부민 골드킹 365,"Yeondu Co., Ltd.",주식회사 연두,기타가공품,20251230,2025,20260114,아니오,O,EXTRACT,,,15,,,,
 VPR-4900,VELVET,20150415125125,Baekse Chorionic Albumin Liquid,백세 융모 알부민액,"Chungcheong Biotech Co., Ltd.",(주)충청바이오텍,혼합음료,20251230,2025,20260101,아니오,O,EXTRACT,,,18,,백세융모,,
-VPR-4901,VELVET,20030554150393,Kim O-gon Wild Ginseng Albumin Gold Stick,김오곤산삼알부민골드스틱,PG Bio Health Agricultural Cooperative,피지바이오헬스영농조합법인,혼합음료,20251231,2025,20260115,아니오,O,EXTRACT,,,14,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-4901,VELVET,20030554150393,Kim O-gon Wild Ginseng Albumin Gold Stick,김오곤산삼알부민골드스틱,PG Bio Health Agricultural Cooperative,피지바이오헬스영농조합법인,혼합음료,20251231,2025,20260115,아니오,O,EXTRACT,,,14,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 피지바이오헬스영농조합법인),
 VPR-4902,VELVET,20100614388692,Albumin,알부민,"Chunho N Care Co., Ltd.",(주)천호엔케어,혼합음료,20251231,2025,20260104,아니오,O,EXTRACT,,,18,,,,
 VPR-4903,VELVET,19890495011299,Albumin Red Ginseng,알부민홍삼,"Geonbo Co., Ltd.",(주)건보,인삼.홍삼음료,20251231,2025,20260114,아니오,O,EXTRACT,,,9,,,,
 VPR-4904,VELVET,2005056304111,Hwasaengdang Agarwood Pills,화생당침향환,Hwasaengdang Bio,화생당바이오,기타가공품,20251231,2025,20260107,아니오,O,RAW,,,6,,화생당,,
 VPR-4905,VELVET,201300461714,Aesana Ssanghwa Deer Velvet Agarwood Extract,애사나 쌍화 녹용 침향 진액,Doctor Nature,닥터네이처,액상차,20260101,2026,20260106,아니오,O,RAW,,,20,,애사나쌍화,,NO_SALE
 VPR-4906,VELVET,20170365027235,150 Cultured Wild Ginseng Root Cheonjong Pills,150산삼배양근 천종환,Rehaim Living Health,레하임생활건강,기타가공품,20260102,2026,20260201,아니오,O,POWDER,,,11,,150,,
 VPR-4907,VELVET,19900372087901,JW Sigeunicheo Albumin,JW시그니처알부민,"Fine Natural Co., Ltd.",(주)화인내츄럴,혼합음료,20260102,2026,20260105,아니오,O,EXTRACT,,,9,,JW시그니처,,
-VPR-4908,VELVET,19900372087902,Kim So-hyeong Wonbang Saengnyeok Albumin,김소형원방 생력 알부민,"Fine Natural Co., Ltd.",(주)화인내츄럴,혼합음료,20260102,2026,20260227,아니오,O,EXTRACT,,,9,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조 농업법인㈜옻가네),
+VPR-4908,VELVET,19900372087902,Kim So-hyeong Wonbang Saengnyeok Albumin,김소형원방 생력 알부민,"Fine Natural Co., Ltd.",(주)화인내츄럴,혼합음료,20260102,2026,20260227,아니오,O,EXTRACT,,,9,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조: (주)화인내츄럴),
 VPR-4909,VELVET,20220520255183,Agarwood Deer Velvet Pills,침향 녹용단,Ain Pharm,아인팜,기타가공품,20260102,2026,20260108,아니오,N,RAW,,,5,,,,NO_SALE
 VPR-4910,VELVET,20120362523134,Gojin Agarwood Red Ginseng Pills,고진침향홍삼환,Mono Pharm Korea,모노팜코리아,기타가공품,20260105,2026,20260109,아니오,O,RAW,,,23,,고진,,
 VPR-4911,VELVET,2022065305539,Fermented Deer Velvet Extract Powder,발효녹용추출분말,"Pharmco Food Co., Ltd.",파마코푸드주식회사,기타가공품,20260105,2026,20260822,아니오,O,FERMENTED,,,2,,,,NA_B2B
@@ -4437,7 +4437,7 @@ VPR-4918,VELVET,20110149027588,Chorionic Albumin 1400 NMN Baitaljeong,융모 알
 VPR-4919,VELVET,2024058214131,Jang Tonic Pills,장보환,"Cheongjeong Food Co., Ltd.",(주)청정식품,기타가공품,20260108,2026,20260513,아니오,O,RAW,,,10,,,,
 VPR-4920,VELVET,20040017010238,Korean Angelica · Deer Velvet · Astragalus Complex Extract,참당귀·녹용·황기 복합추출물,"Kwangdong Pharmaceutical Co., Ltd.",광동제약주식회사,참당귀·녹용·황기 복합추출물(제2023-23호),20260108,2026,,아니오,N/A (HFF),EXTRACT,,,2,,,,NA_B2B
 VPR-4921,VELVET,19900372087905,Premium Edition Red Ginseng,프리미엄 에디션 홍삼,"Fine Natural Co., Ltd.",(주)화인내츄럴,인삼.홍삼음료,20260108,2026,20260122,아니오,O,EXTRACT,,,10,,,,
-VPR-4922,VELVET,20030554150394,Kim O-gon Drinking Albumin,김오곤 마시는 알부민,PG Bio Health Agricultural Cooperative,피지바이오헬스영농조합법인,혼합음료,20260109,2026,20260123,아니오,O,EXTRACT,,,11,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-4922,VELVET,20030554150394,Kim O-gon Drinking Albumin,김오곤 마시는 알부민,PG Bio Health Agricultural Cooperative,피지바이오헬스영농조합법인,혼합음료,20260109,2026,20260123,아니오,O,EXTRACT,,,11,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 피지바이오헬스영농조합법인),
 VPR-4923,VELVET,19990611136161,Raw Deer Velvet Albumin Premium Gold,생녹용알부민프리미엄골드,Daon Health Agricultural Corp.,농업회사 다온건강,추출가공식품,20260109,2026,20260211,아니오,N,FRESH,,,15,,,,NO_SALE
 VPR-4924,VELVET,20200478173178,Thousand-Year Tonic Pills Agarwood Pills Premium,천년보환침향환프리미엄,"Amazonherb Co., Ltd.",주식회사 아마존허브,기타가공품,20260109,2026,20260110,아니오,O,POWDER,,,11,,,,
 VPR-4925,VELVET,20200478173180,Seahorse Tonic Jeonghwanghwan,해마보정황환,"Amazonherb Co., Ltd.",주식회사 아마존허브,기타가공품,20260109,2026,20260110,아니오,O,POWDER,,,14,,해마보정황,,
@@ -4452,7 +4452,7 @@ VPR-4933,VELVET,200203836031013,Precious Liquid Blend,진귀액혼합물,Pharmte
 VPR-4934,VELVET,200600200081353,Poseupatidil Ginkgo Memori,포스파티딜 징코 메모리,"NOVAREX Co., Ltd. Plant 2",주식회사 노바렉스2공장,포스파티딜세린,20260114,2026,,아니오,N/A (HFF),EXTRACT,,,18,,포스파티딜징코메모리,,
 VPR-4935,VELVET,20160356390187,Deer Velvet Mixed Extract,녹용혼합추출액,"Biodot Co., Ltd.",(주)바이오닷,추출가공식품,20260115,2026,20260122,아니오,O,FRESH,,,15,,,,NA_B2B
 VPR-4936,VELVET,20020445002796,Premium Silk Albumin Gold 8500,명품 실크알부민골드 8500,"Inseong Pharmaceutical Food Division Co., Ltd.",인성제약(주)식품사업부,혼합음료,20260115,2026,20260123,아니오,O,EXTRACT,,,18,,,,
-VPR-4937,VELVET,20170614111790,Kim O-gon Wild Ginseng Albumin Gold,김오곤산삼알부민골드,"Entry Co., Ltd.",(주)엔트리,혼합음료,20260116,2026,20260120,아니오,O,EXTRACT,,,14,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-4937,VELVET,20170614111790,Kim O-gon Wild Ginseng Albumin Gold,김오곤산삼알부민골드,"Entry Co., Ltd.",(주)엔트리,혼합음료,20260116,2026,20260120,아니오,O,EXTRACT,,,14,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: (주)엔트리),
 VPR-4938,VELVET,2024057497576,True Jin Korean Jin Ssanghwa,참진한 진쌍화,"Dongyang Herb Medi Food Co., Ltd.",(주)동양허브메디푸드,액상차,20260116,2026,20260225,아니오,N,RAW,,,12,,,,
 VPR-4939,VELVET,2019001626156,Kwangdong Jin Black Ginseng Premium,광동 진흑삼 프리미엄,F&B Bio Agricultural Corp.,농업회사법인 주식회사 에프앤비바이오,홍삼,20260119,2026,,아니오,N/A (HFF),EXTRACT,,,18,,광동,광동제약㈜ / 판매 광동생활건강㈜,
 VPR-4940,VELVET,20200559283181,Mongjin Pills Mine,몽진환 마인,DS Agricultural Corp.,농업회사법인(주)디에스,기타가공품,20260119,2026,20260326,아니오,O,POWDER,,,8,,몽진,,
@@ -4582,7 +4582,7 @@ VPR-5063,VELVET,20080383904399,Deer Velvet Agarwood Extract,녹용침향추출�
 VPR-5064,VELVET,20050332528427,Mijeonsu Agarwood Mixed Powder,미전수 침향혼합분말,"Gyeongseong Pharmaceutical Co., Ltd.",경성제약 주식회사,기타가공품,20260513,2026,20260521,아니오,N,RAW,,,7,,미전수,,
 VPR-5065,VELVET,2002046731144,Haedam Deer Velvet Pills,해담녹용단,Geumsan 88 Red Ginseng,금산88홍삼,기타가공품,20260513,2026,20260811,아니오,O,RAW,,,9,,해담,,NO_SALE
 VPR-5066,VELVET,19960470037449,Cheonnok Tablets Royal,천녹정편로얄,Korea Ginseng Corp.,(주)한국인삼공사,추출가공식품,20260514,2026,20260516,아니오,N,EXTRACT,,,14,,천녹,㈜한국인삼공사 (정관장),
-VPR-5067,VELVET,20070309132946,Director Kim O-gon Deer Velvet Red Ginseng Wondeisyat,김오곤원장 녹용홍삼 원데이샷,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,혼합음료,20260515,2026,20260910,아니오,O,EXTRACT,10,EXTRACT / product_share (녹용추출액(고형분 0.1% 이상) 10%),14,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),CONTENT_CAPTURED
+VPR-5067,VELVET,20070309132946,Director Kim O-gon Deer Velvet Red Ginseng Wondeisyat,김오곤원장 녹용홍삼 원데이샷,"Korea Fine FT Co., Ltd.",(주)코리아화인에프티,혼합음료,20260515,2026,20260910,아니오,O,EXTRACT,10,EXTRACT / product_share (녹용추출액(고형분 0.1% 이상) 10%),14,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: (주)코리아화인에프티),CONTENT_CAPTURED
 VPR-5068,VELVET,20080377130733,Fermented Deer Velvet Agarwood Pills,발효녹용침향단,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20260515,2026,20260524,아니오,O,EXTRACT,,,19,,,,NO_SALE
 VPR-5069,VELVET,20220520255187,Nine Times Steamed and Dried Black Ginseng Deer Velvet Extract,구증구포 흑삼녹용고,Ain Pharm,아인팜,기타가공품,20260518,2026,20260521,아니오,N,RAW,,,5,,구증구포,,NO_SALE
 VPR-5070,VELVET,2007046720510,Naeileulwihanoneul Deer Velvet Balloon Flower,내일을 위한 오늘 녹용 도라지,"Jusin Pharmaceutical Food Division Co., Ltd.",주신제약(주) 식품사업부,액상차,20260518,2026,20260519,아니오,N,EXTRACT,,,3,,내일을위한오늘,,NO_SALE
@@ -4641,7 +4641,7 @@ VPR-5122,VELVET,200400150832536,Jeollipseon Power Jipjungpeullaen,전립선 파�
 VPR-5123,VELVET,20020445002817,Black Ginseng Pills Agarwood Pills Gold,흑삼단 침향환 골드,"Inseong Pharmaceutical Food Division Co., Ltd.",인성제약(주)식품사업부,기타가공품,20260625,2026,20260629,아니오,O,POWDER,,,10,,,,
 VPR-5124,VELVET,20180389142354,Deer Velvet Extract (Solids Hamnyang 1%),녹용추출액(고형분 함량1%),"Biocare Co., Ltd.",주식회사 바이오케어,추출가공식품,20260626,2026,20260630,아니오,O,RAW,,,2,,,,NA_B2B
 VPR-5125,VELVET,20180389142355,Deer Velvet Extract (Solids Hamnyang 1.5%),녹용추출액(고형분 함량1.5%),"Biocare Co., Ltd.",주식회사 바이오케어,추출가공식품,20260626,2026,20260630,아니오,O,RAW,,,2,,,,NA_B2B
-VPR-5126,VELVET,20020445181269,Kim So-hyeong Wonbang Jin Ginseng Bon Agarwood Pills 35,김소형원방 진삼본침향환 35,"Seum Biotech Co., Ltd.",(주)세움바이오텍,기타가공품,20260629,2026,20260704,아니오,N,POWDER,,,10,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조 농업법인㈜옻가네),
+VPR-5126,VELVET,20020445181269,Kim So-hyeong Wonbang Jin Ginseng Bon Agarwood Pills 35,김소형원방 진삼본침향환 35,"Seum Biotech Co., Ltd.",(주)세움바이오텍,기타가공품,20260629,2026,20260704,아니오,N,POWDER,,,10,,김소형,유통전문판매원 ㈜인포벨·㈜에스제이케이 (제조: (주)세움바이오텍),
 VPR-5127,VELVET,20080377130740,Daehan Musk Pills,대한사향환,"Gyeongju Saengyak Food Division Co., Ltd.",주식회사 경주생약식품사업부,기타가공품,20260629,2026,20260901,아니오,O,EXTRACT,,,18,,대한,,
 VPR-5128,VELVET,20180389142359,Tiger Health Won Mixed Plant Powder A,호랑이건강원 식물혼합분말A,"Biocare Co., Ltd.",주식회사 바이오케어,기타가공품,20260629,2026,20260630,아니오,O,RAW,,,14,,호랑이,,
 VPR-5129,VELVET,20020445181270,Hyureom Haru Korean Al Agarwood Pills,휴럼 하루한알 침향환,"Seum Biotech Co., Ltd.",(주)세움바이오텍,기타가공품,20260629,2026,20260724,아니오,N,POWDER,,,10,,휴럼하루한알,,
@@ -4661,7 +4661,7 @@ VPR-5142,VELVET,1991062200983,Yongcheon Vitality Pills,용천활력단,"Daeho Fo
 VPR-5143,VELVET,2009008703256,Lee Gyeong-je Cultured Wild Ginseng Root Premium Gold,이경제 산삼배양근 프리미엄 골드,"KCN Biotech Co., Ltd.",(주)케이씨엔바이오텍,액상차,20260706,2026,20261023,아니오,O,EXTRACT,,,4,,이경제,㈜래오이경제,
 VPR-5144,VELVET,2010044901697,Red Ginseng Deer Velvet Plus,홍삼녹용플러스,"Dongwon F&B Co., Ltd.",(주)동원에프앤비((주)동원F&B),인삼.홍삼음료,20260706,2026,20260708,아니오,O,EXTRACT,11,"EXTRACT / product_share (녹용추출액{고형분 0.1%, 뉴질랜드산} 11%)",8,,,,CONTENT_CAPTURED
 VPR-5145,VELVET,20200016252126,TriPoten A3 Synergy Formula Shot,triPoten A3 시너지 포뮬러 샷,"Kwangdong Health Bio Co., Ltd.",광동헬스바이오(주),참당귀·녹용·황기 복합추출물(제2023-23호),20260707,2026,,아니오,N/A (HFF),EXTRACT,,,28,,triPotenA3시너지포뮬러샷,,
-VPR-5146,VELVET,20220520255191,Naeileulwihanoneul Deer Velvet Balloon Flower,내일을 위한 오늘 녹용도라지,Ain Pharm,아인팜,기타가공품,20260707,2026,20260826,아니오,N,EXTRACT,15,CONCENTRATE / product_share (녹용농축액 15%),3,,내일을위한오늘,,CONTENT_CAPTURED
+VPR-5146,VELVET,20220520255191,Naeileulwihanoneul Deer Velvet Balloon Flower,내일을 위한 오늘 녹용도라지,Ain Pharm,아인팜,기타가공품,20260707,2026,20260826,아니오,N,CONCENTRATE,15,CONCENTRATE / product_share (녹용농축액 15%),3,,내일을위한오늘,,CONTENT_CAPTURED
 VPR-5147,VELVET,20190498210508,Jaheondangwangsilheukhwan,자헌당 왕실흑환,"Hanpoong Nature Pharm Co., Ltd.",(주)한풍네이처팜,기타가공품,20260707,2026,20260709,아니오,N,FERMENTED,,,20,,자헌당,,
 VPR-5148,VELVET,20200391537112,Kwangdong Gwang Okgo Boryeok Pills,광동광옥고보력환,"Korea Nest Co., Ltd. Plant 2",(주)한국네스트 제2공장,기타가공품,20260708,2026,20260730,아니오,O,POWDER,,,7,,광동,광동제약㈜ / 판매 광동생활건강㈜,
 VPR-5149,VELVET,19990611136168,Five Seed Deer Bone Broth Extract,오자사슴육골즙진액,Daon Health Agricultural Corp.,농업회사 다온건강,추출가공식품,20260708,2026,20260716,아니오,N,EXTRACT,,,22,,오자,,
@@ -4686,8 +4686,8 @@ VPR-5167,VELVET,201703720401261,Jeonggian Mixed Plant Powder,정기안식물혼�
 VPR-5168,VELVET,20240203422203,Red Ginseng Deer Velvet Mixed Extract,홍삼녹용혼합추출물,"Mippeum Living Health Co., Ltd.",주식회사 미쁨생활건강,액상차,20260720,2026,20260721,아니오,O,RAW,,,5,,,,NO_SALE
 VPR-5169,VELVET,20040020019523,Cheonjakhwan,天作 천작환,"Inseong Pharmaceutical Co., Ltd.",인성제약(주),홍삼,20260721,2026,,아니오,N/A (HFF),EXTRACT,,,17,,天作천작,,
 VPR-5170,VELVET,19990555185151,Myeongga Deer Velvet,명가녹용,Gyeongbuk Livestock Agricultural Cooperative,경북농축산영농조합,혼합음료,20260721,2026,20260729,아니오,O,EXTRACT,,,17,,,,NO_SALE
-VPR-5171,VELVET,20070435069972,Kim O-gon Deer Velvet Red Ginseng Extract,김오곤 녹용홍삼진액,Otgane Agricultural Corp.,농업법인(주)옻가네,액상차,20260722,2026,20260723,아니오,O,EXTRACT,,,3,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),SALE_FOUND_NO_CONTENT
-VPR-5172,VELVET,20030467230376,Director Kim O-gon Cheonjong 100 Nyeon Whole Root with Cultured Wild Ginseng Root Gold,김오곤원장천종100년뿌리채담은산삼배양근골드,"Daehan Red Ginseng Promotion Institute Co., Ltd.",(주)대한홍삼진흥원,기타 농산가공품,20260722,2026,20260728,아니오,O,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-5171,VELVET,20070435069972,Kim O-gon Deer Velvet Red Ginseng Extract,김오곤 녹용홍삼진액,Otgane Agricultural Corp.,농업법인(주)옻가네,액상차,20260722,2026,20260723,아니오,O,EXTRACT,,,3,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 농업법인(주)옻가네),SALE_FOUND_NO_CONTENT
+VPR-5172,VELVET,20030467230376,Director Kim O-gon Cheonjong 100 Nyeon Whole Root with Cultured Wild Ginseng Root Gold,김오곤원장천종100년뿌리채담은산삼배양근골드,"Daehan Red Ginseng Promotion Institute Co., Ltd.",(주)대한홍삼진흥원,기타 농산가공품,20260722,2026,20260728,아니오,O,EXTRACT,,,9,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: (주)대한홍삼진흥원),
 VPR-5173,VELVET,19900372087996,Deer Velvet with 6-Year-Old Goryeo Red Ginseng,녹용담은 6년근 고려홍삼,"Fine Natural Co., Ltd.",(주)화인내츄럴,인삼.홍삼음료,20260722,2026,20260724,아니오,O,EXTRACT,,,10,,,,SALE_FOUND_NO_CONTENT
 VPR-5174,VELVET,20240574441105,Wild Ginseng Agarwood Pills Mixed Powder,산삼침향환혼합분말,Dongyang Herb C&P,동양허브 C&P,기타가공품,20260723,2026,20260801,아니오,N,RAW,,,17,,,,
 VPR-5175,VELVET,2019023477038,Kkaeuda,깨우다,Doctor Bio,닥터바이오,기타 농산가공품,20260724,2026,20260728,아니오,O,POWDER,,,7,,깨우다,,
@@ -4762,7 +4762,7 @@ VPR-5243,VELVET,2020031923334,Dr. Seu Mulberry Fermented Pills,닥터에스오�
 VPR-5244,VELVET,20130358208636,Charinageullou,차리나 글로우,"Su Natural Co., Ltd.",주식회사 수내츄럴,기타가공품,20260902,2026,20260915,아니오,O,EXTRACT,,,11,,,,
 VPR-5245,VELVET,2020047303423,Red Ginseng Daebo Stick,홍삼대보스틱,"K-Jin Bio Pharmaceutical Co., Ltd.",케이진바이오제약(주),액상차,20260902,2026,20261002,아니오,O,RAW,,,14,,,,
 VPR-5246,VELVET,2020061608855,Jirisanhamyang Mountain-cultivated Ginseng Pills,지리산 함양 산양삼 환,Hamyang Mountain Cultivated Ginseng Agricultural Corp.,농업회사법인 주식회사 함양산양삼,기타가공품,20260903,2026,20260909,아니오,O,RAW,,,23,,지리산함양,,
-VPR-5247,VELVET,20160345422190,Cheonnok Deer Velvet Black Ginseng Pills,천녹용흑삼환,"Hanjewon Co., Ltd.",(주)한제원,기타가공품,20260903,2026,20261028,아니오,O,RAW,10,RAW / product_share (녹용 10%),13,,천녹,㈜한국인삼공사 (정관장),CONTENT_CAPTURED
+VPR-5247,VELVET,20160345422190,Cheonnok Deer Velvet Black Ginseng Pills,천녹용흑삼환,"Hanjewon Co., Ltd.",(주)한제원,기타가공품,20260903,2026,20261028,아니오,O,RAW,10,RAW / product_share (녹용 10%),13,,천녹,"㈜한국인삼공사 (정관장, OEM 제조: (주)한제원)",CONTENT_CAPTURED
 VPR-5248,VELVET,20160345422191,Cheonsam Deer Velvet Extract,천삼녹용고,"Hanjewon Co., Ltd.",(주)한제원,액상차,20260903,2026,20260905,아니오,O,RAW,,,7,,천삼,,SALE_FOUND_NO_CONTENT
 VPR-5249,VELVET,2025074904118,Goryeo Won Red Ginseng Deer Velvet Extract Plus,고려원 홍삼 녹용 진액 플러스,"Koreawon Pharm Co., Ltd.",고려원팜 주식회사,인삼.홍삼음료,20260907,2026,20260909,아니오,N,EXTRACT,,,15,,,,NO_SALE
 VPR-5250,VELVET,20060415215393,Placenex Fermented Sheep Placenta Complex Gold,플라세넥스 발효 양태반 복합물 골드,"NOVAREX Co., Ltd. Plant 2",주식회사 노바렉스 2공장,기타가공품,20260908,2026,20261007,아니오,O,FERMENTED,,,23,,플라세넥스,,
@@ -4770,7 +4770,7 @@ VPR-5251,VELVET,20170275274112,Eno 88 Pills,엔오88환,UK Nutrition Clinic,유�
 VPR-5252,VELVET,19990611136171,Magamokhuin Dandelion New Gold,마가목흰민들레뉴골드,Daon Health Agricultural Corp.,농업회사 다온건강,추출가공식품,20260915,2026,20261009,아니오,N,FRESH,,,15,,마가목흰민들레뉴,,
 VPR-5253,VELVET,20040015094282,Drinking Liquid Lactic Acid Magnesium Supplement,마시는 액상 젖산 마그네슘 영양제,"Fine Natural Co., Ltd.",(주)화인내츄럴,아연,20260915,2026,,아니오,N/A (HFF),FERMENTED,,,25,,,,
 VPR-5254,VELVET,20040015094281,Nature Secret Drinking Lactic Acid Magnesium Supplement,자연비책 마시는 젖산마그네슘 영양제,"Fine Natural Co., Ltd.",(주)화인내츄럴,마그네슘,20260915,2026,,아니오,N/A (HFF),EXTRACT,,,29,,,,
-VPR-5255,VELVET,2023066119016,Kim O-gon Agarwood Baekse Premium,김오곤 침향백세프리미엄,Natural & Green Bio Agricultural Corp.,주식회사 내추럴앤그린바이오 농업회사법인,액상차,20260916,2026,20260923,아니오,O,EXTRACT|FERMENTED,,,8,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조 ㈜개성상인),
+VPR-5255,VELVET,2023066119016,Kim O-gon Agarwood Baekse Premium,김오곤 침향백세프리미엄,Natural & Green Bio Agricultural Corp.,주식회사 내추럴앤그린바이오 농업회사법인,액상차,20260916,2026,20260923,아니오,O,EXTRACT|FERMENTED,,,8,,김오곤,유통전문판매원 ㈜홀라이프·㈜한솔라이프 (제조: 주식회사 내추럴앤그린바이오 농업회사법인),
 VPR-5256,VELVET,20210376666596,Jeju Umahwan,제주 우마환,"Dongseo Biopharm Co., Ltd.",동서바이오팜(주),기타가공품,20260916,2026,20261112,아니오,O,EXTRACT,,,13,,,,
 VPR-5257,VELVET,20160356390209,Fermented Deer Velvet Amino Acid Powder,발효녹용 아미노산 분말,"Biodot Co., Ltd.",(주)바이오닷,기타가공품,20260917,2026,20261003,아니오,O,RAW,,,2,,,,NA_B2B
 VPR-5258,VELVET,20120362523149,Agarwood Deer Velvet Pills Energy Pills,침향녹용원기환,Mono Pharm Korea,모노팜코리아,기타가공품,20260917,2026,20260924,아니오,O,RAW,,,18,,,,NO_SALE
