@@ -657,7 +657,7 @@
 
     <footer>
       <span>Read-only reference summary compiled using AI agents from official public sources. Figures and rules should be verified against the linked primary documents; summaries are provided for convenience and copyright remains with each original publisher. To report an error or request a correction, use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfxTM9m0z9mQg0N0YyhBhwkYspocXKx-yHQdFEeU7X7DZFDFA/viewform" target="_blank" rel="noopener noreferrer">feedback form</a>.</span>
-      <span id="missingLegend">Markers: — blank value · n/a not included/applicable</span> <span id="versionFooter">VKH r17</span>
+      <span id="missingLegend">Markers: — blank value · n/a not included/applicable</span> <span id="versionFooter">VKH r19</span>
     </footer>
   </div>
 
@@ -673,13 +673,17 @@
       const FALLBACK_SOURCE = 'Source: see agency listing in About';
       const FALLBACK_AUTO_INGEST = 'Auto-ingest status: not tracked in this snapshot';
       const FX_800_NOTE = 'Fixed FX 800 KRW/NZD applied to 212/343 monetary rows (reference date TBC by owner; 0 conversion mismatches)';
-      const YBM06_STD_WARN_TEXT = 'YB-M06-STD source lineage unified to MFDS Industry Trend Statistics (Log 278, 29 Dec 2026). OBS-0183 (2022) retained at 2,495 (KRW 100M) with internal MFDS discrepancy footnote (Table 6-2-1 p.406 = 245,495M vs Table 6-3-16 p.432 = 249,495M).';
+      const YBM06_STD_WARN_TEXT = 'YB-M06 lineage unified: Observations for EQ/HERB/PREP/TTL use SRC-KMY (aligned to Series_Index and Korean Medicine Yearbook); YB-M06-STD uses SRC-MFDS-IND (MFDS Industry Trend Statistics; Table 6-2-1 re-printed in KMY); YB-M06-GINS uses SRC-MAFRA-INSAM. OBS-0183 (2022) retained at 2,495 (KRW 100M) with internal MFDS discrepancy footnote (Table 6-2-1 p.406 = 245,495M vs Table 6-3-16 p.432 = 249,495M).';
       const YBM06_STD_OBS_IDS = { 'OBS-0181': true, 'OBS-0182': true, 'OBS-0183': true, 'OBS-0184': true, 'OBS-0185': true };
       const DEERPOP_NOTE_TEXT = 'YB-X01-DEERPOP (2015–2024): head counts from MAFRA 2024 Other Livestock Statistics; 2024 records 19,054 head across 890 farms.';
       const QIA_P2_NOTE = 'Two source rows show events=1 with kg=0.0 due to rounding (2023-07 China Frozen; 2026-08 Australia Dried).';
       const CN_P2_NOTE = 'Two Hong Kong SAR export rows show extreme unit prices (2021-02: US$4,050/kg; 2022-10: US$2,997.55/kg); 2017 import average price stepped up from US$19.35 to US$58.79/kg.';
       const YB_P2_NOTE = 'YB-M11-ANIMAL switches Value_Native unit from KRW 1,000 (2018–2019) to KRW 100M (2020–2025); Value_KRW and Value_NZD are normalised and verified. Data_Quality D-23 remains blocked awaiting the KMY 2025 release.';
-      const NZ_PARTIAL_NOTE = 'Partial sum of 5 whitelisted destinations (annual understatement ~2.6–4.0% vs total exports; 6 non-whitelist rows held pending raw Stats NZ CSV reload). Note: 7 powder rows in 2026-06–2026-11 (3,618 kg, NZD 207,037) are flagged under HS 0511990035 (other animal products, deer) rather than HS 0507900038 pending Stats NZ CSV reload.';
+      const NZ_PARTIAL_NOTE = 'Partial sum of 5 whitelisted destinations (annual understatement ~2.6–4.0% vs total exports; 6 non-whitelist rows held pending raw Stats NZ CSV reload). Note: 7 powder rows in 2026-06–2026-11 (3,618 kg, NZD 207,037) are flagged as suspected HS misclassification (HS 0511990035 vs 0507900038) and remain unverified pending raw Stats NZ CSV reload — do not include them in totals.';
+      const KCS_P1_P2_NOTE = 'HS10 scope covers 0507901110 and 0507901190 only (excludes deer horn/antler-adjacent codes outside these two headings). Values are reported in US$ thousand, so 29 rows round to 0. Unconfirmed outlier: 2026-08 records 13 kg total (New Zealand: 9 kg + 4 kg) pending official KCS verification.';
+      const PRODUCTS_CONTENT_NOTE = 'Velvet_Content_Pct mixes two incompatible bases (inner_share: 5 rows; product_share: 18 rows; 23/4,905 populated) — always read Content_Basis alongside the percentage and do not sum or directly compare across bases.';
+      const VPR0235_RECALL_NOTE = 'Recall notice: VPR-0235 (Cheongseongnokyangbotang) is flagged Production_Ended=Yes following a recall review (Analyst_Notes not publicly exported); verify final recall closure on Food Safety Korea.';
+      const NEWS_SUMMARY_POLICY_NOTE = 'Desk policy: concise English summaries (1–2 lines with source link) are provided for the 10 most recent displayed articles only; older items link directly to their original sources.';
 
       const DATASETS = [
         {
@@ -691,7 +695,7 @@
           question: 'What velvet products are registered in Korea?',
           agency: 'Ministry of Food and Drug Safety (MFDS) — product register',
           unit: 'registrations (count)',
-          caveat: 'Ministry of Food and Drug Safety (MFDS) product registrations; includes original equipment manufacturer (OEM / private-label) products; product origin is not verified in this register (0% verified). Cells marked n/a indicate fields not included in this snapshot; — indicates a blank value. Velvet_Form is a heuristic classification from product/ingredient wording (extract, concentrate, powder, raw, fermented) and may differ from processing method. Velvet_Content_Pct mixes inner_share (5 rows) and product_share (18 rows; 23/4,905 populated) — always read Content_Basis alongside the percentage. Status is blank on 90.4% of rows (4,432/4,905) and CHNG_DT is blank on 716 HFF rows; Brand_Group is blank across all 4,905 rows and omitted from JSON exports.',
+          caveat: 'Ministry of Food and Drug Safety (MFDS) product registrations; includes original equipment manufacturer (OEM / private-label) products; product origin is not verified in this register (0% verified). Cells marked n/a indicate fields not included in this snapshot; — indicates a blank value. Velvet_Form is a heuristic classification from product/ingredient wording (extract, concentrate, powder, raw, fermented) and may differ from processing method. ' + PRODUCTS_CONTENT_NOTE + ' ' + VPR0235_RECALL_NOTE + ' Status is blank on 90.4% of rows (4,432/4,905) and CHNG_DT is blank on 716 HFF rows; Brand_Group is blank across all 4,905 rows and omitted from JSON exports.',
           meaning: 'Counts registered products rather than verified New Zealand origin. Private-label (OEM) products are included.',
           defaultSortField: 'CHNG_DT',
           tieBreak: [{ field: 'Registry_ID', type: 'id' }],
@@ -758,7 +762,7 @@
           question: 'What cleared Korean customs last month?',
           agency: 'Korea Customs Service (KCS)',
           unit: 'weight (kg); value (US$ thousand)',
-          caveat: 'Korea Customs Service (KCS) customs statistics: import weight (kg) and value (US$ thousand); all origins combined.',
+          caveat: 'Korea Customs Service (KCS) customs statistics: import weight (kg) and value (US$ thousand); all origins combined. ' + KCS_P1_P2_NOTE,
           meaning: 'Reflects customs clearance by country of origin. Values are reported in thousand US dollars.',
           defaultSortField: 'year_month',
           tieBreak: [
@@ -1107,11 +1111,40 @@
         return false;
       }
 
+      function isNzMisclassifiedPowderRow(row) {
+        if (!row) return false;
+        const ym = String(row.year_month || '').trim();
+        const pl = String(row.product_line || '').trim().toLowerCase();
+        const hs = String(row.hs10 || row.hs_code || '').trim();
+        const note = String(row.audit_note_hs10 || '').trim().toUpperCase();
+        if (pl !== 'powder' || ym < '2026-06' || ym > '2026-11') return false;
+        if (note) return note.indexOf('0511990035') !== -1;
+        if (hs) return hs === '0511990035';
+        return true;
+      }
+
+      function flagNzStatsMisclassifiedRows(rows) {
+        const flagged = [];
+        const clean = [];
+        for (let i = 0; i < (rows || []).length; i++) {
+          if (isNzMisclassifiedPowderRow(rows[i])) flagged.push(rows[i]);
+          else clean.push(rows[i]);
+        }
+        return { flagged: flagged, clean: clean };
+      }
+
       function renderDatasetCaveat(ds, tm) {
         if (ds.key === 'news_curation') return renderNewsCaveat(ds, tm);
         if (ds.key === 'yearbook_observations') return ds.caveat.indexOf(YB_P2_NOTE) === -1 ? ds.caveat + ' ' + YB_P2_NOTE : ds.caveat;
         const base = (tm && tm.caveat) ? String(tm.caveat) : ds.caveat;
         if (ds.key === 'stats_nz_monthly') return ds.caveat;
+        if (ds.key === 'stats_kcs_monthly') return base.indexOf(KCS_P1_P2_NOTE) === -1 ? base + ' ' + KCS_P1_P2_NOTE : base;
+        if (ds.key === 'products') {
+          let out = base;
+          if (out.indexOf('do not sum or directly compare across bases') === -1) out += ' ' + PRODUCTS_CONTENT_NOTE;
+          if (out.indexOf('VPR-0235') === -1) out += ' ' + VPR0235_RECALL_NOTE;
+          return out;
+        }
         if (ds.key === 'stats_qia_monthly') return base.indexOf(QIA_P2_NOTE) === -1 ? base + ' ' + QIA_P2_NOTE : base;
         if (ds.key === 'stats_cn_monthly') return base.indexOf(CN_P2_NOTE) === -1 ? base + ' ' + CN_P2_NOTE : base;
         if (ds.key === 'yearbook_series') {
@@ -1576,6 +1609,9 @@
           GLOSSARY_TERMS: GLOSSARY_TERMS,
           GLOSSARY_TECHNICAL_REFS: GLOSSARY_TECHNICAL_REFS,
           NEWS_LATEST_10_SUMMARIES: NEWS_LATEST_10_SUMMARIES,
+          isNzMisclassifiedPowderRow: isNzMisclassifiedPowderRow,
+          flagNzStatsMisclassifiedRows: flagNzStatsMisclassifiedRows,
+          renderNewsCaveat: renderNewsCaveat,
           filterNewsDisplayRows: filterNewsDisplayRows,
           formatMatchCount: formatMatchCount,
           buildTabSummaryLine: buildTabSummaryLine,
@@ -1703,7 +1739,7 @@
               if (!Object.prototype.hasOwnProperty.call(sample, vis[i].field)) missingCols++;
             }
           }
-          limitNote = (missingCols > 0 ? missingCols + ' field(s) not in snapshot (n/a)' : 'Coverage not yet tracked') + ' · origin not verified (0%)';
+          limitNote = (missingCols > 0 ? missingCols + ' field(s) not in snapshot (n/a)' : 'Coverage not yet tracked') + ' · origin not verified (0%) · content bases incompatible (inner 5 vs product 18) · VPR-0235 recall-flagged';
         } else if (ds.key === 'news_curation') {
           let emptySummary = 0;
           let emptyPillar = 0;
@@ -1714,7 +1750,7 @@
           }
           const sumPct = rows.length ? Math.round((emptySummary / rows.length) * 100) : 0;
           const pilPct = rows.length ? Math.round((emptyPillar / rows.length) * 100) : 0;
-          limitNote = 'Blank rates: Summary_EN ' + sumPct + '%, Pillar ' + pilPct + '% · auto-ingest not yet tracked';
+          limitNote = 'Blank rates: Summary_EN ' + sumPct + '% (10 most recent displayed items summarised by Desk policy), Pillar ' + pilPct + '% · auto-ingest not yet tracked';
           if (extraInfo && extraInfo.excludedCount > 0) {
             limitNote += ' · View: ' + rows.length.toLocaleString('en-NZ') + ' shown · ' + extraInfo.excludedCount.toLocaleString('en-NZ') + ' excluded';
           }
@@ -1732,7 +1768,10 @@
           }
           limitNote = 'Coverage not yet tracked · ' + noUrl + ' row(s) without public URL';
         } else if (ds.key === 'stats_nz_monthly') {
-          limitNote = 'FOB NZ$ · partial sum of 5 whitelisted destinations (7 powder rows flagged HS 0511990035)';
+          const nzFlag = flagNzStatsMisclassifiedRows(rows);
+          limitNote = 'FOB NZ$ · partial sum of 5 whitelisted destinations (' + nzFlag.flagged.length + ' powder row(s) flagged HS 0511990035 vs 0507900038, unverified — do not include in totals)';
+        } else if (ds.key === 'stats_kcs_monthly') {
+          limitNote = 'All origins combined · HS10 0507901110/1190 only · 29 rows round to US$0 · 2026-08 13 kg outlier unconfirmed';
         } else {
           limitNote = 'All origins combined';
         }
@@ -1861,11 +1900,12 @@
 
       function renderNewsCaveat(ds, tm) {
         if (tm && tm.exclusion_counts && typeof tm.exclusion_counts.excluded_rows === 'number' && typeof tm.exclusion_counts.source_rows === 'number' && tm.caveat) {
-          return String(tm.caveat)
+          const out = String(tm.caveat)
             .replace(/\{excluded_rows\}/g, tm.exclusion_counts.excluded_rows.toLocaleString('en-NZ'))
             .replace(/\{source_rows\}/g, tm.exclusion_counts.source_rows.toLocaleString('en-NZ'));
+          return out.indexOf('10 most recent displayed articles only') === -1 ? out + ' ' + NEWS_SUMMARY_POLICY_NOTE : out;
         }
-        return ds.caveat;
+        return ds.caveat.indexOf('10 most recent displayed articles only') === -1 ? ds.caveat + ' ' + NEWS_SUMMARY_POLICY_NOTE : ds.caveat;
       }
 
       function renderDatasetMeta(ds, extraInfo) {
@@ -2356,13 +2396,13 @@
             ? state.meta.total_rows.toLocaleString('en-NZ') + ' records'
             : 'Not available';
           el.metaSummary.textContent = 'Snapshot ' + ver + ' · Updated ' + gen + ' · ' + total;
-          el.versionFooter.textContent = 'VKH r17';
+          el.versionFooter.textContent = 'VKH r19';
           if (state.meta.version) el.versionFooter.title = 'Data snapshot: ' + state.meta.version;
         } catch (err) {
           console.error('VKH metadata load failed:', err);
           state.meta = null;
           el.metaSummary.textContent = 'VKH · snapshot metadata unavailable';
-          el.versionFooter.textContent = 'VKH r17';
+          el.versionFooter.textContent = 'VKH r19';
         }
       }
 
