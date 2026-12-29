@@ -386,14 +386,22 @@
       border-bottom: 1px solid var(--line);
       vertical-align: top;
       max-width: 340px;
-      word-break: keep-all;
-      overflow-wrap: break-word;
+      word-break: normal;
+      overflow-wrap: anywhere;
     }
 
     tbody td.col-text {
       white-space: normal;
-      word-break: keep-all;
-      overflow-wrap: break-word;
+      word-break: normal;
+      overflow-wrap: anywhere;
+      min-width: 140px;
+      max-width: 280px;
+    }
+
+    .cell-wrap {
+      white-space: normal;
+      word-break: normal;
+      overflow-wrap: anywhere;
       min-width: 140px;
       max-width: 280px;
     }
@@ -530,6 +538,7 @@
       .caveat-toggle { display: inline-flex; margin-bottom: 4px; }
       .caveat-body.collapsed { display: none; }
       tbody td.col-text { min-width: 130px; max-width: 200px; }
+      .cell-wrap { min-width: 130px; max-width: 200px; }
       tbody td.col-url { max-width: 180px; }
       thead th { max-width: 200px; }
       thead th.col-num, thead th.col-date, thead th.col-year, thead th.col-id { max-width: none; }
@@ -648,7 +657,7 @@
 
     <footer>
       <span>Read-only reference summary compiled using AI agents from official public sources. Figures and rules should be verified against the linked primary documents; summaries are provided for convenience and copyright remains with each original publisher. To report an error or request a correction, use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfxTM9m0z9mQg0N0YyhBhwkYspocXKx-yHQdFEeU7X7DZFDFA/viewform" target="_blank" rel="noopener noreferrer">feedback form</a>.</span>
-      <span id="versionFooter">VKH</span>
+      <span id="missingLegend">Markers: — blank value · n/a not included/applicable</span> <span id="versionFooter">VKH r15</span>
     </footer>
   </div>
 
@@ -663,9 +672,10 @@
       const FALLBACK_DATA_THROUGH = 'Data through: not recorded in snapshot metadata';
       const FALLBACK_SOURCE = 'Source: see agency listing in About';
       const FALLBACK_AUTO_INGEST = 'Auto-ingest status: not tracked in this snapshot';
-      const FX_800_NOTE = 'Fixed FX 800 KRW/NZD applied to 212/343 monetary rows; reference date pending owner confirmation';
-      const YBM06_STD_WARN_TEXT = 'Source lineage reconciliation pending (Ministry of Food and Drug Safety (MFDS) vs Korea Institute of Oriental Medicine (KIOM) workbook; 2022 value 2,495 vs MFDS 2,454.95); do not cite as final until owner confirms';
+      const FX_800_NOTE = 'Fixed FX 800 KRW/NZD applied to 212/343 monetary rows (reference date TBC by owner; 0 conversion mismatches)';
+      const YBM06_STD_WARN_TEXT = 'YB-M06-STD source lineage unified to MFDS Industry Trend Statistics (Log 278, 29 Dec 2026). OBS-0183 (2022) retained at 2,495 (KRW 100M) with internal MFDS discrepancy footnote (Table 6-2-1 p.406 = 245,495M vs Table 6-3-16 p.432 = 249,495M).';
       const YBM06_STD_OBS_IDS = { 'OBS-0181': true, 'OBS-0182': true, 'OBS-0183': true, 'OBS-0184': true, 'OBS-0185': true };
+      const DEERPOP_NOTE_TEXT = 'YB-X01-DEERPOP (2015–2024): head counts from MAFRA 2024 Other Livestock Statistics; 2024 records 19,054 head across 890 farms.';
 
       const DATASETS = [
         {
@@ -858,7 +868,7 @@
           question: 'Which annual velvet series exist, and how far do they run?',
           agency: 'Source publications: Ministry of Food and Drug Safety (MFDS) Food and Drug Statistical Yearbook; Korean Medicine Yearbook; Animal and Plant Quarantine Agency (QIA) inspection statistics; Korea Institute of Oriental Medicine (KIOM) survey; Ministry of Agriculture, Food and Rural Affairs (MAFRA) livestock statistics',
           unit: 'per series (display unit)',
-          caveat: 'Annual series index; each series cites its issuing publication and unit; coverage and last year differ by series. Note (verification pending): two medicinal reference series list 2024 as their last year in the series index while Yearbook Observations already includes 2025 rows from newer annual releases. Values are shown as recorded pending source reconciliation. ' + YBM06_STD_WARN_TEXT + '.',
+          caveat: 'Annual series index; each series cites its issuing publication and unit; coverage and last year differ by series. Note (verification pending): two medicinal reference series list 2024 as their last year in the series index while Yearbook Observations already includes 2025 rows from newer annual releases. ' + YBM06_STD_WARN_TEXT + ' ' + DEERPOP_NOTE_TEXT,
           meaning: 'This tab catalogues annual series definitions. Actual annual values are in Yearbook Observations.',
           defaultSortField: 'Last_Year',
           tieBreak: [{ field: 'Series_ID', type: 'id' }],
@@ -889,8 +899,8 @@
           question: 'What are the annual values for each series?',
           agency: 'Source publications: Ministry of Food and Drug Safety (MFDS) Food and Drug Statistical Yearbook; Korean Medicine Yearbook; Animal and Plant Quarantine Agency (QIA) inspection statistics; Korea Institute of Oriental Medicine (KIOM) survey; Ministry of Agriculture, Food and Rural Affairs (MAFRA) livestock statistics',
           unit: 'native unit; KRW; NZ$ (fixed FX 800)',
-          caveat: 'Annual observations from the cited source publications. ' + FX_800_NOTE + '. Rows without a KRW or NZ$ conversion show —. ' + YBM06_STD_WARN_TEXT + '.',
-          meaning: 'Each row holds one annual observation. ' + FX_800_NOTE + '. ' + YBM06_STD_WARN_TEXT + '.',
+          caveat: 'Annual observations from the cited source publications. ' + FX_800_NOTE + '. Rows without a KRW or NZ$ conversion show —. ' + YBM06_STD_WARN_TEXT + ' ' + DEERPOP_NOTE_TEXT,
+          meaning: 'Each row holds one annual observation. ' + FX_800_NOTE + '. ' + YBM06_STD_WARN_TEXT + ' ' + DEERPOP_NOTE_TEXT,
           defaultSortField: 'Year',
           tieBreak: [{ field: 'Series_ID', type: 'id' }],
           columns: [
@@ -957,7 +967,7 @@
         { key: 'ORIGIN_VERIFIED', term: 'Origin_Verified', def: 'Internal product origin verification flag (0% populated in this snapshot; formal verification procedure not yet defined).' },
         { key: 'SOURCE_TIER', term: 'Source_Tier', def: 'Internal news outlet grouping (tiers 1–4; distribution across 728 rows: Tier 1: 23, Tier 2: 108, Tier 3: 549, Tier 4: 48). Not an external rating.' },
         { key: 'CAN_AGGREGATE', term: 'Can_Aggregate', def: 'Internal flag marking whether a series may be summed with others (yes: 20, no: 12) to prevent double-counting or mixed units.' },
-        { key: 'STATUS', term: 'Status values', def: 'Legacy workflow codes (NO_SALE, NA_B2B, SALE_FOUND_NO_CONTENT, PENDING, CONTENT_CAPTURED) absent from the current published JSON tables.' },
+        { key: 'STATUS', term: 'Status values', def: 'Active enrichment workflow codes in the master Products spreadsheet (NO_SALE: 174, NA_B2B: 128, SALE_FOUND_NO_CONTENT: 109, PENDING: 39, CONTENT_CAPTURED: 23; 4,432 blank). Omitted from the public JSON snapshot.' },
         { key: 'PANEL_REF', term: 'Panel_Ref', def: 'Internal panel grouping codes (M01–M12, X01) linking annual series to display labels.' },
         { key: 'SOURCE_ID', term: 'Source_ID (SRC-*)', def: 'Internal publication identifiers retained in CSV exports and source tables to trace rows back to the issuing agency publication.' }
       ];
@@ -966,13 +976,13 @@
         '722': 'Ministry of Food and Drug Safety (MFDS) cited 38 businesses (~KRW 16.7 billion, 386,000 boxes) for deceptive fertility-related food advertising during Nov–Dec 2026 inspections.',
         '721': 'National Institute of Animal Science developed 22 SNP genetic markers distinguishing elk, red deer, and sika deer with 100% accuracy across validation samples to curb velvet origin fraud.',
         '723': 'Ministry of Food and Drug Safety (MFDS) published results of its 3rd 2026 Health Functional Food Deliberation Committee covering individually recognised ingredient applications and safety review revisions (title-only).',
-        '724': 'Recall notice issued for imported health functional food Saw Palmetto Strong M due to vitamin B6 content falling 25% below specification (title-only).',
+        '724': 'Recall notice issued for imported health functional food Saw Palmetto Strong M: vitamin B6 measured at 25% of the labelled amount (1.5 mg; standard: 80–150%), Class 3 recall.',
         '726': 'Korea Food Safety Information Service published Vigilinfo 2026, its annual report on health functional food adverse-event information (title-only).',
-        '701': 'Korea Ginseng Corporation launched Red Ginseng 100% Stick (2 g powder sticks of six-year root, 14 Dec 2026); red ginseng health functional food purchases totalled KRW 931.5 billion (market share 25.9% to 15.2%).',
         '705': 'Ministry of Food and Drug Safety (MFDS) YouTube channel roundup of 10 uploads in week 2 of December 2026 covering ICMRA, medical-device advertising, import quarantine, and narcotics (title-only).',
         '706': 'Yakssook YouTube channel roundup of 15 videos in week 2 of December 2026 covering medication guidance, health shorts, and pharmacist service awards (title-only).',
         '709': 'Yutong-eui-sin, Beef + Lamb New Zealand (B+LNZ), and Park Boo-eui Consumer YouTube roundup of 5 uploads in week 2 of December 2026 (title-only).',
-        '711': 'Akom News week 2 December 2026 roundup of Korean medicine association, volunteer, and column articles (items 69277–69301) (title-only).'
+        '727': 'Ashwagandha extract flagged for 2027 MFDS functional-ingredient re-evaluation (no domestic liver-toxicity reports noted to date; title-only).',
+        '725': 'Mountain River signed an MoU with Shanghai Donghao Lansheng (China) for venison ready-meal/hotpot cuts distribution (volume and price undisclosed).'
       };
 
       function escapeHtml(val) {
@@ -1097,8 +1107,11 @@
         if (ds.key === 'news_curation') return renderNewsCaveat(ds, tm);
         if (ds.key === 'yearbook_observations') return ds.caveat;
         const base = (tm && tm.caveat) ? String(tm.caveat) : ds.caveat;
-        if (ds.key === 'yearbook_series' && base.indexOf(YBM06_STD_WARN_TEXT) === -1) {
-          return base + ' ' + YBM06_STD_WARN_TEXT + '.';
+        if (ds.key === 'yearbook_series') {
+          let out = base;
+          if (out.indexOf(YBM06_STD_WARN_TEXT) === -1) out += ' ' + YBM06_STD_WARN_TEXT;
+          if (out.indexOf(DEERPOP_NOTE_TEXT) === -1) out += ' ' + DEERPOP_NOTE_TEXT;
+          return out;
         }
         return base;
       }
@@ -1114,7 +1127,7 @@
           const cid = String(r && r.cluster_id !== undefined && r.cluster_id !== null ? r.cluster_id : '').trim();
           const title = String(r && r.rep_title ? r.rep_title : '');
           const outlet = String(r && r.Outlet ? r.Outlet : '').trim();
-          if (cid === '728' || /RSS\s*수집\s*잡음\s*묶음/.test(title) || outlet === 'Multiple RSS') {
+          if (cid === '728' || cid === '711' || cid === '713' || cid === '714' || /RSS\s*수집\s*잡음\s*묶음/.test(title) || outlet === 'Multiple RSS') {
             hiddenNoise++;
             hiddenItems.push({
               cluster_id: cid || '—',
@@ -1700,9 +1713,9 @@
         } else if (ds.key === 'stats_cn_monthly') {
           limitNote = 'HS8 05079090 includes non-velvet animal parts';
         } else if (ds.key === 'yearbook_series') {
-          limitNote = YBM06_STD_WARN_TEXT;
+          limitNote = YBM06_STD_WARN_TEXT + ' ' + DEERPOP_NOTE_TEXT;
         } else if (ds.key === 'yearbook_observations') {
-          limitNote = FX_800_NOTE + ' · ' + YBM06_STD_WARN_TEXT;
+          limitNote = FX_800_NOTE + ' · ' + YBM06_STD_WARN_TEXT + ' ' + DEERPOP_NOTE_TEXT;
         } else if (ds.key === 'regulations') {
           let noUrl = 0;
           for (let i = 0; i < rows.length; i++) {
@@ -2065,11 +2078,14 @@
             }
 
             if (colIdx === 0 && isYbM06StdWarnRow(ds.key, r)) {
-              cellHtml += ' <span class="badge badge-warn" title="' + escapeHtml(YBM06_STD_WARN_TEXT) + '" aria-label="' + escapeHtml(YBM06_STD_WARN_TEXT) + '">Lineage pending</span>';
+              cellHtml += ' <span class="badge badge-warn" title="' + escapeHtml(YBM06_STD_WARN_TEXT) + '" aria-label="' + escapeHtml(YBM06_STD_WARN_TEXT) + '">Lineage note</span>';
             }
             if (colIdx === 0 && query && item.matchedLabel) {
               const matchTip = 'Matched in: ' + item.matchedLabel;
               cellHtml += ' <span class="match-tag" title="' + escapeHtml(matchTip) + '" aria-label="' + escapeHtml(matchTip) + '">Match</span>';
+            }
+            if (c.type === 'text') {
+              cellHtml = '<div class="cell-wrap">' + cellHtml + '</div>';
             }
             return '<td' + tdClass + '>' + cellHtml + '</td>';
           }).join('') + '</tr>';
@@ -2332,12 +2348,13 @@
             ? state.meta.total_rows.toLocaleString('en-NZ') + ' records'
             : 'Not available';
           el.metaSummary.textContent = 'Snapshot ' + ver + ' · Updated ' + gen + ' · ' + total;
-          el.versionFooter.textContent = state.meta.version ? 'VKH ' + state.meta.version : 'VKH';
+          el.versionFooter.textContent = 'VKH r15';
+          if (state.meta.version) el.versionFooter.title = 'Data snapshot: ' + state.meta.version;
         } catch (err) {
           console.error('VKH metadata load failed:', err);
           state.meta = null;
           el.metaSummary.textContent = 'VKH · snapshot metadata unavailable';
-          el.versionFooter.textContent = 'VKH';
+          el.versionFooter.textContent = 'VKH r15';
         }
       }
 

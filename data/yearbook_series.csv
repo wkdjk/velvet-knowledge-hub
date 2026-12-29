@@ -30,4 +30,4 @@ YB-M10-RG,10,M10,"Red ginseng, sales value",홍삼,Red ginseng,KRW 100M,NZD,KRW_
 YB-M10-VITMIN,10,M10,"Vitamin and mineral, sales value",비타민·무기질,Vitamin and mineral,KRW 100M,NZD,KRW_NOMINAL,SRC-MFDS-SYB,2014,2025,current,observed,yes
 YB-M11-ANIMAL,11,M11,"Animal-based processed food, total sales value",동물성가공식품류 합계,Total,"KRW 1,000 / KRW 100M",NZD,KRW_NOMINAL,SRC-MFDS-SYB,2018,2025,current,observed,no
 YB-M12-LEADER,12,M12,"Market leader, sales value",한국인삼공사 녹용 라인,Market leader,"KRW 1,000",NZD,KRW_NOMINAL,SRC-MFDS-SYB,2018,2025,current,observed,no
-YB-X01-DEERPOP,0,X01,Korea farm deer population,사슴 사육 두수,Deer population,count,Head,HEAD,SRC-MAFRA,2015,2024,context only,observed,yes
+YB-X01-DEERPOP,0,X01,Korea farm deer population,사슴 사육 마리수(두수),Deer population,count,Head,HEAD,SRC-MAFRA,2015,2024,context only,observed,yes
