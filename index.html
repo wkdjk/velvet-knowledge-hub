@@ -657,7 +657,7 @@
 
     <footer>
       <span>Read-only reference summary compiled using AI agents from official public sources. Figures and rules should be verified against the linked primary documents; summaries are provided for convenience and copyright remains with each original publisher. To report an error or request a correction, use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfxTM9m0z9mQg0N0YyhBhwkYspocXKx-yHQdFEeU7X7DZFDFA/viewform" target="_blank" rel="noopener noreferrer">feedback form</a>.</span>
-      <span id="missingLegend">Markers: — blank value · n/a not included/applicable</span> <span id="versionFooter">VKH r19</span>
+      <span id="missingLegend">Markers: — blank value · n/a not included/applicable</span> <span id="versionFooter">VKH r20</span>
     </footer>
   </div>
 
@@ -975,7 +975,7 @@
         { key: 'ORIGIN_VERIFIED', term: 'Origin_Verified', def: 'Internal product origin verification flag (0% populated in this snapshot; formal verification procedure not yet defined).' },
         { key: 'SOURCE_TIER', term: 'Source_Tier', def: 'Internal news outlet grouping (tiers 1–4; distribution across 728 rows: Tier 1: 23, Tier 2: 108, Tier 3: 549, Tier 4: 48). Not an external rating.' },
         { key: 'CAN_AGGREGATE', term: 'Can_Aggregate', def: 'Internal flag marking whether a series may be summed with others (yes: 20, no: 12) to prevent double-counting or mixed units.' },
-        { key: 'STATUS', term: 'Status values', def: 'Active enrichment workflow codes in the master Products spreadsheet (NO_SALE: 174, NA_B2B: 128, SALE_FOUND_NO_CONTENT: 109, PENDING: 39, CONTENT_CAPTURED: 23; 4,432 blank). Omitted from the public JSON snapshot.' },
+        { key: 'STATUS', term: 'Status values', def: 'Active enrichment workflow codes in the master Products spreadsheet (NO_SALE: 174, NA_B2B: 128, SALE_FOUND_NO_CONTENT: 109, PENDING: 39, CONTENT_CAPTURED: 23; 4,432 blank). Included in the public JSON snapshot on 473 rows (blank on the remaining 4,432).' },
         { key: 'PANEL_REF', term: 'Panel_Ref', def: 'Internal panel grouping codes (M01–M12, X01) linking annual series to display labels.' },
         { key: 'SOURCE_ID', term: 'Source_ID (SRC-*)', def: 'Internal publication identifiers retained in CSV exports and source tables to trace rows back to the issuing agency publication.' }
       ];
@@ -2396,13 +2396,13 @@
             ? state.meta.total_rows.toLocaleString('en-NZ') + ' records'
             : 'Not available';
           el.metaSummary.textContent = 'Snapshot ' + ver + ' · Updated ' + gen + ' · ' + total;
-          el.versionFooter.textContent = 'VKH r19';
+          el.versionFooter.textContent = 'VKH r20';
           if (state.meta.version) el.versionFooter.title = 'Data snapshot: ' + state.meta.version;
         } catch (err) {
           console.error('VKH metadata load failed:', err);
           state.meta = null;
           el.metaSummary.textContent = 'VKH · snapshot metadata unavailable';
-          el.versionFooter.textContent = 'VKH r19';
+          el.versionFooter.textContent = 'VKH r20';
         }
       }
 
