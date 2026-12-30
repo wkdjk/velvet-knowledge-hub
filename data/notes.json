@@ -1,0 +1,154 @@
+{
+  "schema_version": "2.2.0-bundleA-r3",
+  "updated_at_kst": "2026-12-30T07:05:00+09:00",
+  "exporter_policy": "read_only_never_overwrite",
+  "fallback_message_en": "Scope notes are temporarily unavailable. Please refer to the source agency notes and Glossary.",
+  "notes": [
+    {
+      "id": "nz_hs0511990035_caution",
+      "dataset": "stats_nz_monthly",
+      "applies_to": [
+        "stats_nz_monthly"
+      ],
+      "tier": "top_warning",
+      "text_en": "Partial sum of 5 whitelisted destinations (annual understatement ~2.6–4.0% vs total exports; 6 non-whitelist rows held pending raw Stats NZ CSV reload). Caution: {flagged_powder_rows} powder rows in {flagged_powder_period} ({flagged_powder_kg} kg, NZD {flagged_powder_fob_nzd}) match Stats NZ Infoshare HS {flagged_hs_code} (official wording: \"{official_code_name}\"; final for Jun/Aug, provisional for Sep–Nov). Official wording does not prove velvet powder vs {canonical_hs_code}; linked per {owner_mapping_date} owner decision — do not include in totals.",
+      "as_of": "2026-12-30",
+      "source_ref": "Log_N Row 13 (VKH-NZ-VERIFY-1230); Log 383; Stats NZ Infoshare",
+      "active": true
+    },
+    {
+      "id": "kcs_2026_08_outlier",
+      "dataset": "stats_kcs_monthly",
+      "applies_to": [
+        "stats_kcs_monthly"
+      ],
+      "tier": "top_warning",
+      "text_en": "Unconfirmed outlier: {outlier_period} individual raw rows match VKH CSV (New Zealand: {outlier_nz_1110_kg} kg + {outlier_nz_1190_kg} kg = {outlier_total_kg} kg), whereas the KCS raw table total reports {outlier_raw_total_kg} kg — discrepancy pending official KCS verification.",
+      "as_of": "2026-12-30",
+      "source_ref": "Log_N Row 12 (VKH-KCS-NZ-VERIFY-1229); Log 383",
+      "active": true
+    },
+    {
+      "id": "products_content_basis",
+      "dataset": "products",
+      "applies_to": [
+        "products"
+      ],
+      "tier": "top_warning",
+      "text_en": "Velvet_Content_Pct mixes two incompatible bases (inner_share: {content_inner_rows} rows; product_share: {content_product_rows} rows; {content_populated_rows}/{row_count} populated) — always read Content_Basis alongside the percentage and do not sum or directly compare across bases.",
+      "as_of": "2026-12-30",
+      "source_ref": "Velvet-Products-Master / VKH-R4-FIX-BUILD-1229",
+      "active": true
+    },
+    {
+      "id": "yb_fx_800",
+      "dataset": "yearbook_observations",
+      "applies_to": [
+        "yearbook_observations"
+      ],
+      "tier": "scope_note",
+      "text_en": "Fixed FX {fx_rate_krw_per_nzd} KRW/NZD applied to {fx_converted_rows}/{row_count} monetary rows (reference date TBC by owner; 0 conversion mismatches).",
+      "as_of": "2026-12-30",
+      "source_ref": "Velvet-Yearbook-Master / Observations",
+      "active": true
+    },
+    {
+      "id": "yb_m06_lineage",
+      "dataset": "yearbook_series",
+      "applies_to": [
+        "yearbook_series",
+        "yearbook_observations"
+      ],
+      "tier": "scope_note",
+      "text_en": "YB-M06 lineage unified: Observations for EQ/HERB/PREP/TTL use SRC-KMY; YB-M06-STD uses {std_2024_source} through 2024 and {obs_0342_source} for {obs_0342_year} (OBS-0342 exception); YB-M06-GINS uses SRC-MAFRA-INSAM. OBS-0183 (2022) retained at {obs_0183_value} (KRW 100M) with internal MFDS discrepancy footnote (Table 6-2-1 p.406 = {mfds_table_6_2_1_m}M vs Table 6-3-16 p.432 = {mfds_table_6_3_16_m}M).",
+      "as_of": "2026-12-30",
+      "source_ref": "VKH-DATA-YBM06-FIX-1229; Log 369; Log_N Row 15; Log 383",
+      "active": true
+    },
+    {
+      "id": "yb_x01_deerpop",
+      "dataset": "yearbook_series",
+      "applies_to": [
+        "yearbook_series",
+        "yearbook_observations"
+      ],
+      "tier": "scope_note",
+      "text_en": "YB-X01-DEERPOP ({deerpop_start_year}–{deerpop_end_year}): head counts from MAFRA 2024 Other Livestock Statistics; {deerpop_latest_year} records {deerpop_latest_head} head across {deerpop_latest_farms} farms.",
+      "as_of": "2026-12-30",
+      "source_ref": "MAFRA 2024 Other Livestock Statistics Table 3-1",
+      "active": true
+    },
+    {
+      "id": "qia_rounding_zero",
+      "dataset": "stats_qia_monthly",
+      "applies_to": [
+        "stats_qia_monthly"
+      ],
+      "tier": "scope_note",
+      "text_en": "{zero_kg_event_rows} source rows show events=1 with kg=0.0 due to rounding ({zero_kg_examples}).",
+      "as_of": "2026-12-30",
+      "source_ref": "Velvet-Statistics-Master / QIA_Monthly",
+      "active": true
+    },
+    {
+      "id": "cn_hk_outliers",
+      "dataset": "stats_cn_monthly",
+      "applies_to": [
+        "stats_cn_monthly"
+      ],
+      "tier": "scope_note",
+      "text_en": "HS8 05079090 ({hs8_non_velvet_rows}/{row_count}, {hs8_non_velvet_pct}%) includes non-velvet animal parts — exclude 05079090 for velvet-only totals. {hk_outlier_rows} Hong Kong SAR export rows show extreme unit prices (2021-02: US${hk_outlier_2021_02_usd_per_kg}/kg; 2022-10: US${hk_outlier_2022_10_usd_per_kg}/kg); 2017 import average price stepped up from US${import_step_2017_from} to US${import_step_2017_to}/kg.",
+      "as_of": "2026-12-30",
+      "source_ref": "Velvet-Statistics-Master / CN_Customs_Monthly",
+      "active": true
+    },
+    {
+      "id": "yb_m11_unit_d23",
+      "dataset": "yearbook_series",
+      "applies_to": [
+        "yearbook_series",
+        "yearbook_observations"
+      ],
+      "tier": "scope_note",
+      "text_en": "YB-M11-ANIMAL switches Value_Native unit from KRW 1,000 (2018–2019) to KRW 100M (2020–2025); Value_KRW and Value_NZD are normalised and verified. Data_Quality D-23 remains blocked awaiting the {d23_blocked_release} release.",
+      "as_of": "2026-12-30",
+      "source_ref": "Velvet-Yearbook-Master / Data_Quality D-23",
+      "active": true
+    },
+    {
+      "id": "kcs_hs10_rounding",
+      "dataset": "stats_kcs_monthly",
+      "applies_to": [
+        "stats_kcs_monthly"
+      ],
+      "tier": "scope_note",
+      "text_en": "HS10 scope covers {hs10_scope} only (excludes deer horn/antler-adjacent codes outside these two headings). Values are reported in US$ thousand, so {zero_usd_rows} rows round to US$0.",
+      "as_of": "2026-12-30",
+      "source_ref": "Velvet-Statistics-Master / KCS_Monthly",
+      "active": true
+    },
+    {
+      "id": "products_recall_and_news_policy",
+      "dataset": "products",
+      "applies_to": [
+        "products",
+        "news_curation"
+      ],
+      "tier": "scope_note",
+      "text_en": "Recall notice: {recall_item_id} ({recall_item_name}) is flagged Production_Ended=Yes following a recall review (verify final closure on Food Safety Korea). News display policy: concise English summaries (1–2 lines with source link) appear for the {news_summary_top_n} most recent displayed items only; older items link directly to original sources.",
+      "as_of": "2026-12-30",
+      "source_ref": "Velvet-Products-Master; Desk News policy",
+      "active": true
+    }
+  ],
+  "generated_at_kst": "2026-12-30T14:20:00+09:00",
+  "notes_policy": "read-only; never overwritten by exporter; placeholders resolve from meta.tables[note.dataset].metrics",
+  "table_5_2_d_verification": {
+    "total_placeholders": 45,
+    "live_verified": 33,
+    "tbc_source_doc": 7,
+    "tbc_owner_log": 3,
+    "policy": 1,
+    "rounding_tbc": 1
+  }
+}
