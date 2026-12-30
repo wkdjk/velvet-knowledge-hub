@@ -1,0 +1,239 @@
+# VKH Freshness Dead-Man Monitoring Workflow v3.2.6 (DRAFT — Drive text only; no logic diff vs v3.2.5)
+# Reference: Integrated Design Doc v10.2 §4.7 + Row 422/423 Block (마) (Ref_ID: VKH-OPS-REDESIGN-1230)
+# Schedule: Daily 09:00 KST (00:00 UTC)
+
+name: VKH Freshness Dead-Man Check
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # 09:00 KST daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: vkh-freshness-deadman
+  cancel-in-progress: false
+
+jobs:
+  check-freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (read-only)
+        uses: actions/checkout@v4
+
+      - name: Check data/meta.json (validity, future/NaN, pagination dedupe, auto-close on recovery)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+
+            const PINNED_FRESHNESS_DAYS = {
+              products: 35,
+              stats_qia_monthly: 45,
+              stats_kcs_monthly: 45,
+              stats_nz_monthly: 45,
+              stats_cn_monthly: 45,
+              news_curation: 14,
+              yearbook_series: 400,
+              yearbook_observations: 400,
+              regulations: 90,
+            };
+
+            function isValidYmd(y, m, d) {
+              if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+              const dt = new Date(Date.UTC(y, m - 1, d));
+              return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+            }
+
+            function periodEndYmd(val, precision) {
+              const s = String(val || '').trim();
+              if (precision === 'day') {
+                const compact = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+                if (compact) {
+                  const y = Number(compact[1]), mo = Number(compact[2]), d = Number(compact[3]);
+                  return isValidYmd(y, mo, d) ? `${compact[1]}-${compact[2]}-${compact[3]}` : '';
+                }
+                const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                if (!m || !isValidYmd(Number(m[1]), Number(m[2]), Number(m[3]))) return '';
+                return s;
+              }
+              if (precision === 'month') {
+                const m = s.match(/^(\d{4})-(\d{2})$/) || s.match(/^(\d{4})(\d{2})$/);
+                if (!m) return '';
+                const y = Number(m[1]), mo = Number(m[2]);
+                if (y < 1900 || y > 2100 || mo < 1 || mo > 12) return '';
+                const last = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+                return `${y}-${String(mo).padStart(2, '0')}-${String(last).padStart(2, '0')}`;
+              }
+              if (precision === 'year') {
+                return /^\d{4}$/.test(s) ? `${s}-12-31` : '';
+              }
+              return '';
+            }
+
+            // Paginate ALL open issues (handles 100+ issues cleanly — Block (마))
+            async function listAllOpenIssues() {
+              // Fix (나): Deduplicate strictly by issue.number to prevent canonical self-close on pagination shift.
+              const byNumber = new Map();
+              let page = 1;
+              while (true) {
+                const { data } = await github.rest.issues.listForRepo({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  state: 'open',
+                  per_page: 100,
+                  page,
+                });
+                if (!Array.isArray(data) || data.length === 0) break;
+                for (const item of data) {
+                  if (item && !item.pull_request && !byNumber.has(item.number)) {
+                    byNumber.set(item.number, item);
+                  }
+                }
+                if (data.length < 100) break;
+                page += 1;
+              }
+              return Array.from(byNumber.values());
+            }
+
+            async function upsertAlertIssue(openIssues, fingerprint, title, body, todayKst) {
+              const marker = `<!-- vkh-fingerprint:${fingerprint} -->`;
+              // Fix ⑤: Find ALL matching open issues; keep lowest-numbered canonical issue & auto-close extras.
+              const matches = openIssues
+                .filter((i) => (i.body || '').includes(marker))
+                .sort((a, b) => a.number - b.number);
+              const fullBody = `${body}\n\n${marker}`;
+              if (matches.length > 0) {
+                const canonical = matches[0];
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: canonical.number,
+                  title,
+                  body: fullBody,
+                });
+                const duplicatesClosed = [];
+                for (const dup of matches.slice(1)) {
+                  await github.rest.issues.createComment({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: dup.number,
+                    body: `Duplicate active alert merged into #${canonical.number} as of ${todayKst || 'today'} (KST). Closing duplicate automatically.`,
+                  });
+                  await github.rest.issues.update({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: dup.number,
+                    state: 'closed',
+                  });
+                  duplicatesClosed.push(dup.number);
+                }
+                return { action: 'updated', issueNumber: canonical.number, duplicatesClosed };
+              }
+              const created = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body: fullBody,
+              });
+              return { action: 'created', issueNumber: created.data.number, duplicatesClosed: [] };
+            }
+
+            async function closeResolvedIssues(openIssues, activeFingerprint, todayKst) {
+              const closed = [];
+              for (const issue of openIssues) {
+                const body = issue.body || '';
+                const isVkhAlert = body.includes('<!-- vkh-fingerprint:freshness:') || body.includes('<!-- vkh-fingerprint:meta-parse-failure -->');
+                const isActive = activeFingerprint && body.includes(`<!-- vkh-fingerprint:${activeFingerprint} -->`);
+                if (isVkhAlert && !isActive) {
+                  await github.rest.issues.createComment({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: issue.number,
+                    body: `Resolved as of ${todayKst} (KST). Closing automatically.`,
+                  });
+                  await github.rest.issues.update({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: issue.number,
+                    state: 'closed',
+                  });
+                  closed.push(issue.number);
+                }
+              }
+              return closed;
+            }
+
+            const kstNow = new Date(Date.now() + 9 * 3600 * 1000);
+            const todayKst = kstNow.toISOString().slice(0, 10);
+            const openIssues = await listAllOpenIssues();
+
+            let meta;
+            try {
+              meta = JSON.parse(fs.readFileSync('data/meta.json', 'utf8'));
+              if (!meta || typeof meta !== 'object' || !meta.tables || typeof meta.tables !== 'object') {
+                throw new Error('data/meta.json missing required tables object');
+              }
+            } catch (parseErr) {
+              await upsertAlertIssue(
+                openIssues,
+                'meta-parse-failure',
+                '[VKH Freshness Alert] data/meta.json missing or unparseable',
+                `Checked at (KST date): ${todayKst}\n\nFinding: data/meta.json could not be parsed.`,
+                todayKst
+              );
+              await closeResolvedIssues(openIssues, 'meta-parse-failure', todayKst);
+              core.setFailed(`meta.json parse failed: ${parseErr.message}`);
+              return;
+            }
+
+            const findings = [];
+            for (const [key, pinned] of Object.entries(PINNED_FRESHNESS_DAYS)) {
+              const t = meta.tables[key];
+              if (!t || !t.coverage || !t.coverage.end) {
+                findings.push(`- ${key}: missing coverage.end (threshold: ${pinned}d)`);
+                continue;
+              }
+              if (typeof t.freshness_days !== 'number' || !Number.isFinite(t.freshness_days)) {
+                findings.push(`- ${key}: missing or invalid freshness_days (pinned: ${pinned}d)`);
+              } else if (t.freshness_days > pinned) {
+                findings.push(`- ${key}: meta freshness_days (${t.freshness_days}d) looser than pinned (${pinned}d)`);
+              }
+              const endYmd = periodEndYmd(t.coverage.end, t.coverage.precision);
+              if (!endYmd) {
+                findings.push(`- ${key}: invalid coverage.end=${t.coverage.end} (precision=${t.coverage.precision})`);
+                continue;
+              }
+              const ageDays = Math.floor(
+                (new Date(`${todayKst}T00:00:00Z`).getTime() - new Date(`${endYmd}T00:00:00Z`).getTime()) / 86400000
+              );
+              if (!Number.isFinite(ageDays)) {
+                findings.push(`- ${key}: computed age is NaN for coverage.end=${t.coverage.end}`);
+              } else if (ageDays < 0) {
+                findings.push(`- ${key}: future coverage.end=${t.coverage.end} (${Math.abs(ageDays)}d ahead of ${todayKst})`);
+              } else if (ageDays > pinned) {
+                findings.push(`- ${key}: coverage.end=${t.coverage.end} age=${ageDays}d > pinned ${pinned}d`);
+              }
+            }
+
+            if (findings.length > 0) {
+              const keysAffected = findings.map((f) => f.split(':')[0].replace(/^- /, '')).sort().join(',');
+              const fp = `freshness:${keysAffected}`;
+              const title = `[VKH Freshness Alert] ${findings.length} table(s) require attention`;
+              const body = [
+                `Last checked (KST date): ${todayKst}`,
+                `Snapshot generated_at_kst: ${meta.generated_at_kst || 'unknown'}`,
+                '',
+                'Findings:',
+                ...findings,
+              ].join('\n');
+              await upsertAlertIssue(openIssues, fp, title, body, todayKst);
+              await closeResolvedIssues(openIssues, fp, todayKst);
+              core.setFailed(`Freshness dead-man check failed with ${findings.length} finding(s).`);
+            } else {
+              await closeResolvedIssues(openIssues, null, todayKst);
+              console.log(`All 9 tables valid and within pinned freshness thresholds on ${todayKst}.`);
+            }
