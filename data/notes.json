@@ -1,154 +1,414 @@
 {
-  "schema_version": "2.2.0-bundleA-r3",
-  "updated_at_kst": "2026-12-30T07:05:00+09:00",
+  "attribution_token_producers": {
+    "computed_metrics_producer": "computeTableMetrics_() in Code.gs v3.2.7-r4 (row counts, news exclusion_counts via computeNewsExclusionCounts_(), CN HK outliers, YB observations, NZ powder stats, KCS/QIA stats).",
+    "policy": "All 42 unique placeholder tokens are produced deterministically before validateNotesContract_().",
+    "policy_and_tbc_producer": "DEFAULT_TBC_POLICY_METRICS / NOTES_METRICS_OVERRIDES_JSON in Code.gs v3.2.7-r4.",
+    "token_map": {
+      "canonical_hs_code": {
+        "dataset": "stats_nz_monthly",
+        "note_id": "nz_hs0511990035_caution",
+        "producer": "DEFAULT_TBC_POLICY_METRICS.stats_nz_monthly.canonical_hs_code (overridable via NOTES_METRICS_OVERRIDES_JSON)",
+        "source_kind": "policy_or_tbc_default"
+      },
+      "content_inner_rows": {
+        "dataset": "products",
+        "note_id": "products_content_basis",
+        "producer": "computeTableMetrics_('products') live row computation",
+        "source_kind": "computed_live"
+      },
+      "content_populated_rows": {
+        "dataset": "products",
+        "note_id": "products_content_basis",
+        "producer": "computeTableMetrics_('products') live row computation",
+        "source_kind": "computed_live"
+      },
+      "content_product_rows": {
+        "dataset": "products",
+        "note_id": "products_content_basis",
+        "producer": "computeTableMetrics_('products') live row computation",
+        "source_kind": "computed_live"
+      },
+      "d23_blocked_release": {
+        "dataset": "yearbook_series",
+        "note_id": "yb_m11_unit_d23",
+        "producer": "DEFAULT_TBC_POLICY_METRICS.yearbook_series.d23_blocked_release (overridable via NOTES_METRICS_OVERRIDES_JSON)",
+        "source_kind": "policy_or_tbc_default"
+      },
+      "deerpop_end_year": {
+        "dataset": "yearbook_series",
+        "note_id": "yb_x01_deerpop",
+        "producer": "computeTableMetrics_('yearbook_series') live row computation",
+        "source_kind": "computed_live"
+      },
+      "deerpop_latest_farms": {
+        "dataset": "yearbook_series",
+        "note_id": "yb_x01_deerpop",
+        "producer": "DEFAULT_TBC_POLICY_METRICS.yearbook_series.deerpop_latest_farms (overridable via NOTES_METRICS_OVERRIDES_JSON)",
+        "source_kind": "policy_or_tbc_default"
+      },
+      "deerpop_latest_head": {
+        "dataset": "yearbook_series",
+        "note_id": "yb_x01_deerpop",
+        "producer": "computeTableMetrics_('yearbook_series') live row computation",
+        "source_kind": "computed_live"
+      },
+      "deerpop_latest_year": {
+        "dataset": "yearbook_series",
+        "note_id": "yb_x01_deerpop",
+        "producer": "computeTableMetrics_('yearbook_series') live row computation",
+        "source_kind": "computed_live"
+      },
+      "deerpop_start_year": {
+        "dataset": "yearbook_series",
+        "note_id": "yb_x01_deerpop",
+        "producer": "computeTableMetrics_('yearbook_series') live row computation",
+        "source_kind": "computed_live"
+      },
+      "flagged_hs_code": {
+        "dataset": "stats_nz_monthly",
+        "note_id": "nz_hs0511990035_caution",
+        "producer": "DEFAULT_TBC_POLICY_METRICS.stats_nz_monthly.flagged_hs_code (overridable via NOTES_METRICS_OVERRIDES_JSON)",
+        "source_kind": "policy_or_tbc_default"
+      },
+      "flagged_powder_fob_nzd": {
+        "dataset": "stats_nz_monthly",
+        "note_id": "nz_hs0511990035_caution",
+        "producer": "computeTableMetrics_('stats_nz_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "flagged_powder_kg": {
+        "dataset": "stats_nz_monthly",
+        "note_id": "nz_hs0511990035_caution",
+        "producer": "computeTableMetrics_('stats_nz_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "flagged_powder_period": {
+        "dataset": "stats_nz_monthly",
+        "note_id": "nz_hs0511990035_caution",
+        "producer": "computeTableMetrics_('stats_nz_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "flagged_powder_rows": {
+        "dataset": "stats_nz_monthly",
+        "note_id": "nz_hs0511990035_caution",
+        "producer": "computeTableMetrics_('stats_nz_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "fx_converted_rows": {
+        "dataset": "yearbook_observations",
+        "note_id": "yb_fx_800",
+        "producer": "computeTableMetrics_('yearbook_observations') live row computation",
+        "source_kind": "computed_live"
+      },
+      "fx_rate_krw_per_nzd": {
+        "dataset": "yearbook_observations",
+        "note_id": "yb_fx_800",
+        "producer": "computeTableMetrics_('yearbook_observations') live row computation",
+        "source_kind": "computed_live"
+      },
+      "hk_outlier_2021_02_usd_per_kg": {
+        "dataset": "stats_cn_monthly",
+        "note_id": "cn_hk_outliers",
+        "producer": "computeTableMetrics_('stats_cn_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "hk_outlier_2022_10_usd_per_kg": {
+        "dataset": "stats_cn_monthly",
+        "note_id": "cn_hk_outliers",
+        "producer": "computeTableMetrics_('stats_cn_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "hk_outlier_rows": {
+        "dataset": "stats_cn_monthly",
+        "note_id": "cn_hk_outliers",
+        "producer": "computeTableMetrics_('stats_cn_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "hs10_scope": {
+        "dataset": "stats_kcs_monthly",
+        "note_id": "kcs_hs10_rounding",
+        "producer": "computeTableMetrics_('stats_kcs_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "hs8_non_velvet_pct": {
+        "dataset": "stats_cn_monthly",
+        "note_id": "cn_hk_outliers",
+        "producer": "computeTableMetrics_('stats_cn_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "hs8_non_velvet_rows": {
+        "dataset": "stats_cn_monthly",
+        "note_id": "cn_hk_outliers",
+        "producer": "computeTableMetrics_('stats_cn_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "import_step_2017_from": {
+        "dataset": "stats_cn_monthly",
+        "note_id": "cn_hk_outliers",
+        "producer": "computeTableMetrics_('stats_cn_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "import_step_2017_to": {
+        "dataset": "stats_cn_monthly",
+        "note_id": "cn_hk_outliers",
+        "producer": "computeTableMetrics_('stats_cn_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "mfds_table_6_2_1_m": {
+        "dataset": "yearbook_series",
+        "note_id": "yb_m06_lineage",
+        "producer": "DEFAULT_TBC_POLICY_METRICS.yearbook_series.mfds_table_6_2_1_m (overridable via NOTES_METRICS_OVERRIDES_JSON)",
+        "source_kind": "policy_or_tbc_default"
+      },
+      "mfds_table_6_3_16_m": {
+        "dataset": "yearbook_series",
+        "note_id": "yb_m06_lineage",
+        "producer": "DEFAULT_TBC_POLICY_METRICS.yearbook_series.mfds_table_6_3_16_m (overridable via NOTES_METRICS_OVERRIDES_JSON)",
+        "source_kind": "policy_or_tbc_default"
+      },
+      "news_summary_top_n": {
+        "dataset": "products",
+        "note_id": "products_recall_and_news_policy",
+        "producer": "DEFAULT_TBC_POLICY_METRICS.products.news_summary_top_n (overridable via NOTES_METRICS_OVERRIDES_JSON)",
+        "source_kind": "policy_or_tbc_default"
+      },
+      "obs_0183_value": {
+        "dataset": "yearbook_series",
+        "note_id": "yb_m06_lineage",
+        "producer": "computeTableMetrics_('yearbook_series') live row computation",
+        "source_kind": "computed_live"
+      },
+      "official_code_name": {
+        "dataset": "stats_nz_monthly",
+        "note_id": "nz_hs0511990035_caution",
+        "producer": "DEFAULT_TBC_POLICY_METRICS.stats_nz_monthly.official_code_name (overridable via NOTES_METRICS_OVERRIDES_JSON)",
+        "source_kind": "policy_or_tbc_default"
+      },
+      "outlier_nz_1110_kg": {
+        "dataset": "stats_kcs_monthly",
+        "note_id": "kcs_2026_08_outlier",
+        "producer": "computeTableMetrics_('stats_kcs_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "outlier_nz_1190_kg": {
+        "dataset": "stats_kcs_monthly",
+        "note_id": "kcs_2026_08_outlier",
+        "producer": "computeTableMetrics_('stats_kcs_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "outlier_period": {
+        "dataset": "stats_kcs_monthly",
+        "note_id": "kcs_2026_08_outlier",
+        "producer": "DEFAULT_TBC_POLICY_METRICS.stats_kcs_monthly.outlier_period (overridable via NOTES_METRICS_OVERRIDES_JSON)",
+        "source_kind": "policy_or_tbc_default"
+      },
+      "outlier_raw_total_kg": {
+        "dataset": "stats_kcs_monthly",
+        "note_id": "kcs_2026_08_outlier",
+        "producer": "DEFAULT_TBC_POLICY_METRICS.stats_kcs_monthly.outlier_raw_total_kg (overridable via NOTES_METRICS_OVERRIDES_JSON)",
+        "source_kind": "policy_or_tbc_default"
+      },
+      "outlier_total_kg": {
+        "dataset": "stats_kcs_monthly",
+        "note_id": "kcs_2026_08_outlier",
+        "producer": "computeTableMetrics_('stats_kcs_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "owner_mapping_date": {
+        "dataset": "stats_nz_monthly",
+        "note_id": "nz_hs0511990035_caution",
+        "producer": "DEFAULT_TBC_POLICY_METRICS.stats_nz_monthly.owner_mapping_date (overridable via NOTES_METRICS_OVERRIDES_JSON)",
+        "source_kind": "policy_or_tbc_default"
+      },
+      "recall_item_id": {
+        "dataset": "products",
+        "note_id": "products_recall_and_news_policy",
+        "producer": "computeTableMetrics_('products') live row computation",
+        "source_kind": "computed_live"
+      },
+      "recall_item_name": {
+        "dataset": "products",
+        "note_id": "products_recall_and_news_policy",
+        "producer": "computeTableMetrics_('products') live row computation",
+        "source_kind": "computed_live"
+      },
+      "row_count": {
+        "dataset": "products",
+        "note_id": "products_content_basis",
+        "producer": "computeTableMetrics_() [generic: filteredRows.length per dataset]",
+        "source_kind": "computed_live"
+      },
+      "zero_kg_event_rows": {
+        "dataset": "stats_qia_monthly",
+        "note_id": "qia_rounding_zero",
+        "producer": "computeTableMetrics_('stats_qia_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "zero_kg_examples": {
+        "dataset": "stats_qia_monthly",
+        "note_id": "qia_rounding_zero",
+        "producer": "computeTableMetrics_('stats_qia_monthly') live row computation",
+        "source_kind": "computed_live"
+      },
+      "zero_usd_rows": {
+        "dataset": "stats_kcs_monthly",
+        "note_id": "kcs_hs10_rounding",
+        "producer": "computeTableMetrics_('stats_kcs_monthly') live row computation",
+        "source_kind": "computed_live"
+      }
+    },
+    "total_unique_placeholders": 42
+  },
   "exporter_policy": "read_only_never_overwrite",
   "fallback_message_en": "Scope notes are temporarily unavailable. Please refer to the source agency notes and Glossary.",
+  "generated_at_kst": "2026-12-30T14:20:00+09:00",
   "notes": [
     {
-      "id": "nz_hs0511990035_caution",
-      "dataset": "stats_nz_monthly",
+      "active": true,
       "applies_to": [
         "stats_nz_monthly"
       ],
-      "tier": "top_warning",
-      "text_en": "Partial sum of 5 whitelisted destinations (annual understatement ~2.6–4.0% vs total exports; 6 non-whitelist rows held pending raw Stats NZ CSV reload). Caution: {flagged_powder_rows} powder rows in {flagged_powder_period} ({flagged_powder_kg} kg, NZD {flagged_powder_fob_nzd}) match Stats NZ Infoshare HS {flagged_hs_code} (official wording: \"{official_code_name}\"; final for Jun/Aug, provisional for Sep–Nov). Official wording does not prove velvet powder vs {canonical_hs_code}; linked per {owner_mapping_date} owner decision — do not include in totals.",
       "as_of": "2026-12-30",
+      "dataset": "stats_nz_monthly",
+      "id": "nz_hs0511990035_caution",
       "source_ref": "Log_N Row 13 (VKH-NZ-VERIFY-1230); Log 383; Stats NZ Infoshare",
-      "active": true
+      "text_en": "Partial sum of 5 whitelisted destinations (annual understatement ~2.6–4.0% vs total exports; 6 non-whitelist rows held pending raw Stats NZ CSV reload). Caution: {flagged_powder_rows} powder rows in {flagged_powder_period} ({flagged_powder_kg} kg, NZD {flagged_powder_fob_nzd}) match Stats NZ Infoshare HS {flagged_hs_code} (official wording: \"{official_code_name}\"; final for Jun/Aug, provisional for Sep–Nov). Official wording does not prove velvet powder vs {canonical_hs_code}; linked per {owner_mapping_date} owner decision — do not include in totals.",
+      "tier": "top_warning"
     },
     {
-      "id": "kcs_2026_08_outlier",
-      "dataset": "stats_kcs_monthly",
+      "active": true,
       "applies_to": [
         "stats_kcs_monthly"
       ],
-      "tier": "top_warning",
-      "text_en": "Unconfirmed outlier: {outlier_period} individual raw rows match VKH CSV (New Zealand: {outlier_nz_1110_kg} kg + {outlier_nz_1190_kg} kg = {outlier_total_kg} kg), whereas the KCS raw table total reports {outlier_raw_total_kg} kg — discrepancy pending official KCS verification.",
       "as_of": "2026-12-30",
+      "dataset": "stats_kcs_monthly",
+      "id": "kcs_2026_08_outlier",
       "source_ref": "Log_N Row 12 (VKH-KCS-NZ-VERIFY-1229); Log 383",
-      "active": true
+      "text_en": "Unconfirmed outlier: {outlier_period} individual raw rows match VKH CSV (New Zealand: {outlier_nz_1110_kg} kg + {outlier_nz_1190_kg} kg = {outlier_total_kg} kg), whereas the KCS raw table total reports {outlier_raw_total_kg} kg — discrepancy pending official KCS verification.",
+      "tier": "top_warning"
     },
     {
-      "id": "products_content_basis",
-      "dataset": "products",
+      "active": true,
       "applies_to": [
         "products"
       ],
-      "tier": "top_warning",
-      "text_en": "Velvet_Content_Pct mixes two incompatible bases (inner_share: {content_inner_rows} rows; product_share: {content_product_rows} rows; {content_populated_rows}/{row_count} populated) — always read Content_Basis alongside the percentage and do not sum or directly compare across bases.",
       "as_of": "2026-12-30",
+      "dataset": "products",
+      "id": "products_content_basis",
       "source_ref": "Velvet-Products-Master / VKH-R4-FIX-BUILD-1229",
-      "active": true
+      "text_en": "Velvet_Content_Pct mixes two incompatible bases (inner_share: {content_inner_rows} rows; product_share: {content_product_rows} rows; {content_populated_rows}/{row_count} populated) — always read Content_Basis alongside the percentage and do not sum or directly compare across bases.",
+      "tier": "top_warning"
     },
     {
-      "id": "yb_fx_800",
+      "active": true,
+      "applies_to": [
+        "yearbook_observations"
+      ],
+      "as_of": "2026-12-30",
       "dataset": "yearbook_observations",
-      "applies_to": [
-        "yearbook_observations"
-      ],
-      "tier": "scope_note",
-      "text_en": "Fixed FX {fx_rate_krw_per_nzd} KRW/NZD applied to {fx_converted_rows}/{row_count} monetary rows (reference date TBC by owner; 0 conversion mismatches).",
-      "as_of": "2026-12-30",
+      "id": "yb_fx_800",
       "source_ref": "Velvet-Yearbook-Master / Observations",
-      "active": true
+      "text_en": "Fixed FX {fx_rate_krw_per_nzd} KRW/NZD applied to {fx_converted_rows}/{row_count} monetary rows (reference date TBC by owner; 0 conversion mismatches).",
+      "tier": "scope_note"
     },
     {
+      "active": true,
+      "applies_to": [
+        "yearbook_series",
+        "yearbook_observations"
+      ],
+      "as_of": "2026-12-31",
+      "dataset": "yearbook_series",
       "id": "yb_m06_lineage",
-      "dataset": "yearbook_series",
+      "source_ref": "VKH-IMPL-V327-1231; Log 464; Log_N 29",
+      "text_en": "YB-M06 lineage unified: Observations for EQ/HERB/PREP/TTL use the Korean Medicine Yearbook; The 13 YB-M06-STD observations for 2013–2025 are attributed to the Ministry of Food and Drug Safety (MFDS), Food and Drug Industry Trend Statistics (https://www.mfds.go.kr/brd/m_382/list.do), including OBS-0342 (2025); YB-M06-GINS uses the Ginseng Statistics Yearbook (Ministry of Agriculture, Food and Rural Affairs). OBS-0183 (2022) retained at {obs_0183_value} (KRW 100M) with internal MFDS discrepancy footnote (Table 6-2-1 p.406 = {mfds_table_6_2_1_m}M vs Table 6-3-16 p.432 = {mfds_table_6_3_16_m}M).",
+      "tier": "scope_note"
+    },
+    {
+      "active": true,
       "applies_to": [
         "yearbook_series",
         "yearbook_observations"
       ],
-      "tier": "scope_note",
-      "text_en": "YB-M06 lineage unified: Observations for EQ/HERB/PREP/TTL use SRC-KMY; YB-M06-STD uses {std_2024_source} through 2024 and {obs_0342_source} for {obs_0342_year} (OBS-0342 exception); YB-M06-GINS uses SRC-MAFRA-INSAM. OBS-0183 (2022) retained at {obs_0183_value} (KRW 100M) with internal MFDS discrepancy footnote (Table 6-2-1 p.406 = {mfds_table_6_2_1_m}M vs Table 6-3-16 p.432 = {mfds_table_6_3_16_m}M).",
       "as_of": "2026-12-30",
-      "source_ref": "VKH-DATA-YBM06-FIX-1229; Log 369; Log_N Row 15; Log 383",
-      "active": true
-    },
-    {
+      "dataset": "yearbook_series",
       "id": "yb_x01_deerpop",
-      "dataset": "yearbook_series",
-      "applies_to": [
-        "yearbook_series",
-        "yearbook_observations"
-      ],
-      "tier": "scope_note",
-      "text_en": "YB-X01-DEERPOP ({deerpop_start_year}–{deerpop_end_year}): head counts from MAFRA 2024 Other Livestock Statistics; {deerpop_latest_year} records {deerpop_latest_head} head across {deerpop_latest_farms} farms.",
-      "as_of": "2026-12-30",
       "source_ref": "MAFRA 2024 Other Livestock Statistics Table 3-1",
-      "active": true
+      "text_en": "YB-X01-DEERPOP ({deerpop_start_year}–{deerpop_end_year}): head counts from MAFRA 2024 Other Livestock Statistics; {deerpop_latest_year} records {deerpop_latest_head} head across {deerpop_latest_farms} farms.",
+      "tier": "scope_note"
     },
     {
-      "id": "qia_rounding_zero",
-      "dataset": "stats_qia_monthly",
+      "active": true,
       "applies_to": [
         "stats_qia_monthly"
       ],
-      "tier": "scope_note",
-      "text_en": "{zero_kg_event_rows} source rows show events=1 with kg=0.0 due to rounding ({zero_kg_examples}).",
       "as_of": "2026-12-30",
+      "dataset": "stats_qia_monthly",
+      "id": "qia_rounding_zero",
       "source_ref": "Velvet-Statistics-Master / QIA_Monthly",
-      "active": true
+      "text_en": "{zero_kg_event_rows} source rows show events=1 with kg=0.0 due to rounding ({zero_kg_examples}).",
+      "tier": "scope_note"
     },
     {
-      "id": "cn_hk_outliers",
-      "dataset": "stats_cn_monthly",
+      "active": true,
       "applies_to": [
         "stats_cn_monthly"
       ],
-      "tier": "scope_note",
-      "text_en": "HS8 05079090 ({hs8_non_velvet_rows}/{row_count}, {hs8_non_velvet_pct}%) includes non-velvet animal parts — exclude 05079090 for velvet-only totals. {hk_outlier_rows} Hong Kong SAR export rows show extreme unit prices (2021-02: US${hk_outlier_2021_02_usd_per_kg}/kg; 2022-10: US${hk_outlier_2022_10_usd_per_kg}/kg); 2017 import average price stepped up from US${import_step_2017_from} to US${import_step_2017_to}/kg.",
       "as_of": "2026-12-30",
+      "dataset": "stats_cn_monthly",
+      "id": "cn_hk_outliers",
       "source_ref": "Velvet-Statistics-Master / CN_Customs_Monthly",
-      "active": true
+      "text_en": "HS8 05079090 ({hs8_non_velvet_rows}/{row_count}, {hs8_non_velvet_pct}%) includes non-velvet animal parts — exclude 05079090 for velvet-only totals. {hk_outlier_rows} Hong Kong SAR export rows show extreme unit prices (2021-02: US${hk_outlier_2021_02_usd_per_kg}/kg; 2022-10: US${hk_outlier_2022_10_usd_per_kg}/kg); 2017 import average price stepped up from US${import_step_2017_from} to US${import_step_2017_to}/kg.",
+      "tier": "scope_note"
     },
     {
-      "id": "yb_m11_unit_d23",
-      "dataset": "yearbook_series",
+      "active": true,
       "applies_to": [
         "yearbook_series",
         "yearbook_observations"
       ],
-      "tier": "scope_note",
-      "text_en": "YB-M11-ANIMAL switches Value_Native unit from KRW 1,000 (2018–2019) to KRW 100M (2020–2025); Value_KRW and Value_NZD are normalised and verified. Data_Quality D-23 remains blocked awaiting the {d23_blocked_release} release.",
       "as_of": "2026-12-30",
+      "dataset": "yearbook_series",
+      "id": "yb_m11_unit_d23",
       "source_ref": "Velvet-Yearbook-Master / Data_Quality D-23",
-      "active": true
+      "text_en": "YB-M11-ANIMAL switches Value_Native unit from KRW 1,000 (2018–2019) to KRW 100M (2020–2025); Value_KRW and Value_NZD are normalised and verified. Data_Quality D-23 remains blocked awaiting the {d23_blocked_release} release.",
+      "tier": "scope_note"
     },
     {
-      "id": "kcs_hs10_rounding",
-      "dataset": "stats_kcs_monthly",
+      "active": true,
       "applies_to": [
         "stats_kcs_monthly"
       ],
-      "tier": "scope_note",
-      "text_en": "HS10 scope covers {hs10_scope} only (excludes deer horn/antler-adjacent codes outside these two headings). Values are reported in US$ thousand, so {zero_usd_rows} rows round to US$0.",
       "as_of": "2026-12-30",
+      "dataset": "stats_kcs_monthly",
+      "id": "kcs_hs10_rounding",
       "source_ref": "Velvet-Statistics-Master / KCS_Monthly",
-      "active": true
+      "text_en": "HS10 scope covers {hs10_scope} only (excludes deer horn/antler-adjacent codes outside these two headings). Values are reported in US$ thousand, so {zero_usd_rows} rows round to US$0.",
+      "tier": "scope_note"
     },
     {
-      "id": "products_recall_and_news_policy",
-      "dataset": "products",
+      "active": true,
       "applies_to": [
         "products",
         "news_curation"
       ],
-      "tier": "scope_note",
-      "text_en": "Recall notice: {recall_item_id} ({recall_item_name}) is flagged Production_Ended=Yes following a recall review (verify final closure on Food Safety Korea). News display policy: concise English summaries (1–2 lines with source link) appear for the {news_summary_top_n} most recent displayed items only; older items link directly to original sources.",
       "as_of": "2026-12-30",
+      "dataset": "products",
+      "id": "products_recall_and_news_policy",
       "source_ref": "Velvet-Products-Master; Desk News policy",
-      "active": true
+      "text_en": "Recall notice: {recall_item_id} ({recall_item_name}) is flagged Production_Ended=Yes following a recall review (verify final closure on Food Safety Korea). News display policy: concise English summaries (1–2 lines with source link) appear for the {news_summary_top_n} most recent displayed items only; older items link directly to original sources.",
+      "tier": "scope_note"
     }
   ],
-  "generated_at_kst": "2026-12-30T14:20:00+09:00",
   "notes_policy": "read-only; never overwritten by exporter; placeholders resolve from meta.tables[note.dataset].metrics",
+  "schema_version": "2.2.0-bundleA-r4",
   "table_5_2_d_verification": {
-    "total_placeholders": 45,
-    "live_verified": 33,
-    "tbc_source_doc": 7,
-    "tbc_owner_log": 3,
+    "live_verified": 30,
     "policy": 1,
-    "rounding_tbc": 1
-  }
+    "rounding_tbc": 1,
+    "tbc_owner_log": 3,
+    "tbc_source_doc": 7,
+    "total_placeholders": 42
+  },
+  "updated_at_kst": "2026-12-31T15:40:00+09:00"
 }

@@ -1,0 +1,338 @@
+{
+  "$defs": {
+    "dataSource": {
+      "additionalProperties": false,
+      "properties": {
+        "agency": {
+          "minLength": 1,
+          "not": {
+            "pattern": "^Source\\s+publications:"
+          },
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "agency",
+        "label",
+        "url"
+      ],
+      "type": "object"
+    },
+    "tableEntry": {
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "last_verified": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "last_verified"
+        ]
+      },
+      "properties": {
+        "auto_ingest_last_run": {
+          "description": "Nullable across all 9 tables; non-null must be ISO-8601 KST string.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "auto_publish_enabled": {
+          "type": "boolean"
+        },
+        "coverage": {
+          "additionalProperties": false,
+          "properties": {
+            "basis": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "end": {
+              "minLength": 4,
+              "type": "string"
+            },
+            "label": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "precision": {
+              "enum": [
+                "day",
+                "month",
+                "year"
+              ],
+              "type": "string"
+            },
+            "start": {
+              "minLength": 4,
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "precision",
+            "basis",
+            "label"
+          ],
+          "type": "object"
+        },
+        "csv": {
+          "type": "string"
+        },
+        "curation_flag_schema": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "data_sources": {
+          "items": {
+            "$ref": "#/$defs/dataSource"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "detected_notice_id": {
+          "description": "Checklist ⑤: ALWAYS nullable regardless of freshness_status (valid null on ok).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ref": {
+          "pattern": "^(Log-\\d+|https?://\\S+|[A-Za-z0-9][A-Za-z0-9._\\-/:]*)$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exclusion_counts": {
+          "properties": {
+            "excluded_rows": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "source_rows": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "freshness_days": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "freshness_status": {
+          "enum": [
+            "unverified",
+            "ok",
+            "review_due",
+            "action_required"
+          ],
+          "type": "string"
+        },
+        "json": {
+          "type": "string"
+        },
+        "last_verified": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metrics": {
+          "type": "object"
+        },
+        "next_effective": {
+          "type": "object"
+        },
+        "pulled_on": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        },
+        "row_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "verified_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verify_every_days": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "row_count",
+        "coverage",
+        "pulled_on",
+        "data_sources",
+        "metrics",
+        "auto_ingest_last_run",
+        "freshness_days",
+        "verify_every_days",
+        "freshness_status",
+        "last_verified",
+        "verified_by",
+        "evidence_ref",
+        "detected_notice_id"
+      ],
+      "then": {
+        "properties": {
+          "evidence_ref": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "verified_by": {
+            "minLength": 1,
+            "type": "string"
+          }
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$id": "https://wkdjk.github.io/velvet-knowledge-hub/schemas/meta.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Strict contract for data/meta.json. auto_ingest_last_run is nullable. detected_notice_id is ALWAYS nullable (Checklist ⑤). last_verified non-null requires verified_by and evidence_ref via if/then.",
+  "properties": {
+    "csv_formula_neutralized_count": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "excluded_columns_notice": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "generated_at_kst": {
+      "minLength": 10,
+      "type": "string"
+    },
+    "meta_producer": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "news_display_config_file": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "notes_file": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "observed_at_kst": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+    },
+    "pipeline_version": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "snapshot_ref": {
+      "const": "data/snapshot.json",
+      "type": "string"
+    },
+    "tables": {
+      "additionalProperties": false,
+      "properties": {
+        "news_curation": {
+          "$ref": "#/$defs/tableEntry"
+        },
+        "products": {
+          "$ref": "#/$defs/tableEntry"
+        },
+        "regulations": {
+          "$ref": "#/$defs/tableEntry"
+        },
+        "stats_cn_monthly": {
+          "$ref": "#/$defs/tableEntry"
+        },
+        "stats_kcs_monthly": {
+          "$ref": "#/$defs/tableEntry"
+        },
+        "stats_nz_monthly": {
+          "$ref": "#/$defs/tableEntry"
+        },
+        "stats_qia_monthly": {
+          "$ref": "#/$defs/tableEntry"
+        },
+        "yearbook_observations": {
+          "$ref": "#/$defs/tableEntry"
+        },
+        "yearbook_series": {
+          "$ref": "#/$defs/tableEntry"
+        }
+      },
+      "required": [
+        "products",
+        "stats_qia_monthly",
+        "stats_kcs_monthly",
+        "stats_nz_monthly",
+        "stats_cn_monthly",
+        "news_curation",
+        "yearbook_series",
+        "yearbook_observations",
+        "regulations"
+      ],
+      "type": "object"
+    },
+    "total_rows": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "ui_compat": {
+      "additionalProperties": false,
+      "properties": {
+        "min_ui": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "tested_ui": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "tested_ui",
+        "min_ui"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "meta_producer",
+    "pipeline_version",
+    "generated_at_kst",
+    "observed_at_kst",
+    "total_rows",
+    "notes_file",
+    "news_display_config_file",
+    "snapshot_ref",
+    "ui_compat",
+    "tables"
+  ],
+  "title": "VKH meta.json Contract Schema (v3.2.7)",
+  "type": "object"
+}
