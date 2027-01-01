@@ -1,0 +1,398 @@
+# VKH Regulation Amendment Watch — DRAFT v2 (2027-01-01, G; Ref VKH-T33-YAML-V2-G-0101)
+# ---------------------------------------------------------------------------
+# 무엇: 한국 녹용(velvet) 수입 업무에 걸린 식약처 고시 6건을 매월 11일 04:15 KST에
+#       자동으로 읽어, 기준선(.github/vkh-watch/reg-baseline.json)과 버전 줄을 비교하고
+#       변경 또는 접속 실패가 있을 때만 label `vkh-reg-watch`가 달린 단일 열린 Issue로
+#       알린다. (사람/AI가 의존하던 scheduled-actions/🔔-규정-개정-감시의 감지 부분 대체 초안)
+#
+# 상태: 초안(DRAFT) — 아직 저장소에 넣지 않았음. v3.2.7 실환경 적용이 끝난 뒤에만 추가.
+#       라이브 `data/` 파일은 이 워크플로가 읽지도 쓰지도 않는다. 기준선 JSON은
+#       `.github/vkh-watch/` 아래에만 둔다.
+#
+# 스케줄: cron '15 19 10 * *' = 매월 10일 19:15 UTC = 매월 11일 04:15 KST
+#         + workflow_dispatch (수동 실행: 첫 기준선 심기 · 재확인용)
+#
+# 동작 요약
+#   1) 6개 URL을 순차로 1회씩 GET (요청 간 2초 간격, 요청당 25초 타임아웃)
+#   2) 서버가 준 원문 HTML에서 버전 줄만 뽑아 정규화(공백 정리)하고 sha256 계산
+#      - law.go.kr 5건: "[시행 YYYY. M. D.] [식품의약품안전처고시 제YYYY-NN호, ..., 개정]"
+#      - MFDS 안내서 1건: 등록번호(안내서-1175-NN) + 등록일
+#   3) 기준선과 비교 → 변경(sha256 다름) / 접속 실패(HTTP 오류·타임아웃·버전 줄 없음)
+#   4) 변경·실패가 있을 때만: label `vkh-reg-watch` 단일 열린 Issue 생성 또는 갱신
+#      (이미 열린 Issue가 있으면 본문 갱신 + 새 발견일 때만 코멘트, 중복 Issue는 닫아 합침)
+#   5) 읽은 고시의 기준선을 갱신해 `.github/vkh-watch/reg-baseline.json`에 커밋
+#      (Issue를 먼저 쓰고 커밋 — 커밋이 실패해도 알림은 남는다)
+#   6) 변경이 없으면 Issue를 건드리지 않는다. 단, 접속 실패만으로 열린 Issue라면
+#      모두 해소됐을 때 코멘트와 함께 자동으로 닫는다.
+#
+# 기준선 = 읽은 고시의 마지막 버전. 자동으로 갱신되므로, Issue가 열려 있으면
+# "사람이 아직 그 개정을 읽지 않았다"는 뜻이다. 사람이 개정 이유를 읽고 Issue를 닫으면 끝.
+#
+# 사람 몫(자동화 불가): 개정 이유·개정 내역을 읽고 DINZ 녹용 업무에 미치는 영향 판단.
+# 이 워크플로는 조항을 해석하지 않는다.
+# ---------------------------------------------------------------------------
+
+name: VKH Regulation Watch (6 notices)
+
+on:
+  schedule:
+    - cron: '15 19 10 * *' # 매월 11일 04:15 KST (10일 19:15 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write # 기준선 JSON(.github/vkh-watch/) 커밋용. data/ 는 건드리지 않음
+  issues: write # 단일 알림 Issue 생성·갱신·닫기
+
+concurrency:
+  group: vkh-reg-watch
+  cancel-in-progress: false
+
+jobs:
+  reg-watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VKH_PAUSE: ${{ vars.VKH_PAUSE }}
+    steps:
+      - name: Check VKH_PAUSE kill-switch (dead-man r4 pattern, fail-closed)
+        id: pause-gate
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const raw = String(process.env.VKH_PAUSE ?? '').trim().toLowerCase();
+            if (raw === '1' || raw === 'true' || raw === 'yes') {
+              core.notice('[VKH_PAUSE] halted (VKH_PAUSE=' + raw + ')');
+              core.setOutput('paused', 'true');
+              process.exit(0);
+            }
+            if (raw !== '' && raw !== '0' && raw !== 'false') {
+              core.setFailed('[VKH_PAUSE] invalid value (fail-closed): ' + raw);
+              process.exit(1);
+            }
+            core.setOutput('paused', 'false');
+
+      - name: Checkout repository (기준선 파일을 읽기 위해; 쓰기 커밋은 API로)
+        if: steps.pause-gate.outputs.paused != 'true'
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Read 6 notices → compare baseline → single Issue if changed or unreadable
+        if: steps.pause-gate.outputs.paused != 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            // ------------------------------------------------------------------
+            // VKH Regulation Amendment Watch — DRAFT v0.1 (2026-12-31, Pimang)
+            // 기준선 파일: .github/vkh-watch/reg-baseline.json (첫 실행 때 자동 생성)
+            // ------------------------------------------------------------------
+            const crypto = require('crypto');
+            const fs = require('fs');
+
+            const BASELINE_PATH = '.github/vkh-watch/reg-baseline.json';
+            const LABEL = 'vkh-reg-watch';
+            const LABEL_COLOR = 'B60205';
+            const UNIFIED_LABEL = 'vkh-watch';
+            const UNIFIED_LABEL_COLOR = '1D76DB';
+            const ALERT_ASSIGNEE = 'wkdjk';
+            const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36 VKH-Watch/1.0';
+            const REQUEST_GAP_MS = 2000;
+            const REQUEST_TIMEOUT_MS = 25000;
+            const MAX_BYTES = 2000000;
+
+            const TARGETS = [
+              { id: '02', name: '대한민국약전외한약(생약)규격집 (Annexes 3 and 6)', kind: 'law', url: 'https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000285740' },
+              { id: '04', name: '식품의 기준 및 규격 (Korean Food Code)', kind: 'law', url: 'https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000283336' },
+              { id: '05', name: '수입의약품등 관리 규정 (imported drugs management)', kind: 'law', url: 'https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000192663' },
+              { id: '06', name: '건강기능식품의 기준 및 규격 (Health Functional Food Code)', kind: 'law', url: 'https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000280574' },
+              { id: '07', name: '건강기능식품 기능성 원료 및 기준·규격 인정에 관한 규정', kind: 'law', url: 'https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000277826' },
+              { id: '01', name: '의약품용 한약재 수입 업무 가이드라인 (안내서-1175)', kind: 'mfds_notice', url: 'https://www.mfds.go.kr/brd/m_1060/view.do?seq=15910' },
+            ];
+
+            const RE_LAW = /\[시행\s*([^\]]{4,40})\]\s*\[([^\]]{4,160})\]/;
+            const RE_MFDS_REGNO = /등록번호[\s:：]*(안내서-[\d-]+)/;
+            const RE_MFDS_REGDATE = /등록일[\s:：]*(\d{4}-\d{2}-\d{2})/;
+
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const branch = (context.ref || 'refs/heads/main').replace('refs/heads/', '');
+
+            function sleep(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
+            function kstNow() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().replace('T', ' ').slice(0, 16) + ' KST'; }
+            function kstDate() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+            function sha256(s) { return crypto.createHash('sha256').update(s, 'utf8').digest('hex'); }
+            function short(h) { return String(h || '').slice(0, 12); }
+            function oneLine(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+
+            async function fetchPage(url) {
+              const res = await fetch(url, {
+                redirect: 'follow',
+                headers: {
+                  'User-Agent': UA,
+                  'Accept': 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8',
+                  'Accept-Language': 'ko-KR,ko;q=0.9,en;q=0.5',
+                },
+                signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+              });
+              const buf = new Uint8Array(await res.arrayBuffer());
+              if (buf.length > MAX_BYTES) throw new Error('response too large (' + buf.length + ' bytes)');
+              let text = '';
+              try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+              catch (e) { text = new TextDecoder('euc-kr').decode(buf); }
+              return { status: res.status, ok: res.ok, text, bytes: buf.length };
+            }
+
+            // 버전 줄 추출 — scheduled-actions/🔔-규정-개정-감시/watch.py 와 같은 규칙
+            function versionOf(html, kind) {
+              if (kind === 'law') {
+                const m = RE_LAW.exec(html);
+                if (m) return 'effective ' + oneLine(m[1]) + ' | ' + oneLine(m[2]);
+                return null;
+              }
+              if (kind === 'mfds_notice') {
+                const text = oneLine(html.replace(/<[^>]+>/g, ' '));
+                const reg = RE_MFDS_REGNO.exec(text);
+                const date = RE_MFDS_REGDATE.exec(text);
+                if (reg || date) return [reg ? reg[1] : null, date ? 'registered ' + date[1] : null].filter(Boolean).join(' | ');
+                return null;
+              }
+              return null;
+            }
+
+            async function ensureSingleLabel(name, color, description) {
+              try {
+                await github.rest.issues.getLabel({ owner, repo, name });
+              } catch (e) {
+                if (e.status !== 404) throw e;
+                try {
+                  await github.rest.issues.createLabel({ owner, repo, name, color, description });
+                } catch (e2) { if (e2.status !== 422) throw e2; }
+              }
+            }
+            async function ensureLabel() {
+              await ensureSingleLabel(LABEL, LABEL_COLOR, 'VKH 규정 개정 무인 감시 알림 (월 11일 04:15 KST)');
+              await ensureSingleLabel(UNIFIED_LABEL, UNIFIED_LABEL_COLOR, 'VKH 무인 감시 통합 라벨 (reg-watch / yearbook-watch)');
+            }
+
+            async function listOpenAlerts() {
+              const byNumber = new Map();
+              let page = 1;
+              while (true) {
+                const { data } = await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: LABEL, per_page: 100, page });
+                if (!Array.isArray(data) || data.length === 0) break;
+                for (const item of data) {
+                  if (item && !item.pull_request && !byNumber.has(item.number)) byNumber.set(item.number, item);
+                }
+                if (data.length < 100) break;
+                page += 1;
+              }
+              return Array.from(byNumber.values()).sort((a, b) => a.number - b.number);
+            }
+
+            async function commitBaseline(obj, message) {
+              const content = JSON.stringify(obj, null, 2) + '\n';
+              let sha;
+              try {
+                const cur = await github.rest.repos.getContent({ owner, repo, path: BASELINE_PATH, ref: branch });
+                if (cur && cur.data && cur.data.sha) sha = cur.data.sha;
+              } catch (e) { /* 첫 실행: 파일이 아직 없다 */ }
+              const args = {
+                owner, repo, path: BASELINE_PATH, branch, message,
+                content: Buffer.from(content, 'utf8').toString('base64'),
+              };
+              if (sha) args.sha = sha;
+              await github.rest.repos.createOrUpdateFileContents(args);
+            }
+
+            function buildIssue(findings, checkedAt, note, changedIds, earlierIds) {
+              const changed = findings.filter((f) => f.type === 'changed');
+              const failed = findings.filter((f) => f.type === 'unreadable');
+              const fp = sha256(JSON.stringify(findings.map((f) => [f.type, f.id, f.sha256 || '', f.error || ''])));
+              const L = [];
+              L.push('<!-- vkh-reg-watch-alert -->');
+              L.push('<!-- vkh-reg-watch-fp:' + fp + ' -->');
+              L.push('<!-- vkh-reg-watch-changed:' + (changedIds || changed.map((f) => f.id)).join(',') + ' -->');
+              L.push('');
+              L.push('**확인 시각 (KST):** ' + checkedAt);
+              L.push('');
+              L.push('## 이번 실행 — 변경 ' + changed.length + '건 · 접속 실패 ' + failed.length + '건');
+              L.push('');
+              if (earlierIds && earlierIds.length) {
+                L.push('> 이 Issue에 이전에 기록된 변경: ' + earlierIds.join(', ') + ' (아래 코멘트 참고 — 사람이 읽고 확인할 때까지 이 Issue는 닫히지 않습니다)');
+                L.push('');
+              }
+              if (changed.length) {
+                L.push('### 변경된 고시 — 개정 이유·개정 내역을 사람이 읽어 확인');
+                L.push('');
+                for (const f of changed) {
+                  L.push('- **[' + f.id + '] ' + f.name + '**');
+                  L.push('  - 이전: `' + f.previous + '`');
+                  L.push('  - 현재: `' + f.version + '`');
+                  L.push('  - sha256: `' + short(f.prevSha) + '` → `' + short(f.sha256) + '`');
+                  L.push('  - 원문: ' + f.url);
+                }
+                L.push('');
+              }
+              if (failed.length) {
+                L.push('### 접속 실패 — 이번 달 버전 미확인, 기준선은 지난 값 그대로 유지');
+                L.push('');
+                for (const f of failed) L.push('- **[' + f.id + '] ' + f.name + '** — ' + f.error + ' · ' + f.url);
+                L.push('');
+              }
+              if (note) { L.push(note); L.push(''); }
+              L.push('---');
+              L.push('- 이 Issue는 사람이 개정 이유를 읽고 확인한 뒤 닫아 주세요. 기준선(`' + BASELINE_PATH + '`)은 이번 실행에서 이미 갱신되었습니다.');
+              L.push('- 이 감시는 6개 고시의 버전 줄(시행일·고시번호, 안내서 등록번호·등록일)만 비교합니다. 조항 해석과 DINZ 영향 판단은 사람/AI가 원문을 읽고 합니다.');
+              return { body: L.join('\n'), fp };
+            }
+
+            async function upsertAlert(findings, checkedAt, note) {
+              await ensureLabel();
+              const title = '[VKH Regulation Watch] 확인 필요 ' + findings.length + '건 (' + kstDate() + ')';
+              const open = await listOpenAlerts();
+              // 이 Issue에 지금까지 기록된 변경 ID는 사람이 Issue를 닫기 전까지 보존한다
+              // (접속 실패만 있는 달에 본문을 새로 써도 '변경' 표시가 사라지지 않게).
+              let prevIds = [];
+              if (open.length) {
+                const pm = /<!-- vkh-reg-watch-changed:([^>]*?) -->/.exec(open[0].body || '');
+                if (pm && pm[1].trim()) prevIds = pm[1].split(',').map((s) => s.trim()).filter(Boolean);
+              }
+              const nowIds = findings.filter((f) => f.type === 'changed').map((f) => f.id);
+              const allIds = Array.from(new Set(prevIds.concat(nowIds))).sort();
+              const earlierIds = allIds.filter((id) => nowIds.indexOf(id) < 0);
+              const built = buildIssue(findings, checkedAt, note, allIds, earlierIds);
+              if (open.length === 0) {
+                const created = await github.rest.issues.create({ owner, repo, title, body: built.body, labels: [UNIFIED_LABEL, LABEL], assignees: [ALERT_ASSIGNEE] });
+                console.log('vkh-reg-watch: opened issue #' + created.data.number + ' (assigned to ' + ALERT_ASSIGNEE + ')');
+                return created.data.number;
+              }
+              const canonical = open[0];
+              const prevFp = /<!-- vkh-reg-watch-fp:([0-9a-f]+) -->/.exec(canonical.body || '');
+              await github.rest.issues.update({ owner, repo, issue_number: canonical.number, title, body: built.body, labels: [UNIFIED_LABEL, LABEL], assignees: [ALERT_ASSIGNEE] });
+              if (!prevFp || prevFp[1] !== built.fp) {
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: canonical.number,
+                  body: '새 변경/실패 감지 (' + checkedAt + ')\n\n' + built.body,
+                });
+                console.log('vkh-reg-watch: new finding → commented on #' + canonical.number);
+              } else {
+                console.log('vkh-reg-watch: same finding set → refreshed #' + canonical.number + ' body only (no comment)');
+              }
+              for (const dup of open.slice(1)) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: dup.number, body: '중복 알림입니다. #' + canonical.number + '로 합치고 이 Issue는 자동으로 닫습니다. (' + checkedAt + ')' });
+                await github.rest.issues.update({ owner, repo, issue_number: dup.number, state: 'closed' });
+                console.log('vkh-reg-watch: closed duplicate #' + dup.number);
+              }
+              return canonical.number;
+            }
+
+            async function closeRecoveredFailures(checkedAt) {
+              const open = await listOpenAlerts();
+              for (const issue of open) {
+                const m = /<!-- vkh-reg-watch-changed:([^>]*?) -->/.exec(issue.body || '');
+                if (m && m[1].trim() === '') {
+                  await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: '접속 실패가 모두 해소되어 ' + checkedAt + ' 실행에서 자동으로 닫았습니다.' });
+                  await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
+                  console.log('vkh-reg-watch: closed recovered failure issue #' + issue.number);
+                }
+              }
+            }
+
+            // ---- 1. 6개 고시 순차 읽기 (요청 간 2초 간격) ----
+            const checkedAt = kstNow();
+            const observed = {};
+            const unreadable = [];
+            for (let i = 0; i < TARGETS.length; i++) {
+              const t = TARGETS[i];
+              if (i > 0) await sleep(REQUEST_GAP_MS);
+              try {
+                const r = await fetchPage(t.url);
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                const v = versionOf(r.text, t.kind);
+                if (!v) throw new Error('page reached but no version line found (layout change?)');
+                observed[t.id] = {
+                  name: t.name, kind: t.kind, url: t.url,
+                  version: v, sha256: sha256(v), checked_at: checkedAt,
+                };
+              } catch (e) {
+                unreadable.push({ id: t.id, name: t.name, url: t.url, error: String((e && e.message) || e) });
+              }
+            }
+
+            // ---- 2. 기준선 읽기(부재 시 첫 기록, 손상 시 fail-closed throw) & 비교 ----
+            let baseline = null;
+            if (fs.existsSync(BASELINE_PATH)) {
+              const rawBaseline = fs.readFileSync(BASELINE_PATH, 'utf8');
+              baseline = JSON.parse(rawBaseline); // 손상 JSON은 조용히 재시드하지 않고 throw (fail-closed)
+              if (!baseline || typeof baseline.notices !== 'object' || baseline.notices === null || Array.isArray(baseline.notices)) {
+                throw new Error('Corrupt baseline schema in ' + BASELINE_PATH + ': missing notices object');
+              }
+            }
+            const seeded = baseline === null;
+            if (seeded) {
+              baseline = {
+                schema: 1,
+                note: 'VKH regulation watch baseline — one entry per notice: normalized version line + sha256. Written by .github/workflows/vkh-reg-watch.yml. Do not edit by hand.',
+                created_at: checkedAt,
+                updated_at: checkedAt,
+                last_checked_at: checkedAt,
+                notices: {},
+              };
+            }
+
+            const findings = [];
+            let baselineTouched = false;
+            for (const t of TARGETS) {
+              const cur = observed[t.id];
+              if (!cur) continue; // 접속 실패: 기준선 유지
+              const prev = baseline.notices[t.id];
+              if (prev && prev.sha256 && prev.sha256 !== cur.sha256) {
+                findings.push({
+                  type: 'changed', id: t.id, name: t.name, url: t.url,
+                  previous: prev.version, prevSha: prev.sha256,
+                  version: cur.version, sha256: cur.sha256,
+                });
+              }
+              if (!prev || prev.sha256 !== cur.sha256 || prev.version !== cur.version) {
+                baseline.notices[t.id] = cur;
+                baselineTouched = true;
+              }
+            }
+            for (const u of unreadable) {
+              findings.push({ type: 'unreadable', id: u.id, name: u.name, url: u.url, error: u.error });
+            }
+            // 매 실행마다 last_checked_at 기록 → '변화 없음'과 '미실행' 구분 가능
+            baseline.last_checked_at = checkedAt;
+            if (baselineTouched) baseline.updated_at = checkedAt;
+            const shouldCommitBaseline = true;
+
+            let note = '';
+            if (seeded) {
+              note = '> 기준선 첫 기록(first run): 읽은 고시 ' + Object.keys(observed).length + '/6개의 현재 버전을 `' + BASELINE_PATH + '`에 저장했습니다. 첫 실행은 변경 알림을 내지 않습니다.';
+            }
+
+            // ---- 3. 알림 Issue → 기준선 커밋 (Issue 먼저: 커밋이 실패해도 알림은 남는다) ----
+            if (findings.length > 0) {
+              await upsertAlert(findings, checkedAt, note);
+              if (shouldCommitBaseline) {
+                try {
+                  await commitBaseline(baseline, (seeded ? 'chore(vkh-watch): seed regulation baseline (' : (baselineTouched ? 'chore(vkh-watch): update regulation baseline (' : 'chore(vkh-watch): record last_checked_at (')) + kstDate() + ')');
+                  console.log('vkh-reg-watch: baseline committed (' + Object.keys(observed).length + ' notices observed' + (seeded ? ', seeded' : '') + ')');
+                } catch (e) {
+                  core.setFailed('vkh-reg-watch: baseline commit failed — ' + String((e && e.message) || e));
+                }
+              }
+              if (unreadable.length > 0) core.warning('vkh-reg-watch: unreadable notices: ' + unreadable.map((u) => u.id + '=' + u.error).join('; '));
+              console.log('vkh-reg-watch: ' + findings.length + ' finding(s) — ' + findings.map((f) => f.type + ':' + f.id).join(', '));
+            } else {
+              if (shouldCommitBaseline) {
+                try {
+                  await commitBaseline(baseline, (seeded ? 'chore(vkh-watch): seed regulation baseline (' : (baselineTouched ? 'chore(vkh-watch): update regulation baseline (' : 'chore(vkh-watch): record last_checked_at (')) + kstDate() + ')');
+                  console.log('vkh-reg-watch: baseline committed (' + Object.keys(observed).length + ' notices' + (seeded ? ', seeded' : '') + ')');
+                } catch (e) {
+                  core.setFailed('vkh-reg-watch: baseline commit failed — ' + String((e && e.message) || e));
+                }
+              }
+              await closeRecoveredFailures(checkedAt);
+              console.log('vkh-reg-watch: all 6 notices read, no change (' + checkedAt + ')');
+            }
