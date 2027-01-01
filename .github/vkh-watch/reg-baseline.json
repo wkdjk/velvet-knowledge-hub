@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "note": "VKH regulation watch baseline — one entry per notice: normalized version line + sha256. Written by .github/workflows/vkh-reg-watch.yml. Do not edit by hand.",
+  "created_at": "2027-01-01 21:35 KST",
+  "updated_at": "2027-01-01 21:35 KST",
+  "last_checked_at": "2027-01-01 21:35 KST",
+  "notices": {}
+}
