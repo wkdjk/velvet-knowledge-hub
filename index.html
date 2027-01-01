@@ -244,7 +244,8 @@
     }
 
     .caveat-toggle {
-      display: none;
+      display: inline-flex;
+      margin-bottom: 4px;
       border: 0;
       background: transparent;
       padding: 0;
@@ -686,7 +687,7 @@
       const FALLBACK_NOTES_MSG = 'Scope notes are temporarily unavailable. Please refer to the source agencies and Glossary.';
 
       const FALLBACK_COVERAGE = 'Coverage: unavailable in snapshot metadata';
-      const FALLBACK_SOURCE = 'Source: see agency listing in About';
+      const FALLBACK_SOURCE = 'see agency listing in About';
       const YBM06_STD_OBS_IDS = { 'OBS-0181': true, 'OBS-0182': true, 'OBS-0183': true, 'OBS-0184': true, 'OBS-0185': true };
 
       const DATASETS = [
@@ -878,7 +879,7 @@
           json: 'data/yearbook_series.json',
           csv: 'data/yearbook_series.csv',
           question: 'Which annual velvet series exist, and how far do they run?',
-          agency: 'Source publications: Ministry of Food and Drug Safety (MFDS) Food and Drug Statistical Yearbook; Korean Medicine Yearbook; Animal and Plant Quarantine Agency (QIA) inspection statistics; Korea Institute of Oriental Medicine (KIOM) survey; Ministry of Agriculture, Food and Rural Affairs (MAFRA) livestock statistics',
+          agency: 'Ministry of Food and Drug Safety (MFDS) Food and Drug Statistical Yearbook; Korean Medicine Yearbook; Animal and Plant Quarantine Agency (QIA) inspection statistics; Korea Institute of Oriental Medicine (KIOM) survey; Ministry of Agriculture, Food and Rural Affairs (MAFRA) livestock statistics',
           unit: 'per series (display unit)',
           caveat: 'Annual series index; each series cites its issuing publication and unit; coverage and last year differ by series. Note (verification pending): two medicinal reference series list 2024 as their last year in the series index while Yearbook Observations already includes 2025 rows from newer annual releases. ',
           meaning: 'This tab catalogues annual series definitions. Actual annual values are in Yearbook Observations.',
@@ -909,7 +910,7 @@
           json: 'data/yearbook_observations.json',
           csv: 'data/yearbook_observations.csv',
           question: 'What are the annual values for each series?',
-          agency: 'Source publications: Ministry of Food and Drug Safety (MFDS) Food and Drug Statistical Yearbook; Korean Medicine Yearbook; Animal and Plant Quarantine Agency (QIA) inspection statistics; Korea Institute of Oriental Medicine (KIOM) survey; Ministry of Agriculture, Food and Rural Affairs (MAFRA) livestock statistics',
+          agency: 'Ministry of Food and Drug Safety (MFDS) Food and Drug Statistical Yearbook; Korean Medicine Yearbook; Animal and Plant Quarantine Agency (QIA) inspection statistics; Korea Institute of Oriental Medicine (KIOM) survey; Ministry of Agriculture, Food and Rural Affairs (MAFRA) livestock statistics',
           unit: 'native unit; KRW; NZ$ (fixed FX 800)',
           caveat: 'Annual observations from the cited source publications. Rows without a KRW or NZ$ conversion show —.',
           meaning: 'Each row holds one annual observation.',
@@ -968,17 +969,17 @@
         { key: 'PULLED_ON', term: 'pulled_on', def: 'Date the row was extracted from its source.' },
         { key: 'YM_INDEX', term: 'ym_index', def: 'Year-month numeric index (YYYYMM).' },
         { key: 'FX_RATE', term: 'FX_Rate', def: 'Fixed KRW/NZD conversion applied to monetary annual series (see data/notes.json for exact rate and row count).' },
-        { key: 'HFF', term: 'Health Functional Food (HFF) / "N/A (HFF)"', def: 'Food manufactured with functional ingredients regulated by the Ministry of Food and Drug Safety (MFDS). "N/A (HFF)" marks rows where the dual-use flag does not apply (716 product rows in this snapshot).' },
+        { key: 'HFF', term: 'Health Functional Food (HFF) / "N/A (HFF)"', def: 'Food manufactured with functional ingredients regulated by the Ministry of Food and Drug Safety (MFDS). "N/A (HFF)" marks rows where the dual-use flag does not apply{{hff_clause}}.' },
         { key: 'EVENTS', term: 'events (import inspection count)', def: 'Monthly count of import-inspection entries by exporting country and product line from the Animal and Plant Quarantine Agency (QIA). Whether each count represents a declaration, inspection, or shipment follows QIA reporting rules.' },
         { key: 'BASIS', term: 'Basis codes', def: 'Labels indicating how an annual figure is measured: nominal South Korean won (KRW_NOMINAL), physical weight in kilograms (PHYS_KG), item count (COUNT), animal headcount (HEAD), frozen-equivalent (FE), and dried-equivalent using a 0.33 factor (DE / 0.33).' },
-        { key: 'DUAL_USE', term: 'Domestic_Dual_Use (O / N)', def: 'Indicates whether a registered product may also be used in domestic channels (O = yes, 2,985 rows; N = no, 1,027 rows; N/A (HFF) = 716 rows; blank = 177 rows in this snapshot).' },
-        { key: 'SERIES_TYPE', term: 'Series_Type', def: 'Describes how an annual series is formed: directly reported from a publication (observed, 25 series), combined across series (composite, 6 series), or calculated (derived, 1 series).' }
+        { key: 'DUAL_USE', term: 'Domestic_Dual_Use (O / N)', def: 'Indicates whether a registered product may also be used in domestic channels{{dual_use_clause}}.' },
+        { key: 'SERIES_TYPE', term: 'Series_Type', def: 'Describes how an annual series is formed: directly reported from a publication (observed), combined across series (composite), or calculated (derived){{series_type_clause}}.' }
       ];
 
       const GLOSSARY_TECHNICAL_REFS = [
-        { key: 'ORIGIN_VERIFIED', term: 'Origin_Verified', def: 'Internal product origin verification flag (0% populated in this snapshot; formal verification procedure not yet defined).' },
-        { key: 'SOURCE_TIER', term: 'Source_Tier', def: 'Internal news outlet grouping (tiers 1–4; distribution across 728 rows: Tier 1: 23, Tier 2: 108, Tier 3: 549, Tier 4: 48). Not an external rating.' },
-        { key: 'CAN_AGGREGATE', term: 'Can_Aggregate', def: 'Internal flag marking whether a series may be summed with others (yes: 20, no: 12) to prevent double-counting or mixed units.' },
+        { key: 'ORIGIN_VERIFIED', term: 'Origin_Verified', def: 'Internal product origin verification flag{{origin_clause}}; formal verification procedure not yet defined.' },
+        { key: 'SOURCE_TIER', term: 'Source_Tier', def: 'Internal news outlet grouping (tiers 1–4{{source_tier_clause}}). Not an external rating.' },
+        { key: 'CAN_AGGREGATE', term: 'Can_Aggregate', def: 'Internal flag marking whether a series may be summed with others{{can_aggregate_clause}} to prevent double-counting or mixed units.' },
         { key: 'STATUS', term: 'Status values', def: 'Active enrichment workflow codes in the master Products spreadsheet. Included in the public JSON snapshot where populated (exact populated and blank row counts are served from snapshot metadata).' },
         { key: 'PANEL_REF', term: 'Panel_Ref', def: 'Internal panel grouping codes (M01–M12, X01) linking annual series to display labels.' },
         { key: 'SOURCE_ID', term: 'Source_ID (SRC-*)', def: 'Internal publication identifiers retained in CSV exports and source tables to trace rows back to the issuing agency publication.' }
@@ -1816,7 +1817,7 @@
       }
 
       function renderAboutView() {
-        const version = state.meta && state.meta.pipeline_version ? state.meta.pipeline_version : 'Not available';
+        const version = 'Beta snapshot';
         const updated = state.meta && state.meta.generated_at_kst ? formatKstTimestamp(state.meta.generated_at_kst) : 'Not available';
         const dsItems = DATASETS.map(function (ds) {
           return '<li><strong>' + escapeHtml(ds.label) + '</strong> — ' + escapeHtml(ds.question) +
@@ -1847,7 +1848,59 @@
         }
       }
 
+
+      // Glossary snapshot numbers come from data/meta.json metrics, never literals.
+      // Contract (exporter): products.metrics.{dual_use_counts{O,N,NA_HFF,blank},
+      // origin_verified_pct}, news_curation.metrics.source_tier_counts{"1".."4"},
+      // yearbook_series.metrics.{series_type_counts{observed,composite,derived},
+      // can_aggregate_counts{yes,no}}. A clause is shown only when every count is a
+      // number and the counts sum to that table's meta row_count; otherwise the
+      // clause states the count is not declared, so stale figures cannot reappear.
+      function glossaryClauses() {
+        const tables = (state.meta && state.meta.tables) || {};
+        function counts(tableKey, metricKey, keys) {
+          const t = tables[tableKey];
+          const m = t && t.metrics && typeof t.metrics === 'object' ? t.metrics[metricKey] : null;
+          if (!m || typeof t.row_count !== 'number') return null;
+          let sum = 0;
+          for (const k of keys) {
+            if (typeof m[k] !== 'number') return null;
+            sum += m[k];
+          }
+          return sum === t.row_count ? m : null;
+        }
+        const fmt = function (n) { return n.toLocaleString('en-NZ'); };
+        const dual = counts('products', 'dual_use_counts', ['O', 'N', 'NA_HFF', 'blank']);
+        const tier = counts('news_curation', 'source_tier_counts', ['1', '2', '3', '4']);
+        const stype = counts('yearbook_series', 'series_type_counts', ['observed', 'composite', 'derived']);
+        const canAgg = counts('yearbook_series', 'can_aggregate_counts', ['yes', 'no']);
+        const prodMetrics = tables.products && typeof tables.products.metrics === 'object' ? tables.products.metrics : null;
+        const originPct = prodMetrics && typeof prodMetrics.origin_verified_pct === 'number'
+          ? prodMetrics.origin_verified_pct : null;
+        return {
+          hff_clause: dual ? ' (' + fmt(dual.NA_HFF) + ' product rows in this snapshot)' : ' (row count not declared in snapshot metadata)',
+          dual_use_clause: dual
+            ? ' (O = yes, ' + fmt(dual.O) + ' rows; N = no, ' + fmt(dual.N) + ' rows; N/A (HFF) = ' + fmt(dual.NA_HFF) + ' rows; blank = ' + fmt(dual.blank) + ' rows in this snapshot)'
+            : ' (O = yes; N = no; N/A (HFF) and blank counts not declared in snapshot metadata)',
+          series_type_clause: stype
+            ? ' (' + fmt(stype.observed) + ' observed, ' + fmt(stype.composite) + ' composite, ' + fmt(stype.derived) + ' derived series in this snapshot)'
+            : ' (series counts not declared in snapshot metadata)',
+          origin_clause: originPct !== null ? ' (' + originPct + '% populated in this snapshot)' : ' (populated share not declared in snapshot metadata)',
+          source_tier_clause: tier
+            ? '; distribution across ' + fmt(tables.news_curation.row_count) + ' rows: Tier 1: ' + fmt(tier['1']) + ', Tier 2: ' + fmt(tier['2']) + ', Tier 3: ' + fmt(tier['3']) + ', Tier 4: ' + fmt(tier['4'])
+            : '; distribution not declared in snapshot metadata',
+          can_aggregate_clause: canAgg ? ' (yes: ' + fmt(canAgg.yes) + ', no: ' + fmt(canAgg.no) + ')' : ' (counts not declared in snapshot metadata)'
+        };
+      }
+
+      function fillGlossaryDef(def, clauses) {
+        return String(def).replace(/\{\{([a-z_]+)\}\}/g, function (whole, key) {
+          return Object.prototype.hasOwnProperty.call(clauses, key) ? clauses[key] : '';
+        });
+      }
+
       function renderGlossaryView(focusTerm) {
+        const clauses = glossaryClauses();
         let pendingCount = 0;
         const items = GLOSSARY_TERMS.map(function (t) {
           const isPending = /definition pending/i.test(t.def);
@@ -1855,10 +1908,10 @@
           const statusTag = isPending
             ? ' <span class="badge badge-warn glossary-status">Pending</span>'
             : ' <span class="badge glossary-status">Confirmed</span>';
-          return '<li id="term-' + escapeHtml(t.key) + '" tabindex="-1"><strong>' + escapeHtml(t.term) + ':</strong> ' + escapeHtml(t.def) + statusTag + '</li>';
+          return '<li id="term-' + escapeHtml(t.key) + '" tabindex="-1"><strong>' + escapeHtml(t.term) + ':</strong> ' + escapeHtml(fillGlossaryDef(t.def, clauses)) + statusTag + '</li>';
         }).join('');
         const techItems = GLOSSARY_TECHNICAL_REFS.map(function (t) {
-          return '<li id="term-' + escapeHtml(t.key) + '" tabindex="-1"><strong>' + escapeHtml(t.term) + ':</strong> ' + escapeHtml(t.def) + '</li>';
+          return '<li id="term-' + escapeHtml(t.key) + '" tabindex="-1"><strong>' + escapeHtml(t.term) + ':</strong> ' + escapeHtml(fillGlossaryDef(t.def, clauses)) + '</li>';
         }).join('');
         const confirmedCount = GLOSSARY_TERMS.length - pendingCount;
         el.glossaryView.innerHTML =
@@ -2541,14 +2594,13 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           state.meta = normalizeLegacyMeta(await res.json());
           state.baselineYmd = extractBaselineDate(state.meta.observed_at_kst || state.meta.generated_at_kst);
-          const pVer = state.meta.pipeline_version ? String(state.meta.pipeline_version) : 'Not available';
           const gen = state.meta.generated_at_kst ? formatKstTimestamp(state.meta.generated_at_kst) : 'Not available';
           const total = typeof state.meta.total_rows === 'number'
             ? state.meta.total_rows.toLocaleString('en-NZ') + ' records'
             : 'Not available';
-          el.metaSummary.textContent = 'Pipeline ' + pVer + ' · Updated ' + gen + ' · ' + total;
+          el.metaSummary.textContent = 'Beta snapshot · Updated ' + gen + ' · ' + total;
           el.versionFooter.textContent = 'VKH ' + UI_VERSION;
-          if (state.meta.pipeline_version) el.versionFooter.title = 'Pipeline: ' + state.meta.pipeline_version + ' · UI: ' + UI_VERSION;
+          el.versionFooter.title = 'UI: ' + UI_VERSION;
         } catch (err) {
           console.error('VKH metadata load failed:', err);
           state.meta = null;
@@ -2623,6 +2675,11 @@
           el.copyFeedback.textContent = 'Press Ctrl/⌘+C to copy: ' + fullUrl;
         }
       });
+
+      if (window.matchMedia && window.matchMedia('(min-width: 1024px)').matches) {
+        el.caveatBody.classList.remove('collapsed');
+        el.caveatToggle.setAttribute('aria-expanded', 'true');
+      }
 
       el.caveatToggle.addEventListener('click', function () {
         const expanded = el.caveatToggle.getAttribute('aria-expanded') === 'true';
