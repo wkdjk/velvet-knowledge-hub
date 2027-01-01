@@ -1,0 +1,577 @@
+{
+  "schema": 1,
+  "note": "VKH yearbook watch baseline — per series: the attachment link list the board shows (url + title/name). Written by .github/workflows/vkh-yearbook-watch.yml. Do not edit by hand.",
+  "created_at": "2027-01-01 21:35 KST",
+  "updated_at": "2027-01-01 21:35 KST",
+  "last_checked_at": "2027-01-01 21:35 KST",
+  "series": {
+    "MFDS-Food-Drug-Statistical-Yearbook": {
+      "items": [
+        {
+          "seq": 30725,
+          "file_seq": 1,
+          "title": "2026년 식품의약품통계연보(제28호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30725&data_tp=A&file_seq=1",
+          "size": 15672819
+        },
+        {
+          "seq": 30724,
+          "file_seq": 1,
+          "title": "2025년 식품의약품통계연보(제27호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30724&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30723,
+          "file_seq": 1,
+          "title": "2024년 식품의약품통계연보(제26호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30723&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 1,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 2,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=2"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 3,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=3"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 4,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=4"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 5,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=5"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 6,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=6"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 7,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=7"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 8,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=8"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 9,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=9"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 10,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=10"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 11,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=11"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 12,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=12"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 13,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=13"
+        },
+        {
+          "seq": 30722,
+          "file_seq": 14,
+          "title": "2023년 식품의약품통계연보(제25호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30722&data_tp=A&file_seq=14"
+        },
+        {
+          "seq": 30721,
+          "file_seq": 3,
+          "title": "2022년 식품의약품통계연보(제24호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30721&data_tp=A&file_seq=3"
+        },
+        {
+          "seq": 30721,
+          "file_seq": 4,
+          "title": "2022년 식품의약품통계연보(제24호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30721&data_tp=A&file_seq=4"
+        },
+        {
+          "seq": 30721,
+          "file_seq": 6,
+          "title": "2022년 식품의약품통계연보(제24호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30721&data_tp=A&file_seq=6"
+        },
+        {
+          "seq": 30720,
+          "file_seq": 1,
+          "title": "2021년 식품의약품통계연보(제23호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30720&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30720,
+          "file_seq": 2,
+          "title": "2021년 식품의약품통계연보(제23호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30720&data_tp=A&file_seq=2"
+        },
+        {
+          "seq": 30719,
+          "file_seq": 1,
+          "title": "2020년 식품의약품통계연보(제22호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30719&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30718,
+          "file_seq": 1,
+          "title": "2019년 식품의약품통계연보 제21호",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30718&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30714,
+          "file_seq": 1,
+          "title": "2018년 식품의약품통계연보(제20호)",
+          "url": "https://www.mfds.go.kr/brd/m_371/down.do?brd_id=stat0016&seq=30714&data_tp=A&file_seq=1"
+        }
+      ],
+      "checked_at": "2027-01-01 21:35 KST"
+    },
+    "MFDS-Imported-Food-Inspection-Yearbook": {
+      "items": [
+        {
+          "seq": 31113,
+          "file_seq": 1,
+          "title": "2026년도 수입식품등 검사연보(2025년 실적)",
+          "url": "https://www.mfds.go.kr/brd/m_376/down.do?brd_id=stat0019&seq=31113&data_tp=A&file_seq=1",
+          "size": 13117043
+        },
+        {
+          "seq": 31112,
+          "file_seq": 1,
+          "title": "2025년 수입식품 등 검사연보(2024년 실적)",
+          "url": "https://www.mfds.go.kr/brd/m_376/down.do?brd_id=stat0019&seq=31112&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 31111,
+          "file_seq": 1,
+          "title": "2024년도 수입식품 등 검사연보(2023년도 실적)",
+          "url": "https://www.mfds.go.kr/brd/m_376/down.do?brd_id=stat0019&seq=31111&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 31110,
+          "file_seq": 1,
+          "title": "2023 수입식품등 검사연보(2022년 실적)",
+          "url": "https://www.mfds.go.kr/brd/m_376/down.do?brd_id=stat0019&seq=31110&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 31109,
+          "file_seq": 1,
+          "title": "2022년도 수입식품등 검사연보(2021년 실적)",
+          "url": "https://www.mfds.go.kr/brd/m_376/down.do?brd_id=stat0019&seq=31109&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 31109,
+          "file_seq": 2,
+          "title": "2022년도 수입식품등 검사연보(2021년 실적)",
+          "url": "https://www.mfds.go.kr/brd/m_376/down.do?brd_id=stat0019&seq=31109&data_tp=A&file_seq=2"
+        },
+        {
+          "seq": 31108,
+          "file_seq": 1,
+          "title": "2021년도 수입식품등 검사연보(2020년 실적)",
+          "url": "https://www.mfds.go.kr/brd/m_376/down.do?brd_id=stat0019&seq=31108&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 31107,
+          "file_seq": 1,
+          "title": "2020년도 수입식품등 검사연보(2019년 실적)",
+          "url": "https://www.mfds.go.kr/brd/m_376/down.do?brd_id=stat0019&seq=31107&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 31106,
+          "file_seq": 1,
+          "title": "2019년도 수입식품등 검사연보(2018년 실적)",
+          "url": "https://www.mfds.go.kr/brd/m_376/down.do?brd_id=stat0019&seq=31106&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 31105,
+          "file_seq": 1,
+          "title": "2018년도 수입식품등 검사연보(2017년 실적)",
+          "url": "https://www.mfds.go.kr/brd/m_376/down.do?brd_id=stat0019&seq=31105&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30847,
+          "file_seq": 1,
+          "title": "2017년도 수입식품등 검사연보(2016년도 실적)",
+          "url": "https://www.mfds.go.kr/brd/m_376/down.do?brd_id=stat0019&seq=30847&data_tp=A&file_seq=1"
+        }
+      ],
+      "checked_at": "2027-01-01 21:35 KST"
+    },
+    "MFDS-Food-Production-Performance": {
+      "items": [
+        {
+          "seq": 30211,
+          "file_seq": 1,
+          "title": "2025년 식품 등의 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30211&data_tp=A&file_seq=1",
+          "size": 8355853
+        },
+        {
+          "seq": 30210,
+          "file_seq": 1,
+          "title": "2024년 식품 등의 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30210&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30209,
+          "file_seq": 1,
+          "title": "2023년 식품 등의 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30209&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30208,
+          "file_seq": 1,
+          "title": "2022년 식품 등의 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30208&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30207,
+          "file_seq": 2,
+          "title": "2021년 식품 등의 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30207&data_tp=A&file_seq=2"
+        },
+        {
+          "seq": 30207,
+          "file_seq": 3,
+          "title": "2021년 식품 등의 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30207&data_tp=A&file_seq=3"
+        },
+        {
+          "seq": 30205,
+          "file_seq": 1,
+          "title": "2020년 식품 등의 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30205&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30205,
+          "file_seq": 2,
+          "title": "2020년 식품 등의 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30205&data_tp=A&file_seq=2"
+        },
+        {
+          "seq": 30200,
+          "file_seq": 1,
+          "title": "2019년 식품 등 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30200&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30200,
+          "file_seq": 2,
+          "title": "2019년 식품 등 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30200&data_tp=A&file_seq=2"
+        },
+        {
+          "seq": 30198,
+          "file_seq": 1,
+          "title": "2018년 식품 등 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30198&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30198,
+          "file_seq": 2,
+          "title": "2018년 식품 등 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30198&data_tp=A&file_seq=2"
+        },
+        {
+          "seq": 30197,
+          "file_seq": 1,
+          "title": "2014년 건강기능식품 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30197&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30196,
+          "file_seq": 1,
+          "title": "2013년 건강기능식품 생산실적 통계",
+          "url": "https://www.mfds.go.kr/brd/m_374/down.do?brd_id=stat0018&seq=30196&data_tp=A&file_seq=1"
+        }
+      ],
+      "checked_at": "2027-01-01 21:35 KST"
+    },
+    "MFDS-Food-Drug-Industry-Trend-Statistics": {
+      "items": [
+        {
+          "seq": 30878,
+          "file_seq": 1,
+          "title": "2025년 식품의약품 산업동향통계",
+          "url": "https://www.mfds.go.kr/brd/m_382/down.do?brd_id=stat0020&seq=30878&data_tp=A&file_seq=1",
+          "size": 4058428
+        },
+        {
+          "seq": 30877,
+          "file_seq": 1,
+          "title": "2024년 식품의약품 산업동향통계",
+          "url": "https://www.mfds.go.kr/brd/m_382/down.do?brd_id=stat0020&seq=30877&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30876,
+          "file_seq": 1,
+          "title": "2023년 식품의약품 산업동향통계",
+          "url": "https://www.mfds.go.kr/brd/m_382/down.do?brd_id=stat0020&seq=30876&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30875,
+          "file_seq": 1,
+          "title": "2022년 식품의약품 산업동향통계",
+          "url": "https://www.mfds.go.kr/brd/m_382/down.do?brd_id=stat0020&seq=30875&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30875,
+          "file_seq": 2,
+          "title": "2022년 식품의약품 산업동향통계",
+          "url": "https://www.mfds.go.kr/brd/m_382/down.do?brd_id=stat0020&seq=30875&data_tp=A&file_seq=2"
+        },
+        {
+          "seq": 30874,
+          "file_seq": 1,
+          "title": "2021년 식품의약품 산업동향통계",
+          "url": "https://www.mfds.go.kr/brd/m_382/down.do?brd_id=stat0020&seq=30874&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30873,
+          "file_seq": 1,
+          "title": "2020년 식품의약품 산업동향통계",
+          "url": "https://www.mfds.go.kr/brd/m_382/down.do?brd_id=stat0020&seq=30873&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30872,
+          "file_seq": 1,
+          "title": "2019년 식품의약품산업동향통계",
+          "url": "https://www.mfds.go.kr/brd/m_382/down.do?brd_id=stat0020&seq=30872&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30871,
+          "file_seq": 1,
+          "title": "2018년 식품의약품 산업동향통계",
+          "url": "https://www.mfds.go.kr/brd/m_382/down.do?brd_id=stat0020&seq=30871&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 30870,
+          "file_seq": 1,
+          "title": "2017년 식품의약품 산업동향통계",
+          "url": "https://www.mfds.go.kr/brd/m_382/down.do?brd_id=stat0020&seq=30870&data_tp=A&file_seq=1"
+        },
+        {
+          "seq": 25209,
+          "file_seq": 1,
+          "title": "2016년 식품의약품 산업동향통계",
+          "url": "https://www.mfds.go.kr/brd/m_382/down.do?brd_id=stat0020&seq=25209&data_tp=A&file_seq=1"
+        }
+      ],
+      "checked_at": "2027-01-01 21:35 KST"
+    },
+    "Korean-Medicine-Yearbook": {
+      "items": [
+        {
+          "seq": 2,
+          "name": "2009 한국한의약연감.PDF",
+          "size_text": "14.34MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=2"
+        },
+        {
+          "seq": 3,
+          "name": "2010 한국한의약연감.PDF",
+          "size_text": "23.31MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=3"
+        },
+        {
+          "seq": 4,
+          "name": "2011 한국한의약연감.pdf",
+          "size_text": "14.1MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=4"
+        },
+        {
+          "seq": 5,
+          "name": "2012 한국한의약연감.pdf",
+          "size_text": "11.67MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=5"
+        },
+        {
+          "seq": 6,
+          "name": "2013 한국한의약연감.pdf",
+          "size_text": "16.59MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=6"
+        },
+        {
+          "seq": 7,
+          "name": "2014 한국한의약연감.pdf",
+          "size_text": "6.58MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=7"
+        },
+        {
+          "seq": 8,
+          "name": "2015 한국한의약연감.pdf",
+          "size_text": "7.85MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=8"
+        },
+        {
+          "seq": 9,
+          "name": "2016 한국한의약연감.pdf",
+          "size_text": "8.25MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=9"
+        },
+        {
+          "seq": 10,
+          "name": "2017 한국한의약연감.pdf",
+          "size_text": "67.37MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=10"
+        },
+        {
+          "seq": 11,
+          "name": "2018 한국한의약연감.pdf",
+          "size_text": "87.67MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=11"
+        },
+        {
+          "seq": 12,
+          "name": "2019 한국한의약연감.pdf",
+          "size_text": "46.15MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=12"
+        },
+        {
+          "seq": 13,
+          "name": "2020_한국한의약연감.pdf",
+          "size_text": "48.87MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=13"
+        },
+        {
+          "seq": 14,
+          "name": "2021_한국한의약연감.pdf",
+          "size_text": "49.94MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=14"
+        },
+        {
+          "seq": 15,
+          "name": "2022_한국한의약연감.pdf",
+          "size_text": "48.25MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=15"
+        },
+        {
+          "seq": 16,
+          "name": "2023_한국한의약연감.pdf",
+          "size_text": "50.81MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=16"
+        },
+        {
+          "seq": 17,
+          "name": "2024_한국한의약연감.pdf",
+          "size_text": "119.63MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=43&seq=17"
+        }
+      ],
+      "checked_at": "2027-01-01 21:35 KST"
+    },
+    "KIOM-Korean-Medicine-Industry-Survey": {
+      "items": [
+        {
+          "seq": 1,
+          "name": "한의약산업실태조사_표지.gif",
+          "size_text": "33.71KB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=46&seq=1"
+        },
+        {
+          "seq": 2,
+          "name": "(배포용)+2014년도+한의약산업+실태조사(통계집)2.pdf",
+          "size_text": "13.34MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=46&seq=2"
+        },
+        {
+          "seq": 3,
+          "name": "(배포용)_2016년 한의약산업실태조사 통계집.pdf",
+          "size_text": "14.36MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=46&seq=3"
+        },
+        {
+          "seq": 4,
+          "name": "(배포용)_2018년 한의약산업실태조사(통계집).pdf",
+          "size_text": "8.76MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=46&seq=4"
+        },
+        {
+          "seq": 5,
+          "name": "(배포용)_2020년 한의약산업실태조사_통계집.pdf.pdf",
+          "size_text": "13.85MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=46&seq=5"
+        },
+        {
+          "seq": 6,
+          "name": "(배포용)_2021년_한의약산업실태조사_통계집.pdf",
+          "size_text": "19.55MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=46&seq=6"
+        },
+        {
+          "seq": 7,
+          "name": "(배포용)_2023년_기준_한의약산업실태조사_결과보고서(통계집).pdf",
+          "size_text": "14.17MB",
+          "url": "https://kiom.re.kr/galleryDownload.es?bid=0003&list_no=46&seq=7"
+        }
+      ],
+      "checked_at": "2027-01-01 21:35 KST"
+    },
+    "NIKOM-Korean-Medicine-Utilization-Survey": {
+      "items": [
+        {
+          "board_idx": 567883,
+          "file_idx": 37431,
+          "title": "2025 한약소비 실태조사-기초보고서",
+          "name": "2025년 한약소비 실태조사_기초보고서_본편.pdf",
+          "url": "https://nikom.or.kr/board/boardFile/download/142/567883/37431.do"
+        },
+        {
+          "board_idx": 567883,
+          "file_idx": 37432,
+          "title": "2025 한약소비 실태조사-기초보고서",
+          "name": "2025년 한약소비 실태조사_기초보고서_부록편.pdf",
+          "url": "https://nikom.or.kr/board/boardFile/download/142/567883/37432.do"
+        }
+      ],
+      "checked_at": "2027-01-01 21:35 KST"
+    },
+    "MAFRA-Other-Livestock-Statistics": {
+      "items": [
+        {
+          "attachment_id": 592190,
+          "name": "2024년 기타가축통계.pdf",
+          "size_text": "1167 KB",
+          "url": "https://www.mafra.go.kr/bbs/home/795/592190/download.do"
+        }
+      ],
+      "checked_at": "2027-01-01 21:35 KST"
+    }
+  }
+}
