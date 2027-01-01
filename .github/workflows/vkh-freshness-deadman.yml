@@ -1,6 +1,12 @@
-# VKH Freshness Dead-Man Monitoring Workflow v3.2.6 (DRAFT — Drive text only; no logic diff vs v3.2.5)
-# Reference: Integrated Design Doc v10.2 §4.7 + Row 422/423 Block (마) (Ref_ID: VKH-OPS-REDESIGN-1230)
-# Schedule: Daily 09:00 KST (00:00 UTC)
+# VKH Freshness Dead-Man & Live Smoke-Check Workflow v3.2.7-r4 (DRAFT — Drive text only)
+# Addresses all 7 YAML blockers from 마(M)실장 Log 467 (VKH-IMPL-V327-R2-1231).
+# Schedule: Daily 09:00 KST (00:00 UTC).
+# Unpause checklist (⑨):
+#   1) Run setupTriggersOnce() in Apps Script (re-creates exact 5/5 required triggers)
+#   2) Verify BOTH Script Property VKH_PAUSE='0' AND GitHub repo variable VKH_PAUSE='0'
+#      VKH_PAUSE policy (case-insensitive, trimmed): '1'/'true'/'yes' => paused (skip, exit 0);
+#      '0'/'false'/unset/empty => run; any other unexpected/typo value => FAIL-CLOSED (exit 1).
+#   3) Re-enable this workflow in GitHub Actions UI
 
 name: VKH Freshness Dead-Man Check
 
@@ -8,6 +14,14 @@ on:
   schedule:
     - cron: '0 0 * * *' # 09:00 KST daily
   workflow_dispatch:
+    inputs:
+      dry_run_alert_key:
+        description: 'Optional isolated test key (e.g. dryrun:test-dedup) — no-email review_due dedupe check'
+        required: false
+        default: ''
+  workflow_run:
+    workflows: ['pages build and deployment']
+    types: [completed]
 
 permissions:
   contents: read
@@ -19,18 +33,46 @@ concurrency:
 
 jobs:
   check-freshness:
+    if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
+    env:
+      VKH_PAUSE: ${{ vars.VKH_PAUSE }}
+      VKH_V327_DEPLOYED_AT: ${{ vars.VKH_V327_DEPLOYED_AT }}
     steps:
+      - name: Check VKH_PAUSE kill switch
+        id: pause
+        run: |
+          VKH_PAUSE_NORM="$(printf '%s' "${VKH_PAUSE:-}" | tr '[:upper:]' '[:lower:]' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          case "${VKH_PAUSE_NORM}" in
+            1|true|yes)
+              echo "paused=true" >> "$GITHUB_OUTPUT"
+              echo "VKH_PAUSE=${VKH_PAUSE} — skipping dead-man check without writes."
+              ;;
+            0|false|"")
+              echo "paused=false" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "paused=true" >> "$GITHUB_OUTPUT"
+              echo "ERROR: Invalid VKH_PAUSE value '${VKH_PAUSE}' (allowed: 1/true/yes/0/false/unset). Failing closed." >&2
+              exit 1
+              ;;
+          esac
+
       - name: Checkout repository (read-only)
+        if: steps.pause.outputs.paused != 'true'
         uses: actions/checkout@v4
 
-      - name: Check data/meta.json (validity, future/NaN, pagination dedupe, auto-close on recovery)
+      - name: Evaluate freshness, snapshot, closed-issue matrix, and dedupe alerts
+        if: steps.pause.outputs.paused != 'true'
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
+            const crypto = require('crypto');
 
-            const PINNED_FRESHNESS_DAYS = {
+            const ASSIGNEE = 'wkdjk';
+            const UNSEEDED_GRACE_HOURS = 48;
+            const PINNED_VERIFY_EVERY_DAYS = {
               products: 35,
               stats_qia_monthly: 45,
               stats_kcs_monthly: 45,
@@ -42,48 +84,51 @@ jobs:
               regulations: 90,
             };
 
-            function isValidYmd(y, m, d) {
-              if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return false;
-              const dt = new Date(Date.UTC(y, m - 1, d));
-              return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+            function isValidYmd(str) {
+              const s = String(str || '').trim();
+              const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+              if (!m) return false;
+              const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+              if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+              const dt = new Date(Date.UTC(y, mo - 1, d));
+              return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
             }
 
-            function periodEndYmd(val, precision) {
-              const s = String(val || '').trim();
-              if (precision === 'day') {
-                const compact = s.match(/^(\d{4})(\d{2})(\d{2})$/);
-                if (compact) {
-                  const y = Number(compact[1]), mo = Number(compact[2]), d = Number(compact[3]);
-                  return isValidYmd(y, mo, d) ? `${compact[1]}-${compact[2]}-${compact[3]}` : '';
-                }
-                const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-                if (!m || !isValidYmd(Number(m[1]), Number(m[2]), Number(m[3]))) return '';
-                return s;
-              }
-              if (precision === 'month') {
-                const m = s.match(/^(\d{4})-(\d{2})$/) || s.match(/^(\d{4})(\d{2})$/);
-                if (!m) return '';
-                const y = Number(m[1]), mo = Number(m[2]);
-                if (y < 1900 || y > 2100 || mo < 1 || mo > 12) return '';
-                const last = new Date(Date.UTC(y, mo, 0)).getUTCDate();
-                return `${y}-${String(mo).padStart(2, '0')}-${String(last).padStart(2, '0')}`;
-              }
-              if (precision === 'year') {
-                return /^\d{4}$/.test(s) ? `${s}-12-31` : '';
-              }
-              return '';
+            function computeMaterialFp(materialObj) {
+              const canonical = JSON.stringify({
+                status: materialObj.status || '',
+                detected_notice_id: materialObj.detected_notice_id || null,
+                export_failure_code: materialObj.export_failure_code || null,
+                schema_violation: materialObj.schema_violation || null,
+              });
+              return crypto.createHash('sha256').update(canonical).digest('hex').slice(0, 16);
             }
 
-            // Paginate ALL open issues (handles 100+ issues cleanly — Block (마))
-            async function listAllOpenIssues() {
-              // Fix (나): Deduplicate strictly by issue.number to prevent canonical self-close on pagination shift.
+            function parseAlertMarker(body) {
+              const m = String(body || '').match(/<!--\s*vkh-alert-key:([^\s]+)\s+vkh-fp:([^\s]+)\s*-->/);
+              return m ? { key: m[1], fp: m[2] } : null;
+            }
+
+            // Fix 7: Select canonical Issue deterministically: prefer OPEN first, then lowest issue.number.
+            function selectCanonicalIssue(matching) {
+              if (!matching || matching.length === 0) return null;
+              return matching.slice().sort((a, b) => {
+                const aOpen = a.state === 'open' ? 0 : 1;
+                const bOpen = b.state === 'open' ? 0 : 1;
+                if (aOpen !== bOpen) return aOpen - bOpen;
+                return a.number - b.number;
+              })[0];
+            }
+
+            async function listAllAlertIssues() {
               const byNumber = new Map();
               let page = 1;
               while (true) {
                 const { data } = await github.rest.issues.listForRepo({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
-                  state: 'open',
+                  state: 'all',
+                  labels: 'vkh-alert',
                   per_page: 100,
                   page,
                 });
@@ -99,141 +144,505 @@ jobs:
               return Array.from(byNumber.values());
             }
 
-            async function upsertAlertIssue(openIssues, fingerprint, title, body, todayKst) {
-              const marker = `<!-- vkh-fingerprint:${fingerprint} -->`;
-              // Fix ⑤: Find ALL matching open issues; keep lowest-numbered canonical issue & auto-close extras.
-              const matches = openIssues
-                .filter((i) => (i.body || '').includes(marker))
-                .sort((a, b) => a.number - b.number);
-              const fullBody = `${body}\n\n${marker}`;
-              if (matches.length > 0) {
-                const canonical = matches[0];
+            // Fix 7: Closed Issue transition matrix matches code 1:1:
+            // - status === 'ok': open -> 1 recovery comment + close; closed -> keep closed (no churn)
+            // - closed + same (key, fp): keep closed (NO reopen, NO comment, NO duplicate)
+            // - closed + different fp (material change OR escalated status): reopen + strip ack + comment
+            // - open + same (key, fp): NO comment (idempotent — 2nd consecutive dispatch = 0 comments)
+            // - open + different fp: update + strip ack + comment (+ assign on action_required)
+            async function reconcileAlert({ allIssues, key, status, material, title, bodyText }) {
+              const fp = computeMaterialFp(material);
+              const marker = `<!-- vkh-alert-key:${key} vkh-fp:${fp} -->`;
+              const fullBody = `${bodyText}\n\n${marker}`;
+              const matching = allIssues.filter((i) => {
+                const parsed = parseAlertMarker(i.body);
+                return parsed && parsed.key === key;
+              });
+              const canonical = selectCanonicalIssue(matching);
+              const prevParsed = canonical ? parseAlertMarker(canonical.body) : null;
+              const sameFp = Boolean(prevParsed && prevParsed.fp === fp);
+
+              if (status === 'ok') {
+                const okMarker = `<!-- vkh-alert-key:${key} vkh-fp:ok -->`;
+                const okBody = `${bodyText}\n\n${okMarker}`;
+                if (canonical && canonical.state === 'open') {
+                  await github.rest.issues.createComment({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: canonical.number,
+                    body: `Recovered to ok. Closing automatically.`,
+                  });
+                  await github.rest.issues.update({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: canonical.number,
+                    state: 'closed',
+                    body: okBody,
+                  });
+                  return { action: 'closed_ok', issueNumber: canonical.number, commented: true };
+                }
+                // Fix (가): Even if already closed (e.g. manual close), reset marker to vkh-fp:ok on recovery
+                // so a subsequent identical failure recurrence properly reopens instead of silently suppressing.
+                if (canonical && canonical.state === 'closed' && (!prevParsed || prevParsed.fp !== 'ok')) {
+                  await github.rest.issues.update({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: canonical.number,
+                    body: okBody,
+                  });
+                  return { action: 'closed_marker_reset_ok', issueNumber: canonical.number, commented: false };
+                }
+                return { action: 'noop_closed', issueNumber: canonical ? canonical.number : null, commented: false };
+              }
+
+              if (!canonical) {
+                const created = await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title,
+                  labels: ['vkh-alert'],
+                  assignees: status === 'action_required' ? [ASSIGNEE] : [],
+                  body: fullBody,
+                });
+                return { action: 'created', issueNumber: created.data.number, commented: false };
+              }
+
+              const existingLabels = (canonical.labels || []).map((l) => (typeof l === 'string' ? l : l.name));
+              const labelsWithoutAck = existingLabels.filter((l) => !l.startsWith('ack:'));
+              if (!labelsWithoutAck.includes('vkh-alert')) labelsWithoutAck.push('vkh-alert');
+
+              if (canonical.state === 'closed') {
+                if (sameFp) {
+                  return { action: 'kept_closed_same_fp', issueNumber: canonical.number, commented: false };
+                }
                 await github.rest.issues.update({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
                   issue_number: canonical.number,
+                  state: 'open',
                   title,
+                  labels: labelsWithoutAck,
+                  assignees: status === 'action_required' ? [ASSIGNEE] : [],
                   body: fullBody,
                 });
-                const duplicatesClosed = [];
-                for (const dup of matches.slice(1)) {
-                  await github.rest.issues.createComment({
-                    owner: context.repo.owner,
-                    repo: context.repo.repo,
-                    issue_number: dup.number,
-                    body: `Duplicate active alert merged into #${canonical.number} as of ${todayKst || 'today'} (KST). Closing duplicate automatically.`,
-                  });
-                  await github.rest.issues.update({
-                    owner: context.repo.owner,
-                    repo: context.repo.repo,
-                    issue_number: dup.number,
-                    state: 'closed',
-                  });
-                  duplicatesClosed.push(dup.number);
-                }
-                return { action: 'updated', issueNumber: canonical.number, duplicatesClosed };
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: canonical.number,
+                  body: `Reopened on material change (status=${status}, fp=${fp}). Previous ack label cleared.`,
+                });
+                return { action: 'reopened_material_change', issueNumber: canonical.number, commented: true };
               }
-              const created = await github.rest.issues.create({
+
+              if (sameFp) {
+                return { action: 'noop_same_fp', issueNumber: canonical.number, commented: false };
+              }
+              await github.rest.issues.update({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
+                issue_number: canonical.number,
                 title,
+                labels: labelsWithoutAck,
+                assignees: status === 'action_required' ? [ASSIGNEE] : [],
                 body: fullBody,
               });
-              return { action: 'created', issueNumber: created.data.number, duplicatesClosed: [] };
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: canonical.number,
+                body: `Material change detected (status=${status}, fp=${fp}). Previous ack label cleared.`,
+              });
+              return { action: 'updated_material_change', issueNumber: canonical.number, commented: true };
             }
 
-            async function closeResolvedIssues(openIssues, activeFingerprint, todayKst) {
-              const closed = [];
-              for (const issue of openIssues) {
-                const body = issue.body || '';
-                const isVkhAlert = body.includes('<!-- vkh-fingerprint:freshness:') || body.includes('<!-- vkh-fingerprint:meta-parse-failure -->');
-                const isActive = activeFingerprint && body.includes(`<!-- vkh-fingerprint:${activeFingerprint} -->`);
-                if (isVkhAlert && !isActive) {
-                  await github.rest.issues.createComment({
-                    owner: context.repo.owner,
-                    repo: context.repo.repo,
-                    issue_number: issue.number,
-                    body: `Resolved as of ${todayKst} (KST). Closing automatically.`,
-                  });
-                  await github.rest.issues.update({
-                    owner: context.repo.owner,
-                    repo: context.repo.repo,
-                    issue_number: issue.number,
-                    state: 'closed',
-                  });
-                  closed.push(issue.number);
-                }
+            const allIssues = await listAllAlertIssues();
+            const dryRunKey = String((context.payload.inputs && context.payload.inputs.dry_run_alert_key) || '').trim();
+            if (dryRunKey) {
+              if (!/^dryrun:[a-z0-9._-]+$/i.test(dryRunKey)) {
+                core.setFailed(`Invalid dry_run_alert_key='${dryRunKey}' — must match /^dryrun:[a-z0-9._-]+$/i`);
+                return;
               }
-              return closed;
+              const res = await reconcileAlert({
+                allIssues,
+                key: dryRunKey,
+                status: 'review_due',
+                material: { status: 'review_due', detected_notice_id: null, export_failure_code: null, schema_violation: null },
+                title: `[vkh-alert] ${dryRunKey}`,
+                bodyText: `Isolated dedupe test (no-email review_due). Key: ${dryRunKey}.`,
+              });
+              console.log('[dryrun:test-dedup]', JSON.stringify(res));
+              return;
             }
 
-            const kstNow = new Date(Date.now() + 9 * 3600 * 1000);
-            const todayKst = kstNow.toISOString().slice(0, 10);
-            const openIssues = await listAllOpenIssues();
+            const nowMs = Date.now();
+            // Fix 1: Fail-closed when VKH_V327_DEPLOYED_AT is unset or unparseable (NO 0h reset!).
+            if (!fs.existsSync('data/snapshot.json')) {
+              const rawDeployed = String(process.env.VKH_V327_DEPLOYED_AT || '').trim();
+              const deployedAt = rawDeployed ? Date.parse(rawDeployed) : NaN;
+              if (!rawDeployed || !Number.isFinite(deployedAt) || deployedAt > nowMs + 300000) {
+                await reconcileAlert({
+                  allIssues,
+                  key: 'exporter:unseeded_snapshot',
+                  status: 'action_required',
+                  material: {
+                    status: 'action_required',
+                    detected_notice_id: null,
+                    export_failure_code: 'UNSEEDED_SNAPSHOT_DEPLOY_TIME_INVALID',
+                    schema_violation: null,
+                  },
+                  title: '[vkh-alert] exporter:unseeded_snapshot',
+                  bodyText: `data/snapshot.json missing and VKH_V327_DEPLOYED_AT is unset or invalid ('${rawDeployed}'). Failing closed to action_required.`,
+                });
+              } else {
+                const hoursSinceDeploy = (nowMs - deployedAt) / 3600000;
+                const escalated = hoursSinceDeploy >= UNSEEDED_GRACE_HOURS;
+                const status = escalated ? 'action_required' : 'review_due';
+                await reconcileAlert({
+                  allIssues,
+                  key: 'exporter:unseeded_snapshot',
+                  status,
+                  material: {
+                    status,
+                    detected_notice_id: null,
+                    export_failure_code: escalated ? 'UNSEEDED_SNAPSHOT_OVER_48H' : 'UNSEEDED_SNAPSHOT',
+                    schema_violation: null,
+                  },
+                  title: '[vkh-alert] exporter:unseeded_snapshot',
+                  bodyText: `data/snapshot.json missing (elapsed=${hoursSinceDeploy.toFixed(1)}h, grace=${UNSEEDED_GRACE_HOURS}h).`,
+                });
+              }
+            } else {
+              try {
+                const snap = JSON.parse(fs.readFileSync('data/snapshot.json', 'utf8'));
+                if (!snap || !snap.last_export_at) throw new Error('missing last_export_at');
+                // Fix 2: Strict NaN/invalid/future guard on last_export_at
+                const exportMs = Date.parse(snap.last_export_at);
+                if (!Number.isFinite(exportMs)) {
+                  await reconcileAlert({
+                    allIssues,
+                    key: 'exporter:last_export_age',
+                    status: 'action_required',
+                    material: { status: 'action_required', detected_notice_id: null, export_failure_code: 'INVALID_LAST_EXPORT_AT', schema_violation: null },
+                    title: '[vkh-alert] exporter:last_export_age',
+                    bodyText: `Invalid last_export_at='${snap.last_export_at}' (NaN).`,
+                  });
+                } else {
+                  const ageDays = (nowMs - exportMs) / 86400000;
+                  const isFuture = ageDays < -1;
+                  const exportStatus = isFuture || ageDays > 8 ? 'action_required' : 'ok';
+                  const failCode = isFuture ? 'FUTURE_LAST_EXPORT_AT' : (ageDays > 8 ? 'EXPORT_AGE_GT_8D' : null);
+                  await reconcileAlert({
+                    allIssues,
+                    key: 'exporter:last_export_age',
+                    status: exportStatus,
+                    material: { status: exportStatus, detected_notice_id: null, export_failure_code: failCode, schema_violation: null },
+                    title: '[vkh-alert] exporter:last_export_age',
+                    bodyText: `last_export_at=${snap.last_export_at} (ageDays=${ageDays.toFixed(1)})`,
+                  });
+                }
+                await reconcileAlert({
+                  allIssues,
+                  key: 'exporter:unseeded_snapshot',
+                  status: 'ok',
+                  material: { status: 'ok', detected_notice_id: null, export_failure_code: null, schema_violation: null },
+                  title: '[vkh-alert] exporter:unseeded_snapshot',
+                  bodyText: 'snapshot.json seeded.',
+                });
+              } catch (snapErr) {
+                await reconcileAlert({
+                  allIssues,
+                  key: 'exporter:unseeded_snapshot',
+                  status: 'action_required',
+                  material: { status: 'action_required', detected_notice_id: null, export_failure_code: 'SNAPSHOT_CORRUPT', schema_violation: snapErr.message },
+                  title: '[vkh-alert] exporter:unseeded_snapshot',
+                  bodyText: `data/snapshot.json corrupt/unparseable: ${snapErr.message}`,
+                });
+              }
+            }
 
+            // Fix 2: Explicit alert on corrupt or missing data/meta.json (never silently throw!)
             let meta;
             try {
               meta = JSON.parse(fs.readFileSync('data/meta.json', 'utf8'));
               if (!meta || typeof meta !== 'object' || !meta.tables || typeof meta.tables !== 'object') {
                 throw new Error('data/meta.json missing required tables object');
               }
-            } catch (parseErr) {
-              await upsertAlertIssue(
-                openIssues,
-                'meta-parse-failure',
-                '[VKH Freshness Alert] data/meta.json missing or unparseable',
-                `Checked at (KST date): ${todayKst}\n\nFinding: data/meta.json could not be parsed.`,
-                todayKst
-              );
-              await closeResolvedIssues(openIssues, 'meta-parse-failure', todayKst);
-              core.setFailed(`meta.json parse failed: ${parseErr.message}`);
+              await reconcileAlert({
+                allIssues,
+                key: 'exporter:meta_json_corrupt',
+                status: 'ok',
+                material: { status: 'ok', detected_notice_id: null, export_failure_code: null, schema_violation: null },
+                title: '[vkh-alert] exporter:meta_json_corrupt',
+                bodyText: 'data/meta.json valid.',
+              });
+            } catch (metaErr) {
+              await reconcileAlert({
+                allIssues,
+                key: 'exporter:meta_json_corrupt',
+                status: 'action_required',
+                material: { status: 'action_required', detected_notice_id: null, export_failure_code: 'META_JSON_CORRUPT', schema_violation: metaErr.message },
+                title: '[vkh-alert] exporter:meta_json_corrupt',
+                bodyText: `data/meta.json missing or corrupt: ${metaErr.message}`,
+              });
+              core.setFailed(`meta.json invalid: ${metaErr.message}`);
               return;
             }
 
-            const findings = [];
-            for (const [key, pinned] of Object.entries(PINNED_FRESHNESS_DAYS)) {
-              const t = meta.tables[key];
-              if (!t || !t.coverage || !t.coverage.end) {
-                findings.push(`- ${key}: missing coverage.end (threshold: ${pinned}d)`);
-                continue;
+            const kstToday = new Date(nowMs + 9 * 3600 * 1000).toISOString().slice(0, 10);
+            for (const [ds, pinnedDays] of Object.entries(PINNED_VERIFY_EVERY_DAYS)) {
+              const t = meta.tables[ds];
+              let status = 'ok';
+              let noticeId = null;
+              let failCode = null;
+              if (!t) {
+                status = 'action_required';
+                failCode = 'TABLE_MISSING';
+              } else {
+                noticeId = t.detected_notice_id || null;
+                if (noticeId) {
+                  status = 'action_required';
+                } else if (!t.last_verified) {
+                  status = t.freshness_status === 'unverified' ? 'review_due' : 'action_required';
+                } else if (!isValidYmd(t.last_verified)) {
+                  // Fix 2: Invalid/unparseable last_verified -> action_required (never NaN -> ok!)
+                  status = 'action_required';
+                  failCode = 'INVALID_LAST_VERIFIED';
+                } else if (t.last_verified > kstToday) {
+                  status = 'action_required';
+                  failCode = 'FUTURE_LAST_VERIFIED';
+                } else {
+                  const age = Math.floor((Date.parse(`${kstToday}T00:00:00Z`) - Date.parse(`${t.last_verified}T00:00:00Z`)) / 86400000);
+                  status = (!Number.isFinite(age) || age > pinnedDays) ? (Number.isFinite(age) ? 'review_due' : 'action_required') : 'ok';
+                  if (!Number.isFinite(age)) failCode = 'INVALID_LAST_VERIFIED';
+                }
               }
-              if (typeof t.freshness_days !== 'number' || !Number.isFinite(t.freshness_days)) {
-                findings.push(`- ${key}: missing or invalid freshness_days (pinned: ${pinned}d)`);
-              } else if (t.freshness_days > pinned) {
-                findings.push(`- ${key}: meta freshness_days (${t.freshness_days}d) looser than pinned (${pinned}d)`);
-              }
-              const endYmd = periodEndYmd(t.coverage.end, t.coverage.precision);
-              if (!endYmd) {
-                findings.push(`- ${key}: invalid coverage.end=${t.coverage.end} (precision=${t.coverage.precision})`);
-                continue;
-              }
-              const ageDays = Math.floor(
-                (new Date(`${todayKst}T00:00:00Z`).getTime() - new Date(`${endYmd}T00:00:00Z`).getTime()) / 86400000
-              );
-              if (!Number.isFinite(ageDays)) {
-                findings.push(`- ${key}: computed age is NaN for coverage.end=${t.coverage.end}`);
-              } else if (ageDays < 0) {
-                findings.push(`- ${key}: future coverage.end=${t.coverage.end} (${Math.abs(ageDays)}d ahead of ${todayKst})`);
-              } else if (ageDays > pinned) {
-                findings.push(`- ${key}: coverage.end=${t.coverage.end} age=${ageDays}d > pinned ${pinned}d`);
+              await reconcileAlert({
+                allIssues,
+                key: `freshness:${ds}`,
+                status,
+                material: { status, detected_notice_id: noticeId, export_failure_code: failCode, schema_violation: null },
+                title: `[vkh-alert] freshness:${ds}`,
+                bodyText: `Dataset: ${ds}\nStatus: ${status}\nlast_verified: ${(t && t.last_verified) || 'null'}\ndetected_notice_id: ${noticeId || 'null'}`,
+              });
+            }
+
+  smoke-check:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      VKH_PAUSE: ${{ vars.VKH_PAUSE }}
+      EXPECTED_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      PAGES_BASE_URL: https://wkdjk.github.io/velvet-knowledge-hub
+    steps:
+      # Fix 6: Apply VKH_PAUSE kill switch to smoke-check too
+      - name: Check VKH_PAUSE kill switch
+        id: pause
+        run: |
+          VKH_PAUSE_NORM="$(printf '%s' "${VKH_PAUSE:-}" | tr '[:upper:]' '[:lower:]' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          case "${VKH_PAUSE_NORM}" in
+            1|true|yes)
+              echo "paused=true" >> "$GITHUB_OUTPUT"
+              echo "VKH_PAUSE=${VKH_PAUSE} — skipping smoke-check without writes."
+              ;;
+            0|false|"")
+              echo "paused=false" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "paused=true" >> "$GITHUB_OUTPUT"
+              echo "ERROR: Invalid VKH_PAUSE value '${VKH_PAUSE}' (allowed: 1/true/yes/0/false/unset). Failing closed." >&2
+              exit 1
+              ;;
+          esac
+
+      - name: Checkout exact workflow_run head_sha (read-only)
+        if: steps.pause.outputs.paused != 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Verify live Pages HTTP 200 & SHA-256 (retry on mismatch, excludes meta.json, no commits)
+        if: steps.pause.outputs.paused != 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const crypto = require('crypto');
+            const headSha = process.env.EXPECTED_HEAD_SHA;
+            const baseUrl = process.env.PAGES_BASE_URL;
+            const SNAPSHOT_VERIFY_FILES = [
+              'data/products.json',
+              'data/products.csv',
+              'data/stats_qia_monthly.json',
+              'data/stats_kcs_monthly.json',
+              'data/stats_nz_monthly.json',
+              'data/stats_cn_monthly.json',
+              'data/news_curation.json',
+              'data/yearbook_series.json',
+              'data/yearbook_observations.json',
+              'data/regulations.json',
+            ]; // data/meta.json excluded from self-hash set
+
+            const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+
+            // Fix 3: Retry on SHA mismatch (HTTP 200 + stale CDN) as well as network/HTTP errors.
+            async function fetchAndVerifyWithRetry(url, expectedHash, retries = 3) {
+              for (let i = 1; i <= retries; i++) {
+                try {
+                  const res = await fetch(url, { headers: { 'Cache-Control': 'no-cache' } });
+                  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+                  const liveBuf = Buffer.from(await res.arrayBuffer());
+                  const liveHash = sha256(liveBuf);
+                  if (liveHash !== expectedHash) {
+                    throw new Error(`SHA mismatch (live=${liveHash.slice(0, 12)} != repo=${expectedHash.slice(0, 12)})`);
+                  }
+                  return { ok: true, attempts: i };
+                } catch (err) {
+                  if (i === retries) return { ok: false, error: err.message, attempts: i };
+                  await new Promise((r) => setTimeout(r, i * 5000));
+                }
               }
             }
 
-            if (findings.length > 0) {
-              const keysAffected = findings.map((f) => f.split(':')[0].replace(/^- /, '')).sort().join(',');
-              const fp = `freshness:${keysAffected}`;
-              const title = `[VKH Freshness Alert] ${findings.length} table(s) require attention`;
-              const body = [
-                `Last checked (KST date): ${todayKst}`,
-                `Snapshot generated_at_kst: ${meta.generated_at_kst || 'unknown'}`,
-                '',
-                'Findings:',
-                ...findings,
-              ].join('\n');
-              await upsertAlertIssue(openIssues, fp, title, body, todayKst);
-              await closeResolvedIssues(openIssues, fp, todayKst);
-              core.setFailed(`Freshness dead-man check failed with ${findings.length} finding(s).`);
+            const failures = [];
+            const failedPaths = [];
+            for (const rel of SNAPSHOT_VERIFY_FILES) {
+              if (!fs.existsSync(rel)) {
+                failures.push(`${rel}: missing in checkout`);
+                failedPaths.push(rel);
+                continue;
+              }
+              const expectedHash = sha256(fs.readFileSync(rel));
+              const check = await fetchAndVerifyWithRetry(`${baseUrl}/${rel}`, expectedHash);
+              if (!check.ok) {
+                failures.push(`${rel}: ${check.error}`);
+                failedPaths.push(rel);
+              }
+            }
+
+            // anchor_live_verified_at logged to run log & summary ONLY (no repo commits).
+            const verifiedAt = new Date().toISOString();
+            console.log(`anchor_live_verified_at=${verifiedAt} head_sha=${headSha} failures=${failures.length}`);
+            await core.summary
+              .addHeading('VKH Smoke Check')
+              .addRaw(`anchor_live_verified_at: ${verifiedAt}\nhead_sha: ${headSha}\nfailures: ${failures.length}\n`)
+              .write();
+
+            // Fix 5: Remove volatile hashes from fp — hash ONLY { status, failed_paths } (no deploy churn!).
+            const key = 'smoke:live_pages';
+            const status = failures.length === 0 ? 'ok' : 'action_required';
+            const fp = crypto.createHash('sha256').update(JSON.stringify({ status, failed_paths: failedPaths.sort() })).digest('hex').slice(0, 16);
+            const marker = `<!-- vkh-alert-key:${key} vkh-fp:${fp} -->`;
+
+            // Fix ⑤: Paginate ALL vkh-alert issues (no 100-item cap)
+            const byNum = new Map();
+            let page = 1;
+            while (true) {
+              const { data: pageData } = await github.rest.issues.listForRepo({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                state: 'all',
+                labels: 'vkh-alert',
+                per_page: 100,
+                page,
+              });
+              if (!Array.isArray(pageData) || pageData.length === 0) break;
+              for (const item of pageData) {
+                if (item && !item.pull_request && !byNum.has(item.number)) byNum.set(item.number, item);
+              }
+              if (pageData.length < 100) break;
+              page += 1;
+            }
+            const issues = Array.from(byNum.values());
+            const matching = issues.filter((i) => (i.body || '').includes(`vkh-alert-key:${key}`));
+            // Fix 7: Select canonical Issue deterministically (prefer open, then lowest number).
+            const canonical = matching.slice().sort((a, b) => {
+              const ao = a.state === 'open' ? 0 : 1;
+              const bo = b.state === 'open' ? 0 : 1;
+              return ao !== bo ? ao - bo : a.number - b.number;
+            })[0] || null;
+            const prevMarker = canonical ? String(canonical.body || '').match(/vkh-fp:([^\s]+)/) : null;
+            const sameFp = Boolean(prevMarker && prevMarker[1] === fp);
+
+            if (failures.length === 0) {
+              const okMarker = `<!-- vkh-alert-key:${key} vkh-fp:ok -->`;
+              const okBody = `smoke:live_pages PASSED for head_sha=${headSha} at ${verifiedAt}.\n\n${okMarker}`;
+              if (canonical && canonical.state === 'open') {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: canonical.number,
+                  body: `smoke:live_pages PASSED for head_sha=${headSha} at ${verifiedAt}. Closing automatically.`,
+                });
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: canonical.number,
+                  state: 'closed',
+                  body: okBody,
+                });
+              } else if (canonical && canonical.state === 'closed' && (!prevMarker || prevMarker[1] !== 'ok')) {
+                // Fix (가): Even if already closed (e.g. manual close), reset marker to vkh-fp:ok on recovery
+                // so a subsequent identical failure recurrence properly reopens instead of silently suppressing.
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: canonical.number,
+                  body: okBody,
+                });
+              }
             } else {
-              await closeResolvedIssues(openIssues, null, todayKst);
-              console.log(`All 9 tables valid and within pinned freshness thresholds on ${todayKst}.`);
+              const body = `head_sha: ${headSha}\nchecked_at: ${verifiedAt}\n\nFailures:\n- ${failures.join('\n- ')}\n\n${marker}`;
+              if (!canonical) {
+                await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title: '[vkh-alert] smoke:live_pages',
+                  labels: ['vkh-alert'],
+                  assignees: ['wkdjk'],
+                  body,
+                });
+              } else if (canonical.state === 'closed') {
+                // Fix 4: NEVER reopen a closed Issue with identical fp (matches dead-man matrix!).
+                if (!sameFp) {
+                  const labelsNoAck = (canonical.labels || []).map((l) => (typeof l === 'string' ? l : l.name)).filter((l) => !l.startsWith('ack:'));
+                  if (!labelsNoAck.includes('vkh-alert')) labelsNoAck.push('vkh-alert');
+                  await github.rest.issues.update({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: canonical.number,
+                    state: 'open',
+                    labels: labelsNoAck,
+                    assignees: ['wkdjk'],
+                    body,
+                  });
+                  await github.rest.issues.createComment({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: canonical.number,
+                    body: `smoke:live_pages REOPENED on new failure set (${failedPaths.length} file(s)) for head_sha=${headSha}.`,
+                  });
+                }
+              } else if (!sameFp) {
+                // Fix (나): Strip ack: labels on open-diff (matching dead-man transition matrix).
+                const labelsNoAck = (canonical.labels || []).map((l) => (typeof l === 'string' ? l : l.name)).filter((l) => !l.startsWith('ack:'));
+                if (!labelsNoAck.includes('vkh-alert')) labelsNoAck.push('vkh-alert');
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: canonical.number,
+                  labels: labelsNoAck,
+                  assignees: ['wkdjk'],
+                  body,
+                });
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: canonical.number,
+                  body: `smoke:live_pages failure set changed (${failedPaths.length} file(s)) for head_sha=${headSha}. Previous ack label cleared.`,
+                });
+              }
+              core.setFailed(`smoke-check failed with ${failures.length} issue(s).`);
             }
