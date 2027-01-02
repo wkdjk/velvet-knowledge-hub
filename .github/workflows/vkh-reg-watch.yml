@@ -1,4 +1,5 @@
-# VKH Regulation Amendment Watch — DRAFT v2 (2027-01-01, G; Ref VKH-T33-YAML-V2-G-0101)
+# VKH Regulation Amendment Watch — DRAFT v2 + e.cause 진단 패치 초안 (2027-01-02, M; Ref VKH-REGWATCH-ECAUSE-PATCH-M-0102)
+# 패치 3건: (1) fetch 실패 시 e.cause code/message/hostname/syscall·소요 ms 로깅 (2) 네트워크/TLS 오류 1회 백오프 재시도 (3) 0/6 성공 시 기준선 커밋 가드(fail-closed)
 # ---------------------------------------------------------------------------
 # 무엇: 한국 녹용(velvet) 수입 업무에 걸린 식약처 고시 6건을 매월 11일 04:15 KST에
 #       자동으로 읽어, 기준선(.github/vkh-watch/reg-baseline.json)과 버전 줄을 비교하고
@@ -98,6 +99,7 @@ jobs:
             const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36 VKH-Watch/1.0';
             const REQUEST_GAP_MS = 2000;
             const REQUEST_TIMEOUT_MS = 25000;
+            const RETRY_BACKOFF_MS = 5000; // 네트워크/TLS 일시 오류 시 1회 재시도 전 대기
             const MAX_BYTES = 2000000;
 
             const TARGETS = [
@@ -124,7 +126,20 @@ jobs:
             function short(h) { return String(h || '').slice(0, 12); }
             function oneLine(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
 
-            async function fetchPage(url) {
+            // fetch 실패 원인(e.cause)을 Issue·로그에 남긴다. 소요 ms는 로그에만 넣어
+            // fingerprint가 매 실행 달라져 중복 코멘트가 생기지 않게 한다.
+            function describeError(e) {
+              const c = (e && e.cause) || {};
+              const parts = [String((e && e.message) || e)];
+              if (c.code) parts.push('cause.code=' + c.code);
+              if (c.message && c.message !== (e && e.message)) parts.push('cause.message=' + c.message);
+              if (c.hostname) parts.push('hostname=' + c.hostname);
+              if (c.syscall) parts.push('syscall=' + c.syscall);
+              if (e && e.name && e.name !== 'Error') parts.push('name=' + e.name);
+              return parts.join(' | ');
+            }
+
+            async function fetchPageOnce(url) {
               const res = await fetch(url, {
                 redirect: 'follow',
                 headers: {
@@ -140,6 +155,19 @@ jobs:
               try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
               catch (e) { text = new TextDecoder('euc-kr').decode(buf); }
               return { status: res.status, ok: res.ok, text, bytes: buf.length };
+            }
+
+            // 네트워크/TLS 일시 오류(fetch 자체가 throw)만 1회 백오프 재시도한다.
+            // HTTP 오류 상태·버전 줄 없음은 응답을 받은 경우라 재시도하지 않는다.
+            async function fetchPage(url) {
+              const started = Date.now();
+              try {
+                return await fetchPageOnce(url);
+              } catch (e) {
+                console.log('vkh-reg-watch: fetch failed, retrying once in ' + RETRY_BACKOFF_MS + 'ms — ' + describeError(e) + ' (' + (Date.now() - started) + 'ms) ' + url);
+                await sleep(RETRY_BACKOFF_MS);
+                return fetchPageOnce(url);
+              }
             }
 
             // 버전 줄 추출 — scheduled-actions/🔔-규정-개정-감시/watch.py 와 같은 규칙
@@ -241,7 +269,7 @@ jobs:
               }
               if (note) { L.push(note); L.push(''); }
               L.push('---');
-              L.push('- 이 Issue는 사람이 개정 이유를 읽고 확인한 뒤 닫아 주세요. 기준선(`' + BASELINE_PATH + '`)은 이번 실행에서 이미 갱신되었습니다.');
+              L.push('- 이 Issue는 사람이 개정 이유를 읽고 확인한 뒤 닫아 주세요. 기준선(`' + BASELINE_PATH + '`)은 읽은 고시에 한해 이번 실행에서 갱신되며, 0/6 성공이면 커밋하지 않습니다.');
               L.push('- 이 감시는 6개 고시의 버전 줄(시행일·고시번호, 안내서 등록번호·등록일)만 비교합니다. 조항 해석과 DINZ 영향 판단은 사람/AI가 원문을 읽고 합니다.');
               return { body: L.join('\n'), fp };
             }
@@ -305,6 +333,7 @@ jobs:
             for (let i = 0; i < TARGETS.length; i++) {
               const t = TARGETS[i];
               if (i > 0) await sleep(REQUEST_GAP_MS);
+              const fetchStarted = Date.now();
               try {
                 const r = await fetchPage(t.url);
                 if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -315,7 +344,9 @@ jobs:
                   version: v, sha256: sha256(v), checked_at: checkedAt,
                 };
               } catch (e) {
-                unreadable.push({ id: t.id, name: t.name, url: t.url, error: String((e && e.message) || e) });
+                const detail = describeError(e);
+                console.log('vkh-reg-watch: unreadable [' + t.id + '] ' + detail + ' (' + (Date.now() - fetchStarted) + 'ms) ' + t.url);
+                unreadable.push({ id: t.id, name: t.name, url: t.url, error: detail });
               }
             }
 
@@ -364,10 +395,17 @@ jobs:
             // 매 실행마다 last_checked_at 기록 → '변화 없음'과 '미실행' 구분 가능
             baseline.last_checked_at = checkedAt;
             if (baselineTouched) baseline.updated_at = checkedAt;
-            const shouldCommitBaseline = true;
+            // 0/6 성공이면 기준선을 커밋하지 않는다(fail-closed): 빈 notices:{} seed나
+            // last_checked_at만 바뀐 재커밋으로 '확인 완료'처럼 보이는 것을 막는다.
+            const shouldCommitBaseline = Object.keys(observed).length > 0;
+            if (!shouldCommitBaseline) {
+              console.log('vkh-reg-watch: 0/6 notices read — baseline commit skipped (fail-closed)');
+            }
 
             let note = '';
-            if (seeded) {
+            if (!shouldCommitBaseline) {
+              note = '> 0/6 성공이라 이번 실행에서는 기준선(`' + BASELINE_PATH + '`)을 커밋하지 않았습니다(fail-closed). 접속이 복구된 실행에서 기준선이 기록됩니다.';
+            } else if (seeded) {
               note = '> 기준선 첫 기록(first run): 읽은 고시 ' + Object.keys(observed).length + '/6개의 현재 버전을 `' + BASELINE_PATH + '`에 저장했습니다. 첫 실행은 변경 알림을 내지 않습니다.';
             }
 
