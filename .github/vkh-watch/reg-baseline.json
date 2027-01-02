@@ -2,7 +2,56 @@
   "schema": 1,
   "note": "VKH regulation watch baseline — one entry per notice: normalized version line + sha256. Written by .github/workflows/vkh-reg-watch.yml. Do not edit by hand.",
   "created_at": "2027-01-01 21:35 KST",
-  "updated_at": "2027-01-01 21:35 KST",
-  "last_checked_at": "2027-01-01 21:35 KST",
-  "notices": {}
+  "updated_at": "2027-01-02 16:33 KST",
+  "last_checked_at": "2027-01-02 16:33 KST",
+  "notices": {
+    "02": {
+      "name": "대한민국약전외한약(생약)규격집 (Annexes 3 and 6)",
+      "kind": "law",
+      "url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000285740",
+      "version": "effective 2026. 9. 30. | 식품의약품안전처고시 제2026-68호, 2026. 9. 30., 일부개정",
+      "sha256": "6b00f653333716848ca8752ba9eb08c47f8685df75898186d1d864dd9bdd448a",
+      "checked_at": "2027-01-02 16:33 KST"
+    },
+    "04": {
+      "name": "식품의 기준 및 규격 (Korean Food Code)",
+      "kind": "law",
+      "url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000283336",
+      "version": "effective 2026. 10. 1. | 식품의약품안전처고시 제2026-55호, 2026. 7. 31., 일부개정",
+      "sha256": "2167c6aa9048b41e35ccdb65c0d036415e189b4e82ebbddf47a5bd81461f06b3",
+      "checked_at": "2027-01-02 16:33 KST"
+    },
+    "05": {
+      "name": "수입의약품등 관리 규정 (imported drugs management)",
+      "kind": "law",
+      "url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000192663",
+      "version": "effective 2020. 9. 7. | 식품의약품안전처고시 제2020-82호, 2020. 9. 7., 타법개정",
+      "sha256": "95c9a3d06a8c813703a81487cac0f6f4fd8ea608b39a6d2ff89f61ca1abe70ec",
+      "checked_at": "2027-01-02 16:33 KST"
+    },
+    "06": {
+      "name": "건강기능식품의 기준 및 규격 (Health Functional Food Code)",
+      "kind": "law",
+      "url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000280574",
+      "version": "effective 2026. 6. 11. | 식품의약품안전처고시 제2026-43호, 2026. 6. 11., 일부개정",
+      "sha256": "daa8dad0242627cf5f7a5e70849dddc30f1649380fafcc534dcef5e5f24d23c2",
+      "checked_at": "2027-01-02 16:33 KST"
+    },
+    "07": {
+      "name": "건강기능식품 기능성 원료 및 기준·규격 인정에 관한 규정",
+      "kind": "law",
+      "url": "https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000277826",
+      "version": "effective 2026. 4. 13. | 식품의약품안전처고시 제2026-33호, 2026. 4. 13., 일부개정",
+      "sha256": "2a77e11f16e6c2be62d87ba014cf77495acbba1e71fff88bfbe9081288752447",
+      "checked_at": "2027-01-02 16:33 KST"
+    },
+    "01": {
+      "name": "의약품용 한약재 수입 업무 가이드라인 (안내서-1175)",
+      "kind": "mfds_notice",
+      "url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=15910",
+      "version": "안내서-1175-02 | registered 2026-08-14",
+      "sha256": "4e6bff454078fa370356140e0345c718a20cbac2d0b855ca69051fab0e7b5a42",
+      "checked_at": "2027-01-02 16:33 KST"
+    }
+  }
 }
